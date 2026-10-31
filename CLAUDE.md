@@ -100,7 +100,23 @@ Pistes pour la suite (à valider avec Fouad) :
 3. Ajouter des tests automatisés (pytest pour les services, Playwright pour les parcours clés).
 4. Polir l'interface (mode sombre éventuel, tests visuels Playwright).
 
+## Travail sur l'interface : Impeccable
+
+Le plugin Claude Code **Impeccable** (design) est installé ; `PRODUCT.md` (fiche produit) est rempli,
+le détecteur automatique est activé (`.impeccable/config.json`).
+- But : **améliorer** l'interface en gardant l'identité NOOR (jamais de « refonte »).
+- Parcours : `/impeccable document` (→ `DESIGN.md`, à faire) → `/impeccable critique <une page>` →
+  commande ciblée (`layout`, `distill`, `typeset`, `clarify`…) → `/impeccable audit` avant chaque push →
+  `/impeccable polish` en dernier.
+- Chaque demande : une seule page + ce qu'il faut garder.
+- Ordre des pages : tableau de bord délégué (mobile) → compte-rendu → planning/tournée → fiche médecin → vue équipe.
+- Inspiration validée : Nabla (nabla.com) — titres plus fins et plus grands, plus d'air, moins de cadres,
+  étape active mise en avant ; même vert profond que nous.
+
 ## Pièges connus
+
+- Sous Git Bash, `python seed.py` plante sur l'affichage des flèches : préfixer `PYTHONIOENCODING=utf-8`
+  (PowerShell n'est pas concerné).
 
 - Lancer `python seed.py` modifie la base : relancer le seed le matin d'une démo (agenda du jour à jour).
 - La carte (OpenStreetMap) nécessite internet.
