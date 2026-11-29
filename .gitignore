@@ -25,3 +25,6 @@ seed_duplicates.md
 
 # Fichiers de l'OCR copiés depuis node_modules (frontend/scripts/copier-ocr.mjs)
 frontend/public/ocr/
+
+# Graphe du code généré par Graphify (outil local) : non versionné
+graphify-out/
