@@ -48,6 +48,7 @@ from app.ai.schemas import (
     SalesInsights,
     WeekPlan,
     WeekPlanConfirm,
+    VisitArbitration,
     VisitPreparation,
     VisitRecommendation,
     VoiceReportRequest,
@@ -192,6 +193,12 @@ def ai_week_plan(db: DB, user: CurrentUser, start: date | None = None, delegue_i
 def ai_week_plan_confirm(data: WeekPlanConfirm, db: DB, user: CurrentUser) -> dict:
     """✅ Le délégué valide les visites cochées : elles sont ajoutées à son planning."""
     return {"planned": week_planner.confirm(db, user, data.visits)}
+
+
+@router.get("/visit-arbitration/{visit_id}", response_model=VisitArbitration)
+def ai_visit_arbitration(visit_id: int, db: DB, user: CurrentUser):
+    """« Pourquoi cette visite ? » : note ciblage / fréquence / proximité d'une visite du planning."""
+    return week_planner.explain_visit(db, user, visit_id)
 
 
 @router.post("/replan-day", response_model=ReplanProposal)

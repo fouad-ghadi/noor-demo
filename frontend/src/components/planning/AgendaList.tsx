@@ -89,6 +89,11 @@ export function AgendaList({ days, visits, events = [], onDeleteEvent, readOnly,
                       </p>
                       <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         <VisitStatusBadge status={v.status} pending={v.report_pending} />
+                        {!v.doctor_frequency && v.status === "planifiee" && (
+                          <span className="border-line text-muted-foreground rounded-full border border-dashed bg-white px-2 py-px text-[11px] font-medium">
+                            Hors cible, comble une place
+                          </span>
+                        )}
                         {v.confirmed && v.status === "planifiee" && !v.report_pending && (
                           <span className="text-pine flex items-center gap-1 text-[11px] font-medium">
                             <Lock className="size-3" /> RDV confirmé

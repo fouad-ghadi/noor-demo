@@ -171,7 +171,10 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   `Visit.confirmed` (RDV confirmé, seed `mark_confirmed_appointments`, `Random(2028)` ; PATCH `/visits/{id}/confirm` ; déplacer = à reconfirmer).
   « Imprévu ? » → « Un médecin annule » (`_replan_cancellation`) : RDV confirmés jamais déplacés, place libérée proposée à un ciblé
   près du trajet, réordonnancement gardé seulement s'il raccourcit le trajet, nouveau RDV pour le ciblé qui annule ;
-  apply = `annuler` / `deplacer` / `ajouter`. Légende `shared/DemoStatusLegend.tsx`. Tests : `tests/test_copilote_arbitrage.py`.
+  apply = `annuler` / `deplacer` / `ajouter`.
+  Seed : planning des 2 semaines à venir construit par `plan_week` (`plan_future_with_copilot`, tournée du jour gardée),
+  hors cible du jour retiré s'il est à > 2 km d'un ciblé (`apply_copilot_rules_to_planning`). « Pourquoi cette visite ? » :
+  `GET /ai/visit-arbitration/{id}` (`explain_visit`), affiché dans le détail d'une visite planifiée. Légende `shared/DemoStatusLegend.tsx`. Tests : `tests/test_copilote_arbitrage.py`.
 - Recommandations : carte « Visites recommandées » (`components/dashboard/RecommendedVisits.tsx`) avec « Planifier ».
 - Catalogue médicaments (`/produits`, `pages/products/ProductsPage.tsx`) : grille animée (CSS, coupée par
   prefers-reduced-motion), filtres par gamme + recherche (`src/lib/catalogue.ts`, testé par `npm test` / vitest),

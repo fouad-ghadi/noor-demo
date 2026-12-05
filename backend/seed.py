@@ -980,6 +980,64 @@ def write_duplicates_doc(pairs, pv_notes) -> None:
     (REPO_ROOT / "seed_duplicates.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def plan_future_with_copilot(db, delegates) -> int:
+    """
+    Le planning des deux semaines à venir est construit par le copilote lui-même (« Remplir ma semaine »,
+    ai/week_planner.py) : mêmes règles et même note d'arbitrage que dans l'application (ciblés d'abord,
+    regroupés par quartier, jours de réception, hors cible seulement près du trajet).
+    La tournée d'aujourd'hui reste celle du seed (elle sert à la démonstration du jour).
+    """
+    from app.ai.week_planner import plan_week
+    from app.services.dates import week_start
+
+    tomorrow = datetime.combine(TODAY + timedelta(days=1), time(0))
+    last_day = TODAY + timedelta(days=PLANNING_DAYS)
+    db.query(Visit).filter(Visit.status == VisitStatus.PLANIFIEE, Visit.planned_at >= tomorrow).delete()
+    db.flush()
+    added = 0
+    for user, _profile in delegates:
+        monday = week_start(TODAY)
+        while monday <= last_day:
+            plan = plan_week(db, user, start=monday)
+            for day in plan.days:
+                if day.day > last_day:
+                    continue
+                for p in day.proposals:
+                    db.add(Visit(delegue_id=user.id, doctor_id=p.doctor_id, planned_at=p.planned_at,
+                                 status=VisitStatus.PLANIFIEE, created_at=NOW))
+                    added += 1
+            db.flush()
+            monday += timedelta(days=7)
+    return added
+
+
+def apply_copilot_rules_to_planning(db) -> int:
+    """
+    Le planning à venir suit les règles du copilote (ai/week_planner.py, retour du laboratoire du 5 déc. 2026) :
+    un médecin hors cible n'y figure que pour combler une place, à moins de 2 km (par la route) d'un médecin ciblé
+    vu le même jour. Les autres visites hors cible à venir sont retirées (la place reste libre).
+    Aucun tirage au hasard : le reste des données ne bouge pas.
+    """
+    from app.ai.week_planner import FILL_KM, _pos, _road_km
+
+    by_day = defaultdict(list)
+    for visit in db.query(Visit).filter(Visit.status == VisitStatus.PLANIFIEE,
+                                        Visit.planned_at >= datetime.combine(TODAY, time(0))):
+        by_day[(visit.delegue_id, visit.planned_at.date())].append(visit)
+    removed = 0
+    for visits in by_day.values():
+        targeted = [v.doctor for v in visits if v.doctor.frequency and v.doctor.latitude]
+        for visit in visits:
+            doc = visit.doctor
+            if doc.frequency:
+                continue
+            if not doc.latitude or not targeted or min(_road_km(_pos(t), _pos(doc)) for t in targeted) > FILL_KM:
+                db.delete(visit)
+                removed += 1
+    db.flush()
+    return removed
+
+
 def mark_confirmed_appointments(db) -> None:
     """
     Rendez-vous confirmés avec le cabinet (environ un tiers des visites d'aujourd'hui et à venir, plus souvent chez les
@@ -1007,10 +1065,12 @@ def main() -> None:
         events = create_events(db, delegates)
         create_visits(db, delegates, by_delegate, products, pairs, events)
         add_cabinet_profiles(db)
-        mark_confirmed_appointments(db)
         pv_notes = add_pharmacovigilance_notes(db)
         create_objectives(db, delegates)
         n_sales = create_sales(db, products)
+        plan_future_with_copilot(db, delegates)   # planning à venir = règles du copilote
+        apply_copilot_rules_to_planning(db)       # tournée du jour : hors cible seulement près du trajet
+        mark_confirmed_appointments(db)
         create_alerts(db, delegates)
         n_pv = pharmacovigilance.scan_all(db)  # IA : cas « effet indésirable / situation à déclarer »
         n_declared = declare_past_pv_cases(db)

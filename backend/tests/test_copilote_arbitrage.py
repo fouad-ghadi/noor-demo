@@ -161,3 +161,33 @@ def test_annulation_sans_visite_refusee(client, db, users):
     r = client.post("/api/ai/replan-day", headers=headers(user),
                     json={"day": day.isoformat(), "reason": "annulation", "visit_ids": []})
     assert r.status_code == 400
+
+
+# --- Planning de démo : construit par le copilote -------------------------------------------------
+
+def test_planning_a_venir_suit_les_regles(client, db, users):
+    """Planning des deux semaines à venir (seed) : hors cible seulement à moins de 2 km d'un ciblé du jour,
+    et chaque visite a sa note « Pourquoi cette visite ? »."""
+    tomorrow = datetime.combine(now().date() + timedelta(days=1), time(0))
+    for name in ("youssef", "salma", "hamza", "imane"):
+        user = users[name]
+        visits = list(db.scalars(select(Visit).where(Visit.delegue_id == user.id, Visit.status == VisitStatus.PLANIFIEE,
+                                                     Visit.planned_at >= tomorrow)))
+        assert len(visits) > 50
+        by_day: dict = {}
+        for v in visits:
+            by_day.setdefault(v.planned_at.date(), []).append(v)
+        for day_visits in by_day.values():
+            targeted = [v.doctor for v in day_visits if v.doctor.frequency]
+            for v in day_visits:
+                if not v.doctor.frequency:
+                    assert targeted
+                    km = min(week_planner._road_km(week_planner._pos(t), week_planner._pos(v.doctor)) for t in targeted)
+                    assert km <= week_planner.FILL_KM + 0.01
+        v = visits[0]
+        why = client.get(f"/api/ai/visit-arbitration/{v.id}", headers=headers(user)).json()
+        b = why["breakdown"]
+        assert b["total"] == b["ciblage"] + b["frequence"] + b["proximite"] and why["arbitration"]
+        assert why["role"] == ("cible" if v.doctor.frequency else "comble")
+    # Un collègue ne peut pas lire la note
+    assert client.get(f"/api/ai/visit-arbitration/{v.id}", headers=headers(users["youssef"])).status_code == 403

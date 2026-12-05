@@ -273,6 +273,14 @@ class ScoreBreakdown(BaseModel):
     proximite_why: str
 
 
+class VisitArbitration(BaseModel):
+    """« Pourquoi cette visite ? » pour une visite déjà au planning (même note que « Remplir ma semaine »)."""
+    visit_id: int
+    role: str                        # "cible" | "comble"
+    breakdown: ScoreBreakdown
+    arbitration: str
+
+
 class PlannedProposal(BaseModel):
     doctor_id: int
     doctor_name: str

@@ -31,7 +31,7 @@ from sqlalchemy.orm import Session
 
 from app.ai.recommendations import _recommend_for
 from app.ai.schemas import (DayPlan, PlannedProposal, ReplanItem, ReplanLocked, ReplanMove, ReplanProposal,
-                             ReplanRequest, ScoreBreakdown, WeekPlan, WeekPlanItem)
+                             ReplanRequest, ScoreBreakdown, VisitArbitration, WeekPlan, WeekPlanItem)
 from app.models import Doctor, Event, User, Visit
 from app.models.enums import Role, VisitStatus
 from app.schemas.visit import VisitCancel, VisitCreate, VisitReschedule
@@ -359,6 +359,46 @@ def plan_week(db: Session, user: User, start: date | None = None, delegue_id: in
     return WeekPlan(week_start=monday, label=f"semaine du {_fmt_day(monday)}", days=day_plans,
                     total_proposed=total, not_placed=len(top_left), summary=summary,
                     targeted=total - n_fill, fillers=n_fill, rules=RULES)
+
+
+def explain_visit(db: Session, user: User, visit_id: int) -> VisitArbitration:
+    """
+    « Pourquoi cette visite ? » : note d'arbitrage d'une visite déjà au planning, calculée comme dans
+    « Remplir ma semaine » (proximité = centre des visites ciblées du jour ; hors cible = arrêt le plus proche).
+    """
+    visit = access.get_visit_or_403(db, user, visit_id)
+    doc, day = visit.doctor, visit.planned_at.date()
+    same_day = [v for v in db.scalars(select(Visit).where(
+        Visit.delegue_id == visit.delegue_id, Visit.status.in_([VisitStatus.PLANIFIEE, VisitStatus.REALISEE]),
+        Visit.planned_at >= datetime.combine(day, time(0)),
+        Visit.planned_at < datetime.combine(day + timedelta(days=1), time(0)))) if v.id != visit.id]
+    # Visites du mois AVANT celle-ci (réalisées, ou prévues plus tôt)
+    first = day.replace(day=1)
+    month_count = sum(1 for v in db.scalars(select(Visit).where(
+        Visit.doctor_id == doc.id, Visit.id != visit.id,
+        Visit.status.in_([VisitStatus.REALISEE, VisitStatus.PLANIFIEE]),
+        Visit.planned_at >= datetime.combine(first, time(0)), Visit.planned_at < visit.planned_at)))
+    last = db.scalar(select(Visit.actual_at).where(
+        Visit.doctor_id == doc.id, Visit.status == VisitStatus.REALISEE, Visit.planned_at < visit.planned_at)
+        .order_by(Visit.planned_at.desc()))
+    others = [v.doctor for v in same_day if v.doctor.latitude]
+    if doc.frequency or not others:
+        # Quartier du jour : là où sont la plupart des ciblés de la journée (cette visite comprise)
+        targeted = [d for d in others + [doc] if d.frequency and d.latitude] or others + [doc]
+        zones = defaultdict(int)
+        for d in targeted:
+            zones[d.district] += 1
+        main = max(zones, key=lambda z: (zones[z], z)) if zones else doc.district
+        center = _center([d for d in targeted if d.district == main])
+        b = _breakdown(doc, day, last, month_count, _road_km(center, _pos(doc)) if doc.latitude else 0,
+                       f"du centre de la tournée ({main})")
+        role = "cible" if doc.frequency else "comble"
+    else:
+        near = min(others, key=lambda d: _road_km(_pos(d), _pos(doc)))
+        b = _breakdown(doc, day, last, month_count, _road_km(_pos(near), _pos(doc)),
+                       f"de {near.full_name} (arrêt de la tournée)")
+        role = "comble"
+    return VisitArbitration(visit_id=visit.id, role=role, breakdown=b, arbitration=_arbitration_text(doc, b, role))
 
 
 def _day_arbitration(proposals: list[PlannedProposal], free_left: int) -> str:

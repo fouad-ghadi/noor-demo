@@ -184,6 +184,14 @@ export interface ScoreBreakdown {
   proximite_why: string;
 }
 
+/** « Pourquoi cette visite ? » pour une visite déjà au planning. */
+export interface VisitArbitration {
+  visit_id: number;
+  role: "cible" | "comble";
+  breakdown: ScoreBreakdown;
+  arbitration: string;
+}
+
 /** 🗓️ « Remplir ma semaine » (backend : app/ai/week_planner.py). */
 export interface PlannedProposal {
   doctor_id: number;
@@ -356,6 +364,8 @@ export const aiApi = {
     post<PotentialAssessment>(`/ai/potential/${doctor_id}/apply`, { segment, frequency }),
   /** 📋 Préparer la visite chez un médecin. */
   visitPrep: (doctor_id: number) => apiRequest<VisitPreparation>("GET", `/ai/visit-prep/${doctor_id}`),
+  /** ⚖️ Pourquoi cette visite : note ciblage / fréquence / proximité d'une visite du planning. */
+  visitArbitration: (visit_id: number) => apiRequest<VisitArbitration>("GET", `/ai/visit-arbitration/${visit_id}`),
   /** 🗓️ Proposition « Remplir ma semaine » (semaine donnée, ou première semaine avec des places libres). */
   weekPlan: (start?: string) => apiRequest<WeekPlan>("GET", `/ai/week-plan${start ? `?start=${start}` : ""}`),
   /** ✅ Visites cochées → ajoutées au planning. */

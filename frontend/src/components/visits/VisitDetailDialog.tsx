@@ -3,12 +3,14 @@
  * préparer la visite, rédiger le compte-rendu, déplacer, annuler / reporter, itinéraire, fiche médecin.
  */
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarClock, CalendarX2, ClipboardList, FileText, Lock, LockOpen, MapPin, Navigation, Stethoscope } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
+import { aiApi } from "@/api/ai";
 import { api } from "@/api/client";
+import { ArbitrationScore } from "@/components/planning/ArbitrationScore";
 import type { Visit } from "@/api/types";
 import { SegmentBadge, VisitStatusBadge } from "@/components/shared/badges";
 import { Button } from "@/components/ui/button";
@@ -77,6 +79,7 @@ export function VisitDetailDialog({ visit, readOnly, onOpenChange, onMove, onCan
               )}
               {visit.cancel_reason && <span className="text-muted-foreground text-xs">Motif : {visit.cancel_reason}</span>}
               {visit.notes && <p className="text-muted-foreground w-full text-xs">Objectif : {visit.notes}</p>}
+              {isPlanned && !visit.report_pending && <VisitWhy visitId={visit.id} />}
             </div>
           )}
         </div>
@@ -159,5 +162,20 @@ function ConfirmedToggle({ visit, readOnly }: { visit: Visit; readOnly?: boolean
       {confirmed ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}
       {confirmed ? "RDV confirmé" : "Marquer le RDV comme confirmé"}
     </button>
+  );
+}
+
+/** « Pourquoi cette visite ? » : note du copilote (ciblage, fréquence, proximité), comme dans « Remplir ma semaine ». */
+function VisitWhy({ visitId }: { visitId: number }) {
+  const why = useQuery({ queryKey: ["visit-arbitration", visitId], queryFn: () => aiApi.visitArbitration(visitId) });
+  if (!why.data) return null;
+  return (
+    <div className="border-line bg-mint-wash/40 w-full rounded-lg border px-3 py-2">
+      <p className="text-ink text-xs">
+        <span className="font-medium">Pourquoi cette visite : </span>
+        {why.data.arbitration}.
+      </p>
+      <ArbitrationScore breakdown={why.data.breakdown} />
+    </div>
   );
 }
