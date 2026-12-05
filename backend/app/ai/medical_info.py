@@ -66,7 +66,7 @@ def answer(request: AskRequest) -> AskResponse:
 
     def cite(p: Passage, excerpt: str) -> Citation:
         return Citation(document_id=0, document_title=f"Fiche médicale : {p.brand.lower()}", page=p.section_no,
-                        section=p.section_title, excerpt=excerpt)
+                        section=p.section_title, excerpt=excerpt, passage=p.text)
 
     top = [p for _, p in ranked[:4]]
     numbered = "\n\n".join(f"[P{i}] Fiche « {p.brand} », section {p.section_no} « {p.section_title} » :\n{p.text}"

@@ -14,19 +14,43 @@
  *
  * Règle d'or : l'assistant ne répond qu'à partir des documents validés et cite
  * toujours sa source. S'il ne trouve pas, il le dit (réponse « refused »).
+ *
+ * Pour vérifier une réponse :
+ *   - document (RCP, fiche, guide) : « Voir le passage dans le document » affiche la section
+ *     complète, avec les phrases utilisées surlignées ;
+ *   - vos chiffres : lien vers la page où vérifier, et liste cliquable des médecins concernés
+ *     (ex. médecins non conformes au ciblage, avec prévu / réalisé et la cause).
+ * La conversation est gardée dans AssistantContext : elle survit à la fermeture du panneau.
  */
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { BarChart3, BookOpen, FileText, Info, Loader2, SendHorizontal, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { format, subMonths } from "date-fns";
+import { fr } from "date-fns/locale";
+import {
+  BarChart3,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  FileText,
+  Info,
+  Loader2,
+  RotateCcw,
+  SendHorizontal,
+  Stethoscope,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { aiApi, type AskKind, type AskResponse } from "@/api/ai";
+import { aiApi, type AskItem, type AskKind } from "@/api/ai";
 import { SothemaBadge } from "@/components/brand/SothemaLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useProducts } from "@/hooks/queries";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { highlightPassage } from "@/lib/highlight";
 import { cn } from "@/lib/utils";
-import type { PageContext } from "./AssistantContext";
+import { useAssistant, type PageContext } from "./AssistantContext";
 
 interface AssistantPanelProps {
   context: PageContext;
@@ -36,16 +60,81 @@ interface AssistantPanelProps {
 /** Icône de la source : document produit, guide du CRM, ou vos données. */
 const SOURCE_ICON: Record<AskKind, LucideIcon> = { produit: FileText, medical: Stethoscope, guide: BookOpen, donnees: BarChart3 };
 
-interface Exchange {
-  question: string;
-  response?: AskResponse;
-  error?: string;
+/** Section complète du document, repliée par défaut, avec les phrases utilisées surlignées. */
+function SourcePassage({ passage, excerpt }: { passage: string; excerpt: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mt-1.5">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="text-pine inline-flex cursor-pointer items-center gap-1 text-xs font-medium underline-offset-2 hover:underline"
+      >
+        {open ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+        {open ? "Masquer le passage" : "Voir le passage dans le document"}
+      </button>
+      {open && (
+        <blockquote className="border-mint bg-paper text-ink/85 mt-1.5 rounded-r-md border-l-2 px-2.5 py-2 text-xs leading-relaxed">
+          {highlightPassage(passage, excerpt).map((part, k) =>
+            part.mark ? (
+              <mark key={k} className="bg-mint/60 text-ink rounded-sm px-0.5">
+                {part.text}
+              </mark>
+            ) : (
+              <span key={k}>{part.text}</span>
+            ),
+          )}
+          <span className="text-muted-foreground mt-1.5 block">Surligné : les phrases reprises dans la réponse.</span>
+        </blockquote>
+      )}
+    </div>
+  );
+}
+
+/** Liste détaillée d'une réponse (ex. médecins non conformes) : 8 lignes, puis « Afficher les autres ». */
+function AnswerItems({ items, onNavigate }: { items: AskItem[]; onNavigate?: () => void }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? items : items.slice(0, 8);
+  return (
+    <div className="space-y-1.5">
+      <p className="text-muted-foreground text-xs">Détail : touchez un médecin pour ouvrir sa fiche.</p>
+      <ol className="border-line divide-line divide-y rounded-lg border bg-white">
+        {shown.map((item, k) => (
+          <li key={k} className="px-2.5 py-2">
+            {item.link ? (
+              <Link to={item.link} onClick={onNavigate} className="text-pine text-sm font-medium underline-offset-2 hover:underline">
+                {item.text}
+              </Link>
+            ) : (
+              <p className="text-ink text-sm">{item.text}</p>
+            )}
+            {item.detail && <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">{item.detail}</p>}
+          </li>
+        ))}
+      </ol>
+      {items.length > 8 && (
+        <button
+          type="button"
+          onClick={() => setAll((a) => !a)}
+          className="text-pine cursor-pointer text-xs font-medium underline underline-offset-2"
+        >
+          {all ? "Réduire la liste" : `Afficher les ${items.length - 8} autres`}
+        </button>
+      )}
+    </div>
+  );
 }
 
 export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
   const [question, setQuestion] = useState("");
-  const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  const { exchanges, setExchanges } = useAssistant();
   const bottomRef = useRef<HTMLDivElement>(null);
+  // Grand écran : l'assistant est une colonne à côté de la page, il reste ouvert quand on suit un lien.
+  // Tablette et mobile : il recouvre la page, on le ferme (la conversation est gardée).
+  const isWide = useMediaQuery("(min-width: 1280px)");
+  const onNavigate = isWide ? undefined : onClose;
+  const lastMonth = format(subMonths(new Date(), 1), "MMMM", { locale: fr });
   const products = useProducts();
   const product = products.data?.find((p) => p.id === context.productId);
 
@@ -60,7 +149,10 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
     },
     { group: "Informations médicales", questions: ["Quelle différence entre Gram positif et Gram négatif ?"] },
     { group: "Utiliser NOOR", questions: ["Comment remplir ma semaine ?", "Comment déclarer un effet indésirable ?"] },
-    { group: "Mes chiffres", questions: ["Quel est mon CPA ?", "Quels produits sont en retard sur l'objectif de ventes ?"] },
+    {
+      group: "Mes chiffres",
+      questions: ["Quel est mon CPA ?", `Quels médecins F1 ne sont pas conformes en ${lastMonth} ?`],
+    },
   ];
 
   const ask = useMutation({
@@ -103,9 +195,23 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
             <p className="text-xs text-[#CFEDE7]">Produits, mode d'emploi et vos chiffres</p>
           </div>
         </div>
-        <Button variant="ghost" size="icon" className="text-mint hover:bg-white/10 hover:text-white" onClick={onClose} aria-label="Fermer l'assistant">
-          <X />
-        </Button>
+        <div className="flex items-center gap-1">
+          {exchanges.length > 0 && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-mint hover:bg-white/10 hover:text-white"
+              onClick={() => setExchanges([])}
+              aria-label="Nouvelle conversation"
+              title="Nouvelle conversation"
+            >
+              <RotateCcw />
+            </Button>
+          )}
+          <Button variant="ghost" size="icon" className="text-mint hover:bg-white/10 hover:text-white" onClick={onClose} aria-label="Fermer l'assistant">
+            <X />
+          </Button>
+        </div>
       </div>
 
       <div className="flex-1 space-y-5 overflow-y-auto p-4" aria-live="polite">
@@ -160,6 +266,9 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
                   {e.response.refused && <Info className="mt-0.5 size-4 shrink-0" />}
                   {e.response.answer}
                 </p>
+                {e.response.items && e.response.items.length > 0 && (
+                  <AnswerItems items={e.response.items} onNavigate={onNavigate} />
+                )}
                 {e.response.citations.length > 0 && (
                   <div className="space-y-2">
                     <p className="text-muted-foreground text-xs">Sources</p>
@@ -169,8 +278,10 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
                       <figure key={j} className="border-line rounded-lg border bg-white p-2.5">
                         <figcaption className="text-ink flex items-center gap-1.5 text-xs font-medium">
                           <Icon className="text-pine size-3.5 shrink-0" />
-                          {c.document_title}
-                          {c.page !== null && <span className="text-muted-foreground font-normal">{`, section ${c.page}`}</span>}
+                          <span>
+                            {c.document_title}
+                            {c.page !== null && <span className="text-muted-foreground font-normal">{`, section ${c.page}`}</span>}
+                          </span>
                         </figcaption>
                         {c.section && <p className="text-muted-foreground mt-0.5 text-xs">{c.section}</p>}
                         {/* L'extrait n'est pas répété s'il figure déjà mot pour mot dans la réponse */}
@@ -179,8 +290,9 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
                             {c.excerpt}
                           </blockquote>
                         )}
+                        {c.passage && <SourcePassage passage={c.passage} excerpt={c.excerpt} />}
                         {c.link && (
-                          <Link to={c.link} onClick={onClose} className="text-pine mt-1.5 inline-block text-xs font-medium underline underline-offset-2">
+                          <Link to={c.link} onClick={onNavigate} className="text-pine mt-1.5 inline-block text-xs font-medium underline underline-offset-2">
                             Vérifier dans la page
                           </Link>
                         )}

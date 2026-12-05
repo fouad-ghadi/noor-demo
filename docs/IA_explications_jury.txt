@@ -93,6 +93,24 @@ Extension (Nov. 2026): the assistant also answers two new kinds of questions
     « L'IA ne calcule rien de tête : elle appelle les mêmes fonctions que
       l'application, et montre où vérifier. »
 
+Lab feedback (5 Dec. 2026): CPA ANALYSIS, beyond reporting.
+    "Which F1 doctors are not compliant in November?" -> tool analyse_cpa
+    (backend/app/ai/crm_data.py). The code (not the AI) lists every targeted doctor
+    seen less often than planned (F1: 1 visit, F2: 2) with planned vs done, and
+    looks for the CAUSE in that month's planning: no visit planned, visit cancelled
+    (with its reason) or postponed, past visit without a report. Segment A first.
+    Check printed in the answer: compliant + non-compliant = targeted, so the CPA
+    is the same as on the Statistics page. Each doctor opens their record in 1 click.
+    Default month = last COMPLETE month (the current month is never finished).
+    Product answers: "Voir le passage dans le document" shows the whole RCP section
+    with the sentences used highlighted. Out-of-documents questions ("price of
+    Amoxira?") are refused and the answer lists what the RCP does cover; a guard
+    stops unrelated questions ("who won the World Cup?") from matching a random
+    guide section. Tests: backend/tests/test_chatbot_demo.py.
+    To say to the jury:
+    « Le chatbot ne se contente pas de donner le CPA : il dit quels médecins
+      manquent, de combien de visites, et pourquoi d'après le planning. »
+
 
 3. PHARMACOVIGILANCE (detecting adverse effects)
 ------------------------------------------------

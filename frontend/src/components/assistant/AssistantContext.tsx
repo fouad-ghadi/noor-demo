@@ -8,7 +8,10 @@
  * l'assistant IA s'en servira pour répondre « dans le contexte » : par exemple
  * proposer les produits adaptés au médecin affiché, ou pré-remplir un compte-rendu.
  */
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+
+import type { AskResponse } from "@/api/ai";
+import { useAuth } from "@/auth/AuthContext";
 
 export type PageName =
   | "dashboard"
@@ -35,11 +38,22 @@ export interface PageContext {
   delegueId?: number;
 }
 
+/** Un échange avec l'assistant : la question, puis la réponse (ou l'erreur). */
+export interface Exchange {
+  question: string;
+  response?: AskResponse;
+  error?: string;
+}
+
 interface AssistantState {
   context: PageContext;
   setContext: (ctx: PageContext) => void;
   open: boolean;
   setOpen: (open: boolean) => void;
+  /** La conversation est gardée ici (et non dans le panneau) : elle survit à la fermeture du panneau,
+   *  par exemple quand on clique sur un médecin de la liste puis qu'on rouvre l'assistant. */
+  exchanges: Exchange[];
+  setExchanges: Dispatch<SetStateAction<Exchange[]>>;
 }
 
 const DEFAULT_CONTEXT: PageContext = { page: "other", title: "NOOR" };
@@ -48,7 +62,24 @@ const AssistantCtx = createContext<AssistantState | null>(null);
 export function AssistantProvider({ children }: { children: ReactNode }) {
   const [context, setContext] = useState<PageContext>(DEFAULT_CONTEXT);
   const [open, setOpen] = useState(false);
-  return <AssistantCtx.Provider value={{ context, setContext, open, setOpen }}>{children}</AssistantCtx.Provider>;
+  // Conversation rangée avec l'identifiant de son auteur : si une autre personne se connecte,
+  // elle repart d'une conversation vide (on ne montre pas les chiffres du compte précédent)
+  const userId = useAuth().user?.id;
+  const [store, setStore] = useState<{ owner: number | undefined; list: Exchange[] }>({ owner: undefined, list: [] });
+  const exchanges = store.owner === userId ? store.list : [];
+  const setExchanges: Dispatch<SetStateAction<Exchange[]>> = useCallback(
+    (update) =>
+      setStore((prev) => {
+        const current = prev.owner === userId ? prev.list : [];
+        return { owner: userId, list: typeof update === "function" ? update(current) : update };
+      }),
+    [userId],
+  );
+  return (
+    <AssistantCtx.Provider value={{ context, setContext, open, setOpen, exchanges, setExchanges }}>
+      {children}
+    </AssistantCtx.Provider>
+  );
 }
 
 export function useAssistant(): AssistantState {

@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from app.ai import llm
 from app.ai.pharmacovigilance import normalize
-from app.ai.rag_assistant import Passage, _best_sentences, _bm25, tokenize
+from app.ai.rag_assistant import Passage, _best_sentences, _bm25, covers_question, tokenize
 from app.ai.schemas import AskRequest, AskResponse, Citation
 
 GUIDE_FILE = Path(__file__).resolve().parents[3] / "docs" / "guide" / "guide_noor.md"
@@ -75,10 +75,11 @@ REFUSAL = (
 
 
 def _cite(p: Passage, excerpt: str) -> Citation:
-    return Citation(document_id=0, document_title=GUIDE_TITLE, page=p.section_no, section=p.section_title, excerpt=excerpt)
+    return Citation(document_id=0, document_title=GUIDE_TITLE, page=p.section_no, section=p.section_title, excerpt=excerpt,
+                    passage=p.text)
 
 
-def answer(db: Session, request: AskRequest) -> AskResponse:
+def answer(db: Session, request: AskRequest, strict: bool = False) -> AskResponse:
     """Répond à une question « mode d'emploi » à partir du guide, avec la section citée."""
     query = guide_tokens(request.question)
     corpus = load_passages()
@@ -91,7 +92,8 @@ def answer(db: Session, request: AskRequest) -> AskResponse:
         ranked = sorted(((s * 1.5 if p.section_title.startswith("Vocabulaire") else s, p) for s, p in ranked),
                         key=lambda x: -x[0])
     # Seuil plus bas que pour les RCP : le guide est court, ses mots-clés reviennent souvent
-    if not query or not ranked or ranked[0][0] < MIN_SCORE:
+    # strict : question sans aucun mot du CRM, on exige que la section couvre la moitié des mots de la question
+    if not query or not ranked or ranked[0][0] < MIN_SCORE or (strict and not covers_question(query, ranked[0][1])):
         return AskResponse(answer=REFUSAL, citations=[], refused=True, kind="guide")
 
     top = [p for _, p in ranked[:4]]

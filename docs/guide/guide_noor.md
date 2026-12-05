@@ -50,7 +50,7 @@ La page Statistiques montre, pour un mois : les jours travaillés (jours ouvrés
 
 ## 12. Améliorer son CPA et sa couverture
 
-Pour améliorer le CPA, voyez en priorité les médecins F2 qui n'ont eu qu'une visite ce mois-ci, puis les médecins F1 pas encore vus. La carte « Médecins à revoir » du tableau de bord les liste (F2 non vus depuis 21 jours, F1 non vus depuis 35 jours) et la carte « Visites recommandées » propose une date et un créneau. Vous pouvez aussi demander à l'assistant NOOR « Quels médecins F2 n'ai-je pas encore vus deux fois ce mois-ci ? ».
+Pour améliorer le CPA, voyez en priorité les médecins F2 qui n'ont eu qu'une visite ce mois-ci, puis les médecins F1 pas encore vus. La carte « Médecins à revoir » du tableau de bord les liste (F2 non vus depuis 21 jours, F1 non vus depuis 35 jours) et la carte « Visites recommandées » propose une date et un créneau. Vous pouvez aussi demander à l'assistant NOOR « Quels médecins F2 n'ai-je pas encore vus deux fois ce mois-ci ? ». Pour comprendre un CPA passé, demandez « Quels médecins F1 ne sont pas conformes en novembre ? » : l'assistant liste les médecins ciblés jamais visités ou visités moins souvent que prévu, avec les visites prévues et réalisées, et la cause trouvée dans le planning (aucune visite planifiée, visite annulée ou reportée, compte-rendu non saisi).
 
 ## 13. Analyse des ventes
 
@@ -66,7 +66,7 @@ La page Catalogue médicaments présente les produits du laboratoire avec leur p
 
 ## 16. Utiliser l'assistant NOOR
 
-Ouvrez l'assistant avec le bouton NOOR en haut de l'écran. Il répond à trois types de questions : les produits (posologie, contre-indications, interactions, grossesse), à partir des RCP validés ; le fonctionnement du CRM, à partir de ce guide ; et vos propres chiffres (CPA, couverture, médecins à revoir, tournée, objectifs, comptes-rendus en attente), lus dans vos données. Chaque réponse cite sa source. S'il ne trouve pas l'information dans les documents validés, il le dit au lieu d'inventer.
+Ouvrez l'assistant avec le bouton NOOR en haut de l'écran. Il répond à trois types de questions : les produits (posologie, contre-indications, interactions, grossesse), à partir des RCP validés ; le fonctionnement du CRM, à partir de ce guide ; et vos propres chiffres (CPA, couverture, médecins à revoir, tournée, objectifs, comptes-rendus en attente), lus dans vos données. Chaque réponse cite sa source : cliquez sur « Voir le passage dans le document » pour lire la section complète, avec les phrases utilisées surlignées. Pour vos chiffres, le lien « Vérifier dans la page » ouvre la page où les retrouver, et les médecins listés s'ouvrent d'un clic. S'il ne trouve pas l'information dans les documents validés, il le dit au lieu d'inventer. La conversation reste affichée quand vous fermez puis rouvrez l'assistant ; le bouton « Nouvelle conversation » l'efface.
 
 ## 17. Superviseur : la vue équipe
 

@@ -169,6 +169,39 @@ REFUSAL = (
     "Je ne trouve pas cette information dans les documents validés du laboratoire. "
     "Je ne peux donc pas répondre : orientez le médecin vers le RCP officiel ou le service médical."
 )
+# Question qui ne correspond à aucune source (ni produit, ni guide, ni vos chiffres) : on le dit, sans inventer
+REFUSAL_GENERAL = (
+    "Je ne trouve pas cette information dans les documents validés de NOOR (fiches des produits, fiches médicales, "
+    "guide d'utilisation) ni dans vos données. Je préfère ne pas répondre plutôt que d'inventer. "
+    "Je peux vous aider sur vos produits, le fonctionnement de NOOR et vos chiffres (CPA, tournée, objectifs)."
+)
+
+
+def refusal_for(brands: set[str]) -> str:
+    """
+    Refus explicite. Si un produit est visé, on dit ce que ses documents validés contiennent :
+    le délégué voit que l'information manque vraiment (et n'a pas été « oubliée » par l'assistant).
+    """
+    if len(brands) != 1:
+        return REFUSAL
+    brand = next(iter(brands))
+    titles = [p.section_title.lower() for p in _load_passages() if p.brand == brand]
+    if not titles:
+        return REFUSAL
+    covered = ", ".join(titles)
+    return (f"Je ne trouve pas cette information dans les documents validés {_de(brand)}. Son RCP couvre "
+            f"uniquement : {covered}. Je préfère ne pas répondre plutôt que d'inventer : orientez le médecin vers le RCP "
+            f"officiel ou le service médical du laboratoire.")
+
+
+def covers_question(query: list[str], passage: Passage, share: float = 0.5) -> bool:
+    """
+    Garde-fou pour les questions « hors sujet » : au moins la moitié des mots utiles de la question
+    doivent figurer dans le passage. Sans lui, « Qui a gagné la coupe du monde ? » trouverait la section
+    du guide sur les coupures réseau (« coupe ») et répondrait à côté.
+    """
+    words = set(query)
+    return bool(words) and len(words & set(passage.tokens)) >= share * len(words)
 
 
 # « Bonjour », « Salam », « Merci »... : on répond poliment au lieu de refuser
@@ -195,7 +228,8 @@ def answer(db: Session, user: User, request: AskRequest) -> AskResponse:
         return AskResponse(answer=WELCOME, citations=[], kind="guide")
     howto = crm_data.is_howto(request.question)
     detected = crm_data.detect_tool(db, user, request.question)
-    if detected and not howto:
+    # « Pourquoi mon CPA est bas ? » commence comme une question « mode d'emploi » mais demande une analyse des données
+    if detected and (not howto or detected[0] == "analyse_cpa"):
         return crm_data.answer(db, user, request, detected)
     if _named_brands(db, request.question):
         product = answer_product(db, user, request)
@@ -211,14 +245,18 @@ def answer(db: Session, user: User, request: AskRequest) -> AskResponse:
     if howto or crm_guide.mentions_crm(request.question):
         guide = crm_guide.answer(db, request)
         return guide if not guide.refused else answer_product(db, user, request)
-    product = answer_product(db, user, request)
+    # Ni produit cité, ni mot du CRM, ni question « comment » : on n'accepte une réponse que si le passage
+    # trouvé couvre vraiment la question (garde-fou contre « Qui a gagné la coupe du monde ? »)
+    product = answer_product(db, user, request, strict=True)
     if not product.refused:
         return product
-    guide = crm_guide.answer(db, request)
-    return guide if not guide.refused else product
+    guide = crm_guide.answer(db, request, strict=True)
+    if not guide.refused:
+        return guide
+    return AskResponse(answer=REFUSAL_GENERAL, citations=[], refused=True, kind="guide")
 
 
-def answer_product(db: Session, user: User, request: AskRequest) -> AskResponse:
+def answer_product(db: Session, user: User, request: AskRequest, strict: bool = False) -> AskResponse:
     """Répond à une question produit à partir des documents validés, avec citations."""
     brands = _target_brands(db, request)
     # Les noms de produits servent au filtrage : on les retire des mots recherchés
@@ -234,8 +272,8 @@ def answer_product(db: Session, user: User, request: AskRequest) -> AskResponse:
     # comme « posologie » (présent dans presque tous les RCP, donc peu « rare ») suffit alors.
     # Un mot absent du RCP (« prix ») vaut toujours 0 : la question reste refusée.
     min_score = 1.0 if brands else 2.0
-    if not query or not ranked or ranked[0][0] < min_score:
-        return AskResponse(answer=REFUSAL, citations=[], refused=True)
+    if not query or not ranked or ranked[0][0] < min_score or (strict and not covers_question(query, ranked[0][1])):
+        return AskResponse(answer=refusal_for(brands), citations=[], refused=True)
 
     docs = {
         d.file_path: d
@@ -250,6 +288,7 @@ def answer_product(db: Session, user: User, request: AskRequest) -> AskResponse:
             page=p.section_no,
             section=p.section_title,
             excerpt=excerpt,
+            passage=p.text,  # section entière : le délégué peut lire l'extrait dans son contexte
         )
 
     top = [p for _, p in ranked[:5]]
@@ -261,8 +300,12 @@ def answer_product(db: Session, user: User, request: AskRequest) -> AskResponse:
     kept = [p for s, p in ranked[:2] if s >= 0.6 * ranked[0][0]]
     excerpts = [(p, _best_sentences(p, query)) for p in kept]
     brands_found = list(dict.fromkeys(p.brand for p, _ in excerpts))
-    if len(brands_found) == 1:
-        text = f"D'après le RCP {_de(brands_found[0])} : " + " ".join(ex for _, ex in excerpts)
+    if len(brands_found) == 1 and len(excerpts) == 1:
+        p, ex = excerpts[0]
+        text = f"D'après le RCP {_de(p.brand)}, section « {p.section_title} » : {ex}"
+    elif len(brands_found) == 1:
+        # Deux sections du même RCP : une ligne par section, pour que l'on voie d'où vient chaque phrase
+        text = f"D'après le RCP {_de(brands_found[0])} :\n" + "\n".join(f"• {p.section_title} : {ex}" for p, ex in excerpts)
     else:
         text = "D'après les documents validés : " + " ".join(f"pour {p.brand}, {ex}" for p, ex in excerpts)
     return AskResponse(answer=text, citations=[cite(p, ex) for p, ex in excerpts])

@@ -77,11 +77,22 @@ export interface AskResponse {
     page: number | null;
     section: string | null;
     excerpt: string;
+    /** Section complète du document d'où vient l'extrait (affichée sur demande, extrait surligné). */
+    passage?: string | null;
     /** Page de l'application où vérifier l'information (réponses sur vos chiffres). */
     link: string | null;
   }[];
   refused: boolean;
   kind: AskKind;
+  /** Liste détaillée (ex. médecins non conformes au ciblage), chaque ligne avec un lien vers la fiche. */
+  items?: AskItem[];
+}
+
+/** Une ligne de détail d'une réponse « vos chiffres » (un médecin, avec ce qui ne va pas). */
+export interface AskItem {
+  text: string;
+  detail: string | null;
+  link: string | null;
 }
 
 /** ✨ Une visite recommandée, avec ses raisons. */

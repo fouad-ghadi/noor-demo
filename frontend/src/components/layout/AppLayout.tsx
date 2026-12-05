@@ -301,7 +301,8 @@ export function AppLayout() {
         </aside>
       )}
       <Sheet open={open && !isWide} onOpenChange={setOpen}>
-        <SheetContent side="right" className="p-0 [&>button:last-child]:hidden">
+        {/* Un peu plus large sur tablette (listes de médecins, passages de documents) */}
+        <SheetContent side="right" className="p-0 sm:max-w-md [&>button:last-child]:hidden">
           <SheetTitle className="sr-only">Assistant NOOR</SheetTitle>
           <ErrorBoundary compact title="L'assistant a rencontré un problème d'affichage.">
             <AssistantPanel context={context} onClose={() => setOpen(false)} />

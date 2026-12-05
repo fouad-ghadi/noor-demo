@@ -119,6 +119,10 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   tournée, objectifs, comptes-rendus en attente ; tool use avec Claude via `llm.run_tools`, mots-clés sinon ; droits via
   `access`) ; « comment… » → guide `docs/guide/guide_noor.md` (`ai/crm_guide.py`, à tenir à jour quand un écran change) ;
   sinon RCP. Réponse : `kind` (produit/guide/donnees) + `Citation.link` (page où vérifier).
+  **Analyse du CPA** (retour labo 5 déc. 2026) : outil `analyse_cpa` (médecins ciblés non conformes d'un mois, prévu/réalisé,
+  cause tirée du planning ; défaut = dernier mois complet ; `AskResponse.items` = liste cliquable). `Citation.passage` = section
+  complète, surlignée dans le panneau (`lib/highlight.ts`). Hors documents : refus + garde-fou `covers_question`.
+  Conversation gardée dans `AssistantContext`. Tests et questions de démo : `tests/test_chatbot_demo.py`, `docs/DEMO_CHATBOT.md`.
 - Pharmacovigilance : analyse à chaque `submit_report` (`visit_service._scan_pharmacovigilance`) et `scan_all` à la fin du seed ;
   alertes PV en tête de liste. Évaluation : `backend/scripts/evaluer_pharmacovigilance.py` (12/12, 0 fausse alerte).
   **Conforme à la procédure** : effets + situations particulières (grossesse/allaitement, surdosage, mésusage,

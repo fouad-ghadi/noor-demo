@@ -65,8 +65,8 @@ def test_mon_cpa_identique_a_la_page_statistiques(db, users):
     row = activity_service.delegue_activity(db, hamza)  # même calcul que la page Statistiques
     response = ask(db, hamza, "Quel est mon CPA ?")
     assert response.answer.startswith("Votre CPA est de " + crm_data.fmt_pct(row.cpa_pct))
-    assert f"{row.f1_ok} médecins F1 sur {row.targeted_f1}" in response.answer
-    assert f"{row.f2_ok} médecins F2 sur {row.targeted_f2}" in response.answer
+    assert f"{crm_data._plural(row.f1_ok, 'médecin')} F1 sur {row.targeted_f1}" in response.answer
+    assert f"{crm_data._plural(row.f2_ok, 'médecin')} F2 sur {row.targeted_f2}" in response.answer
     assert response.citations[0].link == "/statistiques"
 
 
