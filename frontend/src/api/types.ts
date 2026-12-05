@@ -116,6 +116,8 @@ export interface Visit {
   planned_at: string;
   actual_at: string | null;
   status: VisitStatus;
+  /** Rendez-vous confirmé avec le cabinet : « Imprévu ? » ne le déplace jamais. */
+  confirmed: boolean;
   duration_min: number | null;
   feedback: Feedback | null;
   prescription_feedback: PrescriptionFeedback | null;

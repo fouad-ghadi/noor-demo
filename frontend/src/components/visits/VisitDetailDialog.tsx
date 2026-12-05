@@ -2,14 +2,20 @@
  * Détail d'une visite (clic dans le planning ou l'agenda du jour) + actions :
  * préparer la visite, rédiger le compte-rendu, déplacer, annuler / reporter, itinéraire, fiche médecin.
  */
-import { CalendarClock, CalendarX2, ClipboardList, FileText, MapPin, Navigation, Stethoscope } from "lucide-react";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CalendarClock, CalendarX2, ClipboardList, FileText, Lock, LockOpen, MapPin, Navigation, Stethoscope } from "lucide-react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 
+import { api } from "@/api/client";
 import type { Visit } from "@/api/types";
 import { SegmentBadge, VisitStatusBadge } from "@/components/shared/badges";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { invalidateVisitData } from "@/hooks/queries";
 import { daysFromToday, formatLongDay, formatTime } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { VisitHistoryItem } from "./VisitHistory";
 
 interface Props {
@@ -66,6 +72,9 @@ export function VisitDetailDialog({ visit, readOnly, onOpenChange, onMove, onCan
           ) : (
             <div className="flex flex-wrap items-center gap-2">
               <VisitStatusBadge status={visit.status} pending={visit.report_pending} />
+              {isPlanned && !visit.report_pending && (
+                <ConfirmedToggle key={`${visit.id}-${visit.confirmed}`} visit={visit} readOnly={readOnly} />
+              )}
               {visit.cancel_reason && <span className="text-muted-foreground text-xs">Motif : {visit.cancel_reason}</span>}
               {visit.notes && <p className="text-muted-foreground w-full text-xs">Objectif : {visit.notes}</p>}
             </div>
@@ -108,5 +117,47 @@ export function VisitDetailDialog({ visit, readOnly, onOpenChange, onMove, onCan
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Rendez-vous confirmé avec le cabinet (ou non). « Imprévu ? » ne déplace jamais un rendez-vous confirmé.
+ * Déplacer la visite le remet « non confirmé » (nouvelle heure à reconfirmer).
+ */
+function ConfirmedToggle({ visit, readOnly }: { visit: Visit; readOnly?: boolean }) {
+  const queryClient = useQueryClient();
+  const [confirmed, setConfirmed] = useState(visit.confirmed);
+  const toggle = useMutation({
+    mutationFn: () => api.confirmVisit(visit.id, !confirmed),
+    onSuccess: (v) => {
+      setConfirmed(v.confirmed);
+      invalidateVisitData(queryClient);
+      toast.success(v.confirmed ? "Rendez-vous confirmé" : "Rendez-vous à confirmer", {
+        description: v.confirmed ? "Il gardera son heure en cas d'imprévu." : undefined,
+      });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  if (readOnly) {
+    return confirmed ? (
+      <span className="text-pine flex items-center gap-1 text-xs font-medium">
+        <Lock className="size-3.5" /> RDV confirmé
+      </span>
+    ) : null;
+  }
+  return (
+    <button
+      type="button"
+      aria-pressed={confirmed}
+      onClick={() => toggle.mutate()}
+      disabled={toggle.isPending}
+      className={cn(
+        "flex min-h-8 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-xs font-medium",
+        confirmed ? "border-pine bg-pine text-white" : "border-line text-muted-foreground hover:bg-mint-wash bg-white",
+      )}
+    >
+      {confirmed ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}
+      {confirmed ? "RDV confirmé" : "Marquer le RDV comme confirmé"}
+    </button>
   );
 }

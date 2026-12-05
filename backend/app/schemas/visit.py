@@ -51,6 +51,7 @@ class VisitOut(BaseModel):
     planned_at: datetime
     actual_at: datetime | None
     status: str
+    confirmed: bool = False          # rendez-vous confirmé avec le cabinet
     duration_min: int | None
     feedback: str | None
     prescription_feedback: str | None
@@ -86,6 +87,7 @@ class VisitOut(BaseModel):
             planned_at=v.planned_at,
             actual_at=v.actual_at,
             status=v.status,
+            confirmed=bool(v.confirmed),
             duration_min=v.duration_min,
             feedback=v.feedback,
             prescription_feedback=v.prescription_feedback,
@@ -128,6 +130,11 @@ class VisitCreate(BaseModel):
 class VisitReschedule(BaseModel):
     """Déplacer une visite planifiée (glisser dans le calendrier)."""
     planned_at: datetime
+
+
+class VisitConfirm(BaseModel):
+    """Rendez-vous confirmé (ou non) avec le cabinet du médecin."""
+    confirmed: bool
 
 
 class VisitCancel(BaseModel):

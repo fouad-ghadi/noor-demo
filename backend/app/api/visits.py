@@ -4,7 +4,7 @@ from datetime import datetime
 from fastapi import APIRouter
 
 from app.api.deps import DB, CurrentUser
-from app.schemas.visit import VisitCancel, VisitCreate, VisitOut, VisitReport, VisitReschedule
+from app.schemas.visit import VisitCancel, VisitConfirm, VisitCreate, VisitOut, VisitReport, VisitReschedule
 from app.services import visit_service
 
 router = APIRouter(prefix="/visits", tags=["Visites"])
@@ -44,6 +44,12 @@ def plan_visit(data: VisitCreate, db: DB, user: CurrentUser):
 def reschedule_visit(visit_id: int, data: VisitReschedule, db: DB, user: CurrentUser):
     """Déplacer une visite planifiée."""
     return VisitOut.from_model(visit_service.reschedule_visit(db, user, visit_id, data))
+
+
+@router.patch("/{visit_id}/confirm", response_model=VisitOut)
+def confirm_visit(visit_id: int, data: VisitConfirm, db: DB, user: CurrentUser):
+    """Marquer le rendez-vous comme confirmé (ou non) avec le cabinet du médecin."""
+    return VisitOut.from_model(visit_service.set_confirmed(db, user, visit_id, data.confirmed))
 
 
 @router.post("/{visit_id}/cancel", response_model=VisitOut)

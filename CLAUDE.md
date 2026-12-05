@@ -164,6 +164,14 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   carte ; outil chatbot `ventes_produit` ; **mode hors connexion de démo** (`lib/offline.ts`, `OfflineBanner.tsx` :
   « Simuler une coupure réseau », comptes-rendus gardés dans localStorage puis synchronisés). Colonnes ajoutées à une
   base existante par `database.add_missing_columns` (pas besoin de relancer le seed). Tests : `tests/test_journee_complete.py`.
+- **Copilote explicable (retour du laboratoire, 5 déc. 2026)** : `week_planner.plan_week` note chaque visite sur 100
+  (`ScoreBreakdown` : ciblage 40, fréquence 35 = visites du mois dues pour le CPA + retard, proximité 25) ; règles `RULES` :
+  ciblé toujours avant hors cible, hors cible seulement pour combler une place à < 2 km d'un arrêt (`role="comble"`), sinon place libre ;
+  ciblé placé le jour où il reçoit dont la tournée est la plus proche (< 12 km, autre ville = autre journée). Composant `ArbitrationScore.tsx`.
+  `Visit.confirmed` (RDV confirmé, seed `mark_confirmed_appointments`, `Random(2028)` ; PATCH `/visits/{id}/confirm` ; déplacer = à reconfirmer).
+  « Imprévu ? » → « Un médecin annule » (`_replan_cancellation`) : RDV confirmés jamais déplacés, place libérée proposée à un ciblé
+  près du trajet, réordonnancement gardé seulement s'il raccourcit le trajet, nouveau RDV pour le ciblé qui annule ;
+  apply = `annuler` / `deplacer` / `ajouter`. Légende `shared/DemoStatusLegend.tsx`. Tests : `tests/test_copilote_arbitrage.py`.
 - Recommandations : carte « Visites recommandées » (`components/dashboard/RecommendedVisits.tsx`) avec « Planifier ».
 - Catalogue médicaments (`/produits`, `pages/products/ProductsPage.tsx`) : grille animée (CSS, coupée par
   prefers-reduced-motion), filtres par gamme + recherche (`src/lib/catalogue.ts`, testé par `npm test` / vitest),

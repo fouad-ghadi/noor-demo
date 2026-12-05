@@ -11,7 +11,7 @@ Une visite « planifiee » dont la date est passée = compte-rendu en attente.
 """
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -27,6 +27,8 @@ class Visit(Base):
     planned_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     actual_at: Mapped[datetime | None] = mapped_column(DateTime)
     status: Mapped[str] = mapped_column(String(20), default="planifiee", index=True)
+    # Rendez-vous confirmé avec le cabinet : le copilote ne le déplace jamais (« Imprévu ? »)
+    confirmed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
 
     # --- Compte-rendu (rempli quand la visite est réalisée) ---
     duration_min: Mapped[int | None] = mapped_column(Integer)

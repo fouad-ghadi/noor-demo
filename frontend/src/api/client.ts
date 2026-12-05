@@ -131,6 +131,8 @@ export const api = {
     apiRequest<Visit>("POST", "/visits", { doctor_id, planned_at, notes }),
   rescheduleVisit: (id: number, planned_at: string) =>
     apiRequest<Visit>("PATCH", `/visits/${id}/reschedule`, { planned_at }),
+  confirmVisit: (id: number, confirmed: boolean) =>
+    apiRequest<Visit>("PATCH", `/visits/${id}/confirm`, { confirmed }),
   cancelVisit: (id: number, reason: string, postpone = false, new_planned_at?: string) =>
     apiRequest<Visit>("POST", `/visits/${id}/cancel`, { reason, postpone, new_planned_at }),
   submitReport: (id: number, data: VisitReportInput) => apiRequest<Visit>("PUT", `/visits/${id}/report`, data),

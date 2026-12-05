@@ -39,6 +39,7 @@ def get_db():
 NEW_COLUMNS = [
     ("visits", "report_summary", "TEXT"),
     ("doctors", "establishment", "VARCHAR(120)"),
+    ("visits", "confirmed", "BOOLEAN NOT NULL DEFAULT 0"),
 ]
 
 

@@ -3,7 +3,7 @@
  * (réunion, formation, congé...). Utilisée pour la vue « jour », et pour la vue « semaine » sur mobile.
  */
 import { isSameDay, isToday, parseISO } from "date-fns";
-import { CalendarOff, ChevronRight, FileText, Trash2 } from "lucide-react";
+import { CalendarOff, ChevronRight, FileText, Lock, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import type { AgendaEvent, Visit } from "@/api/types";
@@ -87,8 +87,13 @@ export function AgendaList({ days, visits, events = [], onDeleteEvent, readOnly,
                       <p className="text-muted-foreground truncate text-xs">
                         {v.doctor_specialty}, {v.doctor_district}
                       </p>
-                      <div className="mt-1">
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         <VisitStatusBadge status={v.status} pending={v.report_pending} />
+                        {v.confirmed && v.status === "planifiee" && !v.report_pending && (
+                          <span className="text-pine flex items-center gap-1 text-[11px] font-medium">
+                            <Lock className="size-3" /> RDV confirmé
+                          </span>
+                        )}
                       </div>
                     </div>
                     {v.report_pending && !readOnly ? (

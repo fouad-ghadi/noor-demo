@@ -27,3 +27,10 @@ export function delegateColor(delegueId: number, allIds: number[]): string {
 /** Tendance de l'activité : couverture et CPA (deux couleurs voisines de la palette validée ci-dessus). */
 export const COVERAGE_COLOR = DELEGATE_COLORS[0];
 export const CPA_COLOR = DELEGATE_COLORS[1];
+
+/** Arbitrage du copilote (ciblage, fréquence, proximité) : trois couleurs voisines de la palette validée. */
+export const ARBITRATION_COLORS = {
+  ciblage: DELEGATE_COLORS[0],
+  frequence: DELEGATE_COLORS[1],
+  proximite: DELEGATE_COLORS[2],
+} as const;

@@ -980,6 +980,21 @@ def write_duplicates_doc(pairs, pv_notes) -> None:
     (REPO_ROOT / "seed_duplicates.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def mark_confirmed_appointments(db) -> None:
+    """
+    Rendez-vous confirmés avec le cabinet (environ un tiers des visites d'aujourd'hui et à venir, plus souvent chez les
+    médecins de potentiel A). « Imprévu ? » garde toujours ces rendez-vous à leur heure.
+    Hasard séparé (comme create_sales) pour ne pas décaler le reste des données.
+    """
+    rng = random.Random(2028)
+    chance = {"A": 0.5, "B": 0.33, "C": 0.2}
+    future = db.query(Visit).filter(Visit.status == VisitStatus.PLANIFIEE, Visit.planned_at >= datetime.combine(
+        TODAY, time(0))).order_by(Visit.id)
+    for visit in future:
+        visit.confirmed = rng.random() < chance[visit.doctor.segment]
+    db.flush()
+
+
 def main() -> None:
     print("→ Réinitialisation de la base noor.db ...")
     Base.metadata.drop_all(bind=engine)
@@ -992,6 +1007,7 @@ def main() -> None:
         events = create_events(db, delegates)
         create_visits(db, delegates, by_delegate, products, pairs, events)
         add_cabinet_profiles(db)
+        mark_confirmed_appointments(db)
         pv_notes = add_pharmacovigilance_notes(db)
         create_objectives(db, delegates)
         n_sales = create_sales(db, products)

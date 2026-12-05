@@ -170,6 +170,20 @@ export interface VisitPreparation {
   visits_this_month: number;
 }
 
+/** Arbitrage du copilote : trois critères notés sur 100, chacun avec sa raison. */
+export interface ScoreBreakdown {
+  /** Sur 40 : F2 > F1 > hors cible, puis potentiel A > B > C. */
+  ciblage: number;
+  /** Sur 35 : visites du mois dues pour le CPA, retard depuis la dernière visite. */
+  frequence: number;
+  /** Sur 25 : distance au centre de la tournée (ou à l'arrêt voisin). */
+  proximite: number;
+  total: number;
+  ciblage_why: string;
+  frequence_why: string;
+  proximite_why: string;
+}
+
 /** 🗓️ « Remplir ma semaine » (backend : app/ai/week_planner.py). */
 export interface PlannedProposal {
   doctor_id: number;
@@ -188,6 +202,11 @@ export interface PlannedProposal {
   distance_km: number | null;
   /** Jours de réception « 1,3 » (0 = lundi) ; null = tous les jours. */
   reception_days: string | null;
+  /** « cible » = couverture du ciblage ; « comble » = hors cible ajouté pour combler une place sur le trajet. */
+  role: "cible" | "comble";
+  breakdown: ScoreBreakdown | null;
+  /** Pourquoi CE médecin CE jour-là, en une phrase. */
+  arbitration: string;
 }
 export interface DayPlan {
   day: string;
@@ -199,6 +218,10 @@ export interface DayPlan {
   proposals: PlannedProposal[];
   route_km: number;
   travel_min: number;
+  /** Places laissées libres (ni ciblé à voir, ni hors cible près du trajet). */
+  free_left: number;
+  /** Bilan de l'arbitrage du jour. */
+  arbitration: string;
 }
 export interface WeekPlan {
   week_start: string;
@@ -207,6 +230,10 @@ export interface WeekPlan {
   total_proposed: number;
   not_placed: number;
   summary: string;
+  targeted: number;
+  fillers: number;
+  /** Règles d'arbitrage, affichées telles quelles. */
+  rules: string[];
 }
 
 /** 📈 Ce que NOOR déduit des ventes (backend : app/ai/sales_insights.py). */
@@ -252,16 +279,23 @@ export interface ClosingReport {
 }
 
 /** ⚡ Imprévu : journée réorganisée (backend : week_planner.replan_day). */
-export type ReplanReason = "retard" | "medecin_absent" | "journee_interrompue";
+export type ReplanReason = "annulation" | "retard" | "medecin_absent" | "journee_interrompue";
 export interface ReplanMove {
-  visit_id: number;
+  /** null pour une visite ajoutée. */
+  visit_id: number | null;
   doctor_id: number;
   doctor_name: string;
   district: string;
-  old_at: string;
-  new_at: string;
-  kind: "decalee" | "reportee";
+  /** null pour une visite ajoutée. */
+  old_at: string | null;
+  /** null pour une visite annulée. */
+  new_at: string | null;
+  /** décalée (même jour), reportée (autre jour), annulée (le médecin a annulé), ajoutée (place libérée, nouveau RDV). */
+  kind: "decalee" | "reportee" | "annulee" | "ajoutee";
   why: string;
+  /** true : fait constaté (annulation), ne peut pas être décoché. */
+  required: boolean;
+  breakdown: ScoreBreakdown | null;
 }
 export interface ReplanProposal {
   day: string;
@@ -269,6 +303,17 @@ export interface ReplanProposal {
   moves: ReplanMove[];
   unchanged: number;
   summary: string;
+  /** Rendez-vous confirmés gardés à leur heure. */
+  locked: { visit_id: number; doctor_name: string; district: string; at: string }[];
+  route_km_before: number | null;
+  route_km_after: number | null;
+}
+/** Ce que le délégué valide : déplacer une visite, l'annuler, ou en ajouter une. */
+export interface ReplanItem {
+  kind: "deplacer" | "annuler" | "ajouter";
+  visit_id?: number | null;
+  doctor_id?: number | null;
+  planned_at?: string | null;
 }
 
 /** 📝 Compte-rendu structuré + points à vérifier (backend : app/ai/report_writer.py). */
@@ -326,8 +371,8 @@ export const aiApi = {
   /** ⚡ Imprévu : proposition de journée réorganisée (rien n'est modifié). */
   replanDay: (data: { day: string; reason: ReplanReason; delay_min?: number; visit_ids?: number[]; from_time?: string | null }) =>
     post<ReplanProposal>("/ai/replan-day", data),
-  /** ✅ Déplacements gardés par le délégué. */
-  applyReplan: (moves: { visit_id: number; planned_at: string }[]) => post<{ moved: number }>("/ai/replan-day/apply", { moves }),
+  /** ✅ Changements gardés par le délégué (annulations, déplacements, visites ajoutées). */
+  applyReplan: (moves: ReplanItem[]) => post<{ moved: number }>("/ai/replan-day/apply", { moves }),
   /** 📝 Compte-rendu structuré à partir de la saisie (écran de vérification). */
   structureReport: (visit_id: number, data: VisitReportInput) => post<StructuredReport>(`/ai/report-structure/${visit_id}`, data),
 };

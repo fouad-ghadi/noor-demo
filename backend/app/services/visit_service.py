@@ -91,10 +91,21 @@ def reschedule_visit(db: Session, user: User, visit_id: int, data: VisitReschedu
     """Déplace une visite planifiée à une autre date / heure."""
     visit = access.get_visit_or_403(db, user, visit_id)
     _ensure_planned(visit)
+    if visit.planned_at != data.planned_at:
+        visit.confirmed = False  # nouvelle heure : le rendez-vous est à reconfirmer avec le cabinet
     visit.planned_at = data.planned_at
     db.commit()
     alert_service.refresh_alerts(db, visit.delegue_id)
     _scan_pharmacovigilance(db, visit)
+    return get_visit(db, user, visit.id)
+
+
+def set_confirmed(db: Session, user: User, visit_id: int, confirmed: bool) -> Visit:
+    """Rendez-vous confirmé avec le cabinet : « Imprévu ? » ne le déplacera jamais."""
+    visit = access.get_visit_or_403(db, user, visit_id)
+    _ensure_planned(visit)
+    visit.confirmed = confirmed
+    db.commit()
     return get_visit(db, user, visit.id)
 
 

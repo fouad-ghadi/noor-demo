@@ -262,6 +262,17 @@ class VisitPreparation(BaseModel):
 
 
 # --- « Remplir ma semaine » ----------------------------------------------------------
+class ScoreBreakdown(BaseModel):
+    """Arbitrage du copilote : trois critères notés sur 100, chacun avec sa raison en clair."""
+    ciblage: int                     # sur 40 : F2 > F1 > hors cible, puis potentiel A > B > C
+    frequence: int                   # sur 35 : visites du mois par rapport au ciblage, retard depuis la dernière visite
+    proximite: int                   # sur 25 : distance au centre de la tournée du jour (ou au trajet)
+    total: int
+    ciblage_why: str
+    frequence_why: str
+    proximite_why: str
+
+
 class PlannedProposal(BaseModel):
     doctor_id: int
     doctor_name: str
@@ -277,6 +288,9 @@ class PlannedProposal(BaseModel):
     longitude: float | None = None
     distance_km: float | None = None # depuis l'arrêt précédent de la tournée (None pour le premier)
     reception_days: str | None = None  # "1,3" = mardi et jeudi ; vide = tous les jours
+    role: str = "cible"              # "cible" (couverture du ciblage) | "comble" (hors cible ajouté sur le trajet)
+    breakdown: ScoreBreakdown | None = None
+    arbitration: str = ""            # la phrase qui résume pourquoi CE médecin CE jour-là
 
 
 class DayPlan(BaseModel):
@@ -289,6 +303,8 @@ class DayPlan(BaseModel):
     proposals: list[PlannedProposal]
     route_km: float = 0              # longueur estimée de la tournée proposée (à vol d'oiseau × 1,3)
     travel_min: int = 0              # temps de trajet estimé (25 km/h en ville)
+    free_left: int = 0               # places laissées libres (ni ciblé à voir, ni hors cible sur le trajet)
+    arbitration: str = ""            # bilan de l'arbitrage du jour (ciblés, hors cible, places libres)
 
 
 class WeekPlan(BaseModel):
@@ -298,6 +314,9 @@ class WeekPlan(BaseModel):
     total_proposed: int
     not_placed: int                  # médecins prioritaires qui ne reçoivent pas les jours disponibles
     summary: str
+    targeted: int = 0                # visites proposées chez des médecins ciblés (F1/F2)
+    fillers: int = 0                 # hors cible ajoutés pour combler une place sur le trajet
+    rules: list[str] = []            # règles d'arbitrage, affichées telles quelles
 
 
 class WeekPlanConfirm(BaseModel):
@@ -319,6 +338,7 @@ class ReplanRequest(BaseModel):
     # "retard" : décaler la suite de la journée de delay_min minutes (ce qui ne tient plus est reporté)
     # "medecin_absent" : reporter les visites choisies (visit_ids)
     # "journee_interrompue" : reporter tout le reste de la journée (urgence, panne, maladie...)
+    # "annulation" : un médecin annule (visit_ids) ; les rendez-vous confirmés ne bougent pas
     reason: str
     delay_min: int = Field(default=0, ge=0, le=480)
     visit_ids: list[int] = []
@@ -326,14 +346,26 @@ class ReplanRequest(BaseModel):
 
 
 class ReplanMove(BaseModel):
-    visit_id: int
+    visit_id: int | None             # None pour une visite ajoutée
     doctor_id: int
     doctor_name: str
     district: str
-    old_at: datetime
-    new_at: datetime
-    kind: str                        # "decalee" (même jour) | "reportee" (autre jour)
+    old_at: datetime | None          # None pour une visite ajoutée
+    new_at: datetime | None          # None pour une visite annulée
+    # "decalee" (même jour) | "reportee" (autre jour) | "annulee" (le médecin a annulé, obligatoire)
+    # | "ajoutee" (nouvelle visite proposée : place libérée ou nouveau rendez-vous)
+    kind: str
     why: str
+    required: bool = False           # True : fait constaté (annulation), le délégué ne peut pas le décocher
+    breakdown: ScoreBreakdown | None = None  # pour une visite ajoutée : l'arbitrage du copilote
+
+
+class ReplanLocked(BaseModel):
+    """Rendez-vous confirmé : le copilote le garde à son heure."""
+    visit_id: int
+    doctor_name: str
+    district: str
+    at: datetime
 
 
 class ReplanProposal(BaseModel):
@@ -342,11 +374,16 @@ class ReplanProposal(BaseModel):
     moves: list[ReplanMove]
     unchanged: int                   # visites de la journée qui ne bougent pas
     summary: str
+    locked: list[ReplanLocked] = []  # rendez-vous confirmés gardés à leur heure
+    route_km_before: float | None = None  # trajet du jour avant / après réorganisation (annulation)
+    route_km_after: float | None = None
 
 
 class ReplanItem(BaseModel):
-    visit_id: int
-    planned_at: datetime
+    visit_id: int | None = None
+    planned_at: datetime | None = None
+    kind: str = "deplacer"           # "deplacer" | "annuler" | "ajouter"
+    doctor_id: int | None = None     # pour « ajouter »
 
 
 class ReplanApply(BaseModel):

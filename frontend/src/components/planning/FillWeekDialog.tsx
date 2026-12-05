@@ -5,6 +5,9 @@
  *   - les médecins prioritaires (ciblage F1/F2 en retard, potentiel A/B/C, produits, marché, dernière visite) ;
  *   - regroupés par QUARTIER chaque jour, dans l'ordre du trajet le plus court (plus proche voisin) ;
  *   - placés uniquement les jours où le médecin REÇOIT les délégués, sur son créneau préféré.
+ * Arbitrage expliqué (retour du laboratoire, 5 déc. 2026) : chaque visite a une note sur 100
+ * (ciblage 40, fréquence 35, proximité 25) avec la raison de chaque part ; un hors cible n'est proposé
+ * que pour combler une place libre, à moins de 2 km d'un arrêt de la tournée.
  * Chaque jour affiche son itinéraire (km et temps de route estimés, carte).
  * Le délégué garde la main : il retire, déplace (autre jour), change l'heure, puis valide.
  * Seules les visites gardées sont planifiées.
@@ -13,11 +16,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
-import { CalendarCheck, Car, Map as MapIcon, MapPin, RotateCcw, Sparkles, TriangleAlert, X } from "lucide-react";
+import { CalendarCheck, Car, Map as MapIcon, MapPin, RotateCcw, Scale, Sparkles, TriangleAlert, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { aiApi, type DayPlan, type PlannedProposal } from "@/api/ai";
+import { ArbitrationScore } from "@/components/planning/ArbitrationScore";
 import { RouteMap, routeStats } from "@/components/planning/RouteMap";
+import { DemoStatusLegend } from "@/components/shared/DemoStatusLegend";
 import { FrequencyBadge, SegmentBadge } from "@/components/shared/badges";
 import { ErrorState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
@@ -145,11 +150,27 @@ export function FillWeekDialog({ open, onOpenChange, start, onDone }: Props) {
 
         {plan.data && (
           <div className="space-y-5">
-            <p className="border-line bg-mint-wash/50 text-ink rounded-lg border px-3 py-2 text-[13px] leading-relaxed">
-              Comment NOOR choisit : potentiel du médecin (A, B, C), fréquence de visite conseillée (F1, F2), date de la
-              dernière visite, produits à pousser, jours et créneaux de réception, puis distance entre les cabinets.
-              Vous pouvez retirer une visite, la déplacer à un autre jour ou changer l'heure.
-            </p>
+            <div className="border-line bg-mint-wash/50 text-ink rounded-lg border px-3 py-2.5 text-[13px] leading-relaxed">
+              <p className="font-display flex items-center gap-1.5 text-sm font-semibold">
+                <Scale className="text-pine size-4" /> Comment le copilote arbitre
+              </p>
+              <ol className="mt-1 list-decimal space-y-0.5 pl-5">
+                {plan.data.rules.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ol>
+              <p className="text-muted-foreground mt-1.5 text-xs">
+                Chaque visite a une note sur 100 : ciblage (40), fréquence (35) et proximité (25). Vous gardez la main : retirer
+                une visite, la déplacer à un autre jour ou changer l'heure.
+              </p>
+            </div>
+            <DemoStatusLegend
+              items={[
+                { status: "direct", text: "Choix des médecins, note d'arbitrage et ordre de passage : calculés à l'instant, sur les données fictives." },
+                { status: "simule", text: "Distances et temps de route : vol d'oiseau × 1,3, à 25 km/h en ville." },
+                { status: "a_integrer", text: "Itinéraire GPS réel, jours de réception et agenda tirés du vrai NOOR." },
+              ]}
+            />
             {plan.data.days.map((day) => (
               <DaySection
                 key={day.day}
@@ -235,8 +256,9 @@ function DaySection({
           {kept.length > 1 ? "s" : ""}
         </span>
       </div>
-      {day.zone_reason && <p className="text-muted-foreground mb-2 text-xs">Pourquoi ce quartier : {day.zone_reason}.</p>}
-      {items.length === 0 && !day.zone_reason && (
+      {day.zone_reason && <p className="text-muted-foreground mb-1 text-xs">Pourquoi ce quartier : {day.zone_reason}.</p>}
+      {day.arbitration && <p className="text-ink mb-2 text-xs">{day.arbitration}</p>}
+      {items.length === 0 && !day.zone_reason && !day.arbitration && (
         <p className="text-muted-foreground text-xs">
           {day.capacity === 0 ? "Pas de visite ce jour-là." : "Aucun médecin prioritaire ne reçoit ce jour-là."}
         </p>
@@ -289,11 +311,13 @@ function DaySection({
                     <span className="text-muted-foreground text-xs">
                       {p.specialty}, {p.district}
                     </span>
+                    {p.role === "comble" && (
+                      <span className="border-line text-muted-foreground rounded-full border border-dashed bg-white px-2 py-px text-[11px] font-medium">
+                        Comble une place
+                      </span>
+                    )}
                   </span>
-                  <span className="text-muted-foreground mt-0.5 block text-xs">
-                    {leg !== null ? `À ${km(leg)} km de l'arrêt précédent. ` : ""}
-                    {p.reasons.join(". ")}.
-                  </span>
+                  <span className="text-ink mt-1 block text-xs">{p.arbitration}.</span>
                   {notReceiving && !isRemoved && (
                     <span className="mt-1 flex items-center gap-1 text-xs text-amber-800">
                       <TriangleAlert className="size-3.5" /> Ce médecin ne reçoit pas ce jour-là : vérifiez avant de valider.
@@ -324,6 +348,14 @@ function DaySection({
                     <span className="hidden sm:inline">{isRemoved ? "Remettre" : "Retirer"}</span>
                   </Button>
                 </div>
+              </div>
+              {/* Note d'arbitrage et raisons « produits » : pleine largeur, lisible sur tablette */}
+              <div className={cn("mt-1 sm:pl-[6.25rem]", isRemoved && "hidden")}>
+                {p.breakdown && <ArbitrationScore breakdown={p.breakdown} />}
+                <span className="text-muted-foreground mt-1 block text-xs">
+                  {leg !== null ? `À ${km(leg)} km de l'arrêt précédent. ` : ""}
+                  {p.reasons.join(". ")}.
+                </span>
               </div>
             </li>
           );
