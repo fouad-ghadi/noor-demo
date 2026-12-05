@@ -6,6 +6,8 @@
  *   - « Mettre à jour la fiche » : tableau champ par champ (fiche actuelle / demande), cases à cocher ;
  *   - « Créer la fiche » : nouveau médecin dans le portefeuille du délégué ;
  *   - « Refuser » : motif obligatoire, lu par le délégué dans « Mes demandes ».
+ * Demande de MODIFICATION (le délégué a cliqué « Modifier » sur une fiche) : pas de recherche de doublons,
+ * seulement le tableau de ce qui change ; « Appliquer les modifications » (champs cochés) ou « Refuser ».
  * Le délégué peut aussi ouvrir cette page : il voit sa demande, sans les actions.
  */
 import { useEffect, useState } from "react";
@@ -49,6 +51,7 @@ const ACTION: Record<FieldComparison["action"], { label: string; className: stri
   ajout: { label: "Nouveau", className: "bg-emerald-50 text-emerald-800 border-emerald-200" },
   remplacement: { label: "Différent", className: "bg-amber-50 text-amber-900 border-amber-200" },
   orthographe: { label: "Écrit autrement", className: "bg-sky-50 text-sky-900 border-sky-200" },
+  suppression: { label: "Vidé", className: "bg-rose-50 text-rose-800 border-rose-200" },
   identique: { label: "Identique", className: "bg-white text-muted-foreground border-line" },
 };
 
@@ -100,13 +103,23 @@ export function RequestReviewPage() {
 
   useEffect(() => {
     if (!r || target) return;
+    if (r.kind === "modification" && r.target_doctor_id) {
+      // Modification : la fiche visée est connue, tout ce qui change est coché
+      setTarget({ kind: "update", doctorId: r.target_doctor_id });
+      setChecked({ [r.target_doctor_id]: r.changes.filter((f) => f.selected).map((f) => f.field) });
+      return;
+    }
     const best = r.candidates[0];
     setTarget(best && best.level !== "possible" ? { kind: "update", doctorId: best.doctor_id } : { kind: "create" });
     setChecked(Object.fromEntries(r.candidates.map((c) => [c.doctor_id, c.comparison.filter((f) => f.selected).map((f) => f.field)])));
   }, [r, target]);
 
-  const candidate = target?.kind === "update" ? r?.candidates.find((c) => c.doctor_id === target.doctorId) : undefined;
-  const fields = candidate ? (checked[candidate.doctor_id] ?? []) : [];
+  /** Lignes du tableau pour une fiche : ce qui change (modification) ou la comparaison avec un doublon. */
+  const rowsFor = (doctorId: number): FieldComparison[] =>
+    r?.kind === "modification" ? r.changes : (r?.candidates.find((c) => c.doctor_id === doctorId)?.comparison ?? []);
+  const targetId = target?.kind === "update" ? target.doctorId : null;
+  const targetName = r?.kind === "modification" ? r.target_doctor_name : r?.candidates.find((c) => c.doctor_id === targetId)?.doctor_name;
+  const fields = targetId !== null ? (checked[targetId] ?? []) : [];
 
   /** Après une décision : demande suivante dans la file, sinon retour à la file. */
   const afterDecision = async (message: string, description: string) => {
@@ -122,18 +135,28 @@ export function RequestReviewPage() {
   const decide = useMutation({
     mutationFn: (action: "create" | "update" | "reject") => {
       if (action === "create") return requestsApi.create(id);
-      if (action === "update") return requestsApi.update(id, candidate!.doctor_id, fields);
+      if (action === "update") return requestsApi.update(id, targetId!, fields);
       return requestsApi.reject(id, reason.trim());
     },
     onSuccess: (out, action) => {
       setRejectOpen(false);
       if (action === "create") void afterDecision("Fiche créée", `${out.result_doctor_name} ajouté au portefeuille de ${out.delegue_name}.`);
       else if (action === "update")
-        void afterDecision("Fiche mise à jour", `${out.result_doctor_name} : ${plural(out.applied_changes?.length ?? 0, "champ")} mis à jour.`);
+        void afterDecision(r?.kind === "modification" ? "Modifications appliquées" : "Fiche mise à jour", `${out.result_doctor_name} : ${plural(out.applied_changes?.length ?? 0, "champ")} mis à jour.`);
       else void afterDecision("Demande refusée", `${out.delegue_name} verra le motif dans « Mes demandes ».`);
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
+  /** Coche ou décoche un champ (ville et quartier vont ensemble). */
+  const onCheck = (doctorId: number, field: string, on: boolean) =>
+    setChecked((prev) => {
+      const linked = field === "city" || field === "district" ? ["city", "district"] : [field];
+      const current = new Set(prev[doctorId] ?? []);
+      const available = new Set(rowsFor(doctorId).filter((f) => f.action !== "identique").map((f) => f.field));
+      for (const f of linked) if (available.has(f)) (on ? current.add(f) : current.delete(f));
+      return { ...prev, [doctorId]: [...current] };
+    });
 
   if (request.isLoading) return <LoadingState />;
   if (request.isError || !r) return <ErrorState error={request.error} onRetry={() => request.refetch()} />;
@@ -161,22 +184,18 @@ export function RequestReviewPage() {
 
         <div className="space-y-5">
           {!pending && <Outcome r={r} />}
-          {canDecide && (
+          {canDecide && r.kind === "modification" && (
+            <EditDecision r={r} checked={checked[r.target_doctor_id ?? 0] ?? []} onCheck={(field, on) => onCheck(r.target_doctor_id!, field, on)} />
+          )}
+          {/* Le délégué relit sa demande de modification en attente (sans cases à cocher) */}
+          {!canDecide && pending && r.kind === "modification" && <EditDecision r={r} checked={[]} readOnly />}
+          {canDecide && r.kind === "creation" && (
             <Decision
               r={r}
               target={target}
               onTarget={setTarget}
               checked={checked}
-              onCheck={(doctorId, field, on) =>
-                setChecked((prev) => {
-                  // Ville et quartier vont ensemble
-                  const linked = field === "city" || field === "district" ? ["city", "district"] : [field];
-                  const current = new Set(prev[doctorId] ?? []);
-                  const available = new Set(r.candidates.find((c) => c.doctor_id === doctorId)?.comparison.filter((f) => f.action !== "identique").map((f) => f.field));
-                  for (const f of linked) if (available.has(f)) (on ? current.add(f) : current.delete(f));
-                  return { ...prev, [doctorId]: [...current] };
-                })
-              }
+              onCheck={onCheck}
             />
           )}
         </div>
@@ -188,7 +207,7 @@ export function RequestReviewPage() {
           <p className="text-muted-foreground mr-auto hidden text-[13px] md:block">
             {target.kind === "create"
               ? `Nouvelle fiche dans le portefeuille de ${r.delegue_name}.`
-              : candidate && `Fiche de ${candidate.doctor_name} : ${plural(fields.length, "champ")} à reporter.`}
+              : targetName && `Fiche de ${targetName} : ${plural(fields.length, "champ")} à ${r.kind === "modification" ? "modifier" : "reporter"}.`}
           </p>
           <Button variant="outline" className="min-h-10 border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800" onClick={() => setRejectOpen(true)} disabled={decide.isPending}>
             <X /> Refuser
@@ -199,7 +218,10 @@ export function RequestReviewPage() {
             </Button>
           ) : (
             <Button className="min-h-10" onClick={() => decide.mutate("update")} disabled={decide.isPending || fields.length === 0}>
-              {decide.isPending ? <Loader2 className="animate-spin" /> : <GitMerge />} Mettre à jour la fiche
+              {decide.isPending ? <Loader2 className="animate-spin" /> : <GitMerge />}
+              {/* Libellé court sur téléphone : les deux boutons tiennent sur une ligne */}
+              <span className="sm:hidden">{r.kind === "modification" ? "Appliquer" : "Mettre à jour"}</span>
+              <span className="hidden sm:inline">{r.kind === "modification" ? "Appliquer les modifications" : "Mettre à jour la fiche"}</span>
             </Button>
           )}
         </div>
@@ -246,6 +268,35 @@ export function RequestReviewPage() {
 // ---------------------------------------------------------------------------
 
 function Submitted({ r }: { r: DoctorRequestDetail }) {
+  if (r.kind === "modification") {
+    return (
+      <section className="border-line h-fit rounded-xl border bg-white">
+        <div className="border-line flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4">
+          <h2 className="font-display text-ink text-[17px] font-semibold">Demande du délégué</h2>
+          <DemoStatus status="direct" text="Bouton « Modifier » de la fiche" />
+        </div>
+        <div className="space-y-3 px-5 py-4 text-sm">
+          <p className="text-ink">
+            {r.delegue_name} a modifié la fiche de {r.target_doctor_name} et demande votre validation.
+            Rien n'a encore changé dans la fiche.
+          </p>
+          {r.message && (
+            <div>
+              <p className="text-muted-foreground text-xs">Message de {r.delegue_name}</p>
+              <p className="text-ink mt-1">« {r.message} »</p>
+            </div>
+          )}
+          {r.target_doctor_id && (
+            <Button variant="outline" size="sm" asChild>
+              <Link to={`/medecins/${r.target_doctor_id}`} target="_blank" rel="noreferrer">
+                <ExternalLink /> Voir la fiche actuelle
+              </Link>
+            </Button>
+          )}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="border-line h-fit rounded-xl border bg-white">
       <div className="border-line flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4">
@@ -387,6 +438,37 @@ function Decision({
   );
 }
 
+/** Demande de modification : ce qui change dans la fiche, champ par champ. */
+function EditDecision({ r, checked, onCheck, readOnly }: {
+  r: DoctorRequestDetail;
+  checked: string[];
+  onCheck?: (field: string, on: boolean) => void;
+  readOnly?: boolean;
+}) {
+  return (
+    <section className="border-line rounded-xl border bg-white">
+      <div className="border-line flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4">
+        <div>
+          <h2 className="font-display text-ink text-[17px] font-semibold">Modifications demandées ({r.changes.length})</h2>
+          <p className="text-muted-foreground text-[13px]">
+            {readOnly
+              ? "Ce que vous avez demandé de changer. L'administrateur CRM peut tout accepter, ou seulement une partie."
+              : "Décochez ce que vous ne voulez pas appliquer à la fiche."}
+          </p>
+        </div>
+        <DemoStatus status="direct" text="Comparé à la fiche actuelle" />
+      </div>
+      <div className="p-4 sm:p-5">
+        {r.changes.length === 0 ? (
+          <p className="text-ink text-sm">La fiche est déjà comme le délégué le demande : rien à modifier.</p>
+        ) : (
+          <Comparison rows={r.changes} checked={checked} onCheck={onCheck ?? (() => {})} readOnly={readOnly} />
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Radio({ on }: { on: boolean }) {
   return (
     <span aria-hidden className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2", on ? "border-pine" : "border-line")}>
@@ -396,7 +478,12 @@ function Radio({ on }: { on: boolean }) {
 }
 
 /** Tableau champ par champ : fiche actuelle / demande, avec une case à cocher par champ modifiable. */
-function Comparison({ rows, checked, onCheck }: { rows: FieldComparison[]; checked: string[]; onCheck: (field: string, on: boolean) => void }) {
+function Comparison({ rows, checked, onCheck, readOnly }: {
+  rows: FieldComparison[];
+  checked: string[];
+  onCheck: (field: string, on: boolean) => void;
+  readOnly?: boolean;
+}) {
   return (
     <div className="border-line overflow-hidden rounded-lg border">
       <table className="w-full text-sm">
@@ -412,13 +499,15 @@ function Comparison({ rows, checked, onCheck }: { rows: FieldComparison[]; check
         </thead>
         <tbody className="divide-line divide-y">
           {rows.map((row) => {
-            const editable = row.action !== "identique";
+            const editable = row.action !== "identique" && !readOnly;
             const on = checked.includes(row.field);
             const id = `champ-${row.field}`;
             return (
               <tr key={row.field} className={cn(on && "bg-mint-wash/40")}>
                 <td className="px-3 py-2.5 align-top">
-                  {editable ? (
+                  {readOnly ? (
+                    <span aria-hidden className="bg-pine mt-2 block size-1.5 rounded-full" />
+                  ) : editable ? (
                     <Checkbox id={id} checked={on} onCheckedChange={(v) => onCheck(row.field, v === true)} className="size-5" aria-label={`Reporter ${row.label}`} />
                   ) : (
                     <Check className="text-muted-foreground size-4" aria-label="Identique" />
@@ -434,27 +523,29 @@ function Comparison({ rows, checked, onCheck }: { rows: FieldComparison[]; check
                   {/* Sur téléphone : les deux valeurs l'une sous l'autre */}
                   <span className="mt-1.5 block space-y-0.5 text-[13px] sm:hidden">
                     <span className={cn("block break-words", on ? "text-muted-foreground line-through" : "text-ink")}>
-                      Fiche : {display(row.field, row.current) || "vide"}
+                      Fiche : {row.current_display || "vide"}
                     </span>
                     <span className={cn("block break-words", on ? "text-ink font-medium" : "text-muted-foreground")}>
-                      Demande : {display(row.field, row.proposed)}
+                      Demande : {row.proposed_display || "vide"}
                     </span>
                   </span>
                 </td>
                 <td className={cn("hidden px-2 py-2.5 align-top break-words sm:table-cell", on ? "text-muted-foreground line-through" : "text-ink")}>
-                  {display(row.field, row.current) || <span className="text-muted-foreground italic">vide</span>}
+                  {row.current_display || <span className="text-muted-foreground italic">vide</span>}
                 </td>
                 <td className={cn("hidden px-2 py-2.5 align-top break-words sm:table-cell", on ? "text-ink font-medium" : "text-muted-foreground")}>
-                  {display(row.field, row.proposed)}
+                  {row.proposed_display || <span className="text-muted-foreground italic">vide</span>}
                 </td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <p className="text-muted-foreground border-line border-t px-3 py-2 text-xs">
-        Le nom garde par défaut l'orthographe de la fiche ; celle de la carte est notée dans les notes. L'ancien téléphone est aussi noté.
-      </p>
+      {rows.some((x) => x.action === "orthographe") && (
+        <p className="text-muted-foreground border-line border-t px-3 py-2 text-xs">
+          Le nom garde par défaut l'orthographe de la fiche ; celle de la carte est notée dans les notes. L'ancien téléphone est aussi noté.
+        </p>
+      )}
     </div>
   );
 }
@@ -467,7 +558,13 @@ function Outcome({ r }: { r: DoctorRequest }) {
   return (
     <section className={cn("rounded-xl border px-5 py-4", r.status === "refusee" ? "border-rose-200 bg-rose-50" : "border-pine/30 bg-mint-wash/50")}>
       <h2 className="font-display text-ink text-[17px] font-semibold">
-        {r.status === "refusee" ? "Demande refusée" : r.decision === "creation" ? "Fiche créée" : "Fiche existante mise à jour"}
+        {r.status === "refusee"
+          ? "Demande refusée"
+          : r.decision === "creation"
+            ? "Fiche créée"
+            : r.kind === "modification"
+              ? "Modifications appliquées"
+              : "Fiche existante mise à jour"}
       </h2>
       <p className="text-ink mt-1 text-sm">
         Par {r.reviewer_name}

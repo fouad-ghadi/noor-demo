@@ -3,7 +3,8 @@
  * - /medecins/nouveau          → délégué : DEMANDE de création (scan de carte de visite, doublons signalés),
  *                                validée ensuite par l'administrateur CRM (page /demandes) ;
  *                                superviseur ou administrateur : création directe.
- * - /medecins/:id/modifier     → modification de la fiche.
+ * - /medecins/:id/modifier     → délégué : DEMANDE de modification, validée aussi par l'administrateur CRM ;
+ *                                superviseur ou administrateur : modification directe.
  *
  * Retour du laboratoire (5 déc. 2026) : le délégué ne choisit plus lui-même « Compléter cette fiche »
  * ou « Créer quand même ». Il vérifie les champs et soumet ; l'administrateur décide.
@@ -145,8 +146,8 @@ function DoctorForm() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { isSupervisor, user } = useAuth();
-  // Un délégué ne crée pas la fiche lui-même : il envoie une demande à l'administrateur CRM
-  const isRequest = !isEdit && user?.role === "delegue";
+  // Un délégué ne crée ni ne modifie la fiche lui-même : il envoie une demande à l'administrateur CRM
+  const isRequest = user?.role === "delegue";
 
   usePageContext({ page: "doctor_form", title: isEdit ? "Modification d'un médecin" : "Nouveau médecin", doctorId: editId ?? undefined });
 
@@ -257,17 +258,18 @@ function DoctorForm() {
           email: form.email || null,
           establishment: form.establishment?.trim() || null,
           notes: form.notes || null,
-          source: scan ? "carte_de_visite" : "manuel",
+          source: scan ? "carte_de_visite" : isEdit ? (existing.data?.source ?? "manuel") : "manuel",
           prescriptions: Object.entries(prescriptions).map(([product_id, status]) => ({ product_id: Number(product_id), status })),
         },
         raw_text: scan?.result.raw_text ?? null,
         image: scan?.image ?? null,
         uncertain_fields: uncertain,
         message: message.trim() || null,
+        target_doctor_id: isEdit ? editId : null,
       }),
     onSuccess: (req) => {
       queryClient.invalidateQueries({ queryKey: ["doctor-requests"] });
-      toast.success("Demande envoyée à l'administrateur CRM", {
+      toast.success(isEdit ? "Modification envoyée à l'administrateur CRM" : "Demande envoyée à l'administrateur CRM", {
         description: `${req.doctor_name} : vous verrez sa décision dans « Mes demandes ».`,
       });
       navigate("/demandes");
@@ -317,7 +319,9 @@ function DoctorForm() {
         title={isEdit ? `Modifier Dr ${existing.data?.first_name} ${existing.data?.last_name}` : "Nouveau médecin"}
         description={
           isEdit
-            ? "Mettez à jour la fiche du médecin."
+            ? isRequest
+              ? "Vos modifications sont envoyées à l'administrateur CRM : la fiche change quand il les a validées."
+              : "Mettez à jour la fiche du médecin."
             : isRequest
               ? "Vérifiez la fiche puis soumettez-la : l'administrateur CRM la valide avant qu'elle n'entre dans votre portefeuille."
               : "Le médecin sera ajouté au portefeuille du délégué choisi."
@@ -335,7 +339,7 @@ function DoctorForm() {
         }}
       >
         {/* Parcours de la demande : scanner, vérifier, soumettre ; l'administrateur valide */}
-        {isRequest && <RequestSteps current={scan ? 2 : 1} />}
+        {isRequest && !isEdit && <RequestSteps current={scan ? 2 : 1} />}
 
         {/* 📷 IA : scan de carte de visite (backend/app/ai/card_scanner.py) */}
         {!isEdit && (
@@ -571,7 +575,11 @@ function DoctorForm() {
           <Card>
             <CardHeader>
               <CardTitle>Message pour l'administrateur CRM</CardTitle>
-              <CardDescription>Facultatif : où vous avez rencontré le médecin, ce qui a changé, un doute sur un champ.</CardDescription>
+              <CardDescription>
+                {isEdit
+                  ? "Facultatif : pourquoi la fiche change (nouveau numéro, déménagement, nouveaux jours de réception...)."
+                  : "Facultatif : où vous avez rencontré le médecin, ce qui a changé, un doute sur un champ."}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Textarea
@@ -588,7 +596,9 @@ function DoctorForm() {
 
         <div className="border-line shadow-pine/10 sticky bottom-20 z-10 flex flex-wrap items-center justify-end gap-2 rounded-xl border bg-white/95 p-3 shadow-lg backdrop-blur lg:bottom-4">
           {isRequest && (
-            <p className="text-muted-foreground mr-auto hidden text-[13px] sm:block">Rien n'est créé avant la validation de l'administrateur.</p>
+            <p className="text-muted-foreground mr-auto hidden text-[13px] sm:block">
+              {isEdit ? "Rien ne change dans la fiche avant la validation de l'administrateur." : "Rien n'est créé avant la validation de l'administrateur."}
+            </p>
           )}
           <Button type="button" variant="outline" onClick={() => navigate(-1)}>
             Annuler

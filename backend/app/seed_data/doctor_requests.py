@@ -4,6 +4,7 @@ Demandes de fiches médecins de démonstration (délégué → administrateur CR
 Pour que la file de l'administrateur et la page « Mes demandes » ne soient pas vides :
     - 2 demandes EN ATTENTE, faites avec deux cartes d'exemple (frontend/public/demo-cards) :
       Wazzani (Salma, déjà en base sous « Ouazzani ») et Ettahiri (Hamza, déjà en base sous « Tahiri ») ;
+    - 1 demande de MODIFICATION EN ATTENTE (Imane a cliqué « Modifier » : nouveau téléphone, jours de réception) ;
     - 1 demande VALIDÉE (mise à jour d'une fiche de Youssef : nouveau portable + établissement) ;
     - 1 demande REFUSÉE (Youssef : fiche déjà à jour), avec le motif.
 Les cartes Elamrani et Bennis restent libres pour la démonstration en direct.
@@ -47,6 +48,7 @@ def create_doctor_requests(db, today) -> int:
     users = {u.email.split("@")[0]: u for u in db.scalars(select(User))}
     admin = db.scalar(select(User).where(User.role == Role.ADMIN_CRM))
     youssef, salma, hamza = users["youssef.elidrissi"], users["salma.berrada"], users["hamza.aitlahcen"]
+    imane = users["imane.fassifihri"]
 
     # 1 et 2. En attente : deux cartes de médecins qui existent déjà sous une autre orthographe
     for delegue, text, image, when, message in (
@@ -58,6 +60,16 @@ def create_doctor_requests(db, today) -> int:
         db.add(DoctorRequest(delegue_id=delegue.id, created_at=when, source="carte_de_visite", payload=payload,
                              raw_text=text, image=image, uncertain_fields=uncertain, message=message,
                              status=DoctorRequestStatus.EN_ATTENTE))
+
+    # 3. Modification en attente : Imane a modifié une de ses fiches (choisie sans hasard, hors doublons du seed)
+    edited = db.scalar(select(Doctor).where(Doctor.delegue_id == imane.id).order_by(Doctor.id).offset(40).limit(1))
+    fields = DoctorCreate.model_validate(edited, from_attributes=True).model_dump(exclude={"delegue_id", "source", "prescriptions"})
+    db.add(DoctorRequest(
+        delegue_id=imane.id, created_at=_at(today, 1, 9, 5), source="manuel", target_doctor_id=edited.id,
+        payload=fields | {"phone": "06 70 52 33 18", "reception_days": "1,3", "prescriptions": []},
+        uncertain_fields=[], status=DoctorRequestStatus.EN_ATTENTE,
+        message="Le docteur a changé de numéro et ne reçoit plus que le mardi et le jeudi.",
+    ))
 
     # Deux médecins de Youssef, choisis sans hasard, au milieu de son portefeuille : les doublons
     # volontaires du seed sont créés au tout début (originaux) et à la toute fin (variantes)
@@ -95,4 +107,4 @@ def create_doctor_requests(db, today) -> int:
     )
     req.reviewed_at = _at(today, 5, 11, 10)
     db.commit()
-    return 4
+    return 5

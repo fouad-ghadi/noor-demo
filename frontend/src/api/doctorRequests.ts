@@ -15,6 +15,9 @@ export interface DoctorRequest {
   delegue_region: string;
   created_at: string;
   source: "carte_de_visite" | "manuel" | "import";
+  kind: "creation" | "modification";   // modification : le délégué a cliqué « Modifier » sur une fiche
+  target_doctor_id: number | null;     // fiche à modifier
+  target_doctor_name: string | null;
   doctor: DoctorInput;            // fiche proposée par le délégué
   doctor_name: string;            // « Dr Prénom Nom » tel que soumis
   has_image: boolean;
@@ -35,9 +38,11 @@ export interface DoctorRequest {
 export interface FieldComparison {
   field: string;
   label: string;
-  current: string | null;
-  proposed: string | null;
-  action: "ajout" | "remplacement" | "orthographe" | "identique";
+  current: string | number | null;
+  proposed: string | number | null;
+  current_display: string;   // valeur lisible (« Hors cible », « mar., jeu. »...) ; "" = vide
+  proposed_display: string;
+  action: "ajout" | "remplacement" | "orthographe" | "identique" | "suppression";
   selected: boolean;
 }
 
@@ -49,6 +54,7 @@ export interface DoctorRequestDetail extends DoctorRequest {
   raw_text: string | null;
   image: string | null;
   candidates: RequestCandidate[];
+  changes: FieldComparison[];  // demande de modification : ce qui change, champ par champ
 }
 
 export interface DoctorRequestInput {
@@ -57,6 +63,7 @@ export interface DoctorRequestInput {
   image?: string | null;
   uncertain_fields?: string[];
   message?: string | null;
+  target_doctor_id?: number | null;  // demande de modification d'une fiche existante
 }
 
 export const requestsApi = {

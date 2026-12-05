@@ -6,6 +6,10 @@ Parcours (demande du laboratoire partenaire, 5 déc. 2026) :
     2. l'administrateur CRM compare la demande aux fiches qui ressemblent (doublons) ;
     3. il CRÉE la fiche, MET À JOUR une fiche existante (champ par champ) ou REFUSE avec un motif ;
     4. le délégué suit le statut de ses demandes (en attente, validée, refusée + motif).
+
+Deux sortes de demandes :
+    - CRÉATION (target_doctor_id vide) : nouvelle fiche, après un scan de carte ou une saisie ;
+    - MODIFICATION (target_doctor_id = la fiche) : le délégué a cliqué « Modifier » sur une de ses fiches.
 """
 from datetime import datetime
 
@@ -29,6 +33,8 @@ class DoctorRequest(Base):
     image: Mapped[str | None] = mapped_column(Text)           # photo de la carte (data URL) ou chemin d'exemple
     uncertain_fields: Mapped[list] = mapped_column(JSON, default=list)  # champs « à vérifier » après lecture
     message: Mapped[str | None] = mapped_column(Text)         # mot du délégué pour l'administrateur
+    # Demande de MODIFICATION : la fiche que le délégué veut modifier (vide pour une création)
+    target_doctor_id: Mapped[int | None] = mapped_column(ForeignKey("doctors.id"))
 
     status: Mapped[str] = mapped_column(String(20), default="en_attente", index=True)  # enums.DoctorRequestStatus
     decision: Mapped[str | None] = mapped_column(String(20))  # enums.DoctorRequestDecision
@@ -41,4 +47,5 @@ class DoctorRequest(Base):
 
     delegue: Mapped["User"] = relationship(foreign_keys=[delegue_id])  # noqa: F821
     reviewer: Mapped["User | None"] = relationship(foreign_keys=[reviewer_id])  # noqa: F821
-    doctor: Mapped["Doctor | None"] = relationship()  # noqa: F821
+    doctor: Mapped["Doctor | None"] = relationship(foreign_keys=[doctor_id])  # noqa: F821
+    target_doctor: Mapped["Doctor | None"] = relationship(foreign_keys=[target_doctor_id])  # noqa: F821

@@ -138,6 +138,8 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   Le délégué suit « Mes demandes » (`/demandes`, bouton sur la page Médecins). Seed : 2 en attente (Wazzani, Ettahiri),
   1 validée, 1 refusée (`seed_data/doctor_requests.py`) ; cartes Elamrani et Bennis libres pour la démo en direct.
   Compte admin ajouté au démarrage s'il manque (`user_service.ensure_admin_crm`). Étiquettes `shared/DemoStatus.tsx`.
+  « Modifier » d'une fiche par un délégué = aussi une demande (`target_doctor_id`, `compare_changes` : seulement ce qui change,
+  y compris ciblage, jours de réception, statuts de prescription) ; bandeau « en attente » sur la fiche. Seed : 1 modification en attente (Imane).
   Tests : `tests/test_validation_fiches.py`. Guide du chatbot : section 31.
 - **Tests** : `cd backend ; pip install -r requirements-dev.txt ; python -m pytest` (base de démo temporaire via `NOOR_DB_PATH`,
   la vraie base n'est pas touchée ; `tests/pharmacovigilance/` utilise sa propre petite base en mémoire).

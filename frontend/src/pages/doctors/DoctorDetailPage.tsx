@@ -21,6 +21,7 @@ import {
 import { Link, useParams } from "react-router-dom";
 
 import { api } from "@/api/client";
+import { requestsApi } from "@/api/doctorRequests";
 import type { DoctorDetail } from "@/api/types";
 import { useAuth } from "@/auth/AuthContext";
 import { usePageContext } from "@/components/assistant/AssistantContext";
@@ -34,13 +35,16 @@ import { PlanVisitDialog } from "@/components/visits/PlanVisitDialog";
 import { VisitPrepSheet } from "@/components/visits/VisitPrepSheet";
 import { VisitHistory } from "@/components/visits/VisitHistory";
 import { useProducts } from "@/hooks/queries";
-import { formatDate, formatLongDay, formatShortDate, formatTime, initials, plural } from "@/lib/format";
+import { formatDate, formatDateTime, formatLongDay, formatShortDate, formatTime, initials, plural } from "@/lib/format";
 import { FREQUENCY, OUT_OF_TARGET, PRACTICE_TYPE, SEGMENT, SOURCE, TIME_SLOT, receptionText } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
 export function DoctorDetailPage() {
   const id = Number(useParams().id);
-  const { isSupervisor } = useAuth();
+  const { isSupervisor, user } = useAuth();
+  // Délégué : une demande de modification de cette fiche attend-elle l'administrateur CRM ?
+  const requests = useQuery({ queryKey: ["doctor-requests"], queryFn: requestsApi.list, enabled: user?.role === "delegue" });
+  const pendingEdit = requests.data?.find((r) => r.status === "en_attente" && r.target_doctor_id === id);
   const [planOpen, setPlanOpen] = useState(false);
   const [prepOpen, setPrepOpen] = useState(false);
   const doctor = useQuery({ queryKey: ["doctor", id], queryFn: () => api.doctor(id) });
@@ -61,6 +65,16 @@ export function DoctorDetailPage() {
       <Link to="/medecins" className="text-muted-foreground hover:text-foreground mb-3 inline-flex items-center gap-1 text-sm">
         <ArrowLeft className="size-4" /> Médecins
       </Link>
+
+      {pendingEdit && (
+        <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <span aria-hidden className="size-1.5 rounded-full bg-amber-400" />
+          Votre demande de modification du {formatDateTime(pendingEdit.created_at)} attend la validation de l'administrateur CRM.
+          <Link to={`/demandes/${pendingEdit.id}`} className="font-medium underline underline-offset-2">
+            Voir la demande
+          </Link>
+        </p>
+      )}
 
       {/* En-tête « fiche » : monogramme, identité, actions, puis les chiffres clés sur un filet */}
       <section className="border-line mb-5 overflow-hidden rounded-xl border bg-white lg:mb-6">

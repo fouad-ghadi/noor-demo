@@ -40,6 +40,7 @@ NEW_COLUMNS = [
     ("visits", "report_summary", "TEXT"),
     ("doctors", "establishment", "VARCHAR(120)"),
     ("visits", "confirmed", "BOOLEAN NOT NULL DEFAULT 0"),
+    ("doctor_requests", "target_doctor_id", "INTEGER"),  # demande de modification d'une fiche existante
 ]
 
 

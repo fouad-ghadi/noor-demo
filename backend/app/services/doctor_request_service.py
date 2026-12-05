@@ -8,15 +8,18 @@ SOUMET. L'administrateur CRM compare la demande aux fiches qui ressemblent, puis
     - ou met à jour une fiche existante, en choisissant les champs un par un ;
     - ou refuse, avec un motif que le délégué lit dans « Mes demandes ».
 
+Le bouton « Modifier » d'une fiche passe aussi par l'administrateur (demande de MODIFICATION,
+`target_doctor_id`) : même file, même tableau champ par champ, mêmes statuts dans « Mes demandes ».
+
 La détection des doublons réutilise app/services/duplicate_service.py (aucune IA générative).
 """
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Doctor, DoctorRequest, User
+from app.models import Doctor, DoctorRequest, Product, User
 from app.models.enums import DoctorRequestDecision, DoctorRequestStatus, DoctorSource, Role
-from app.schemas.doctor import DoctorCreate
+from app.schemas.doctor import DoctorCreate, PrescriptionIn
 from app.schemas.doctor_request import DoctorRequestIn, UpdateDecision
 from app.seed_data.geography import REGIONS
 from app.seed_data.territories import territory_of
@@ -27,6 +30,41 @@ from app.services.duplicate_service import FIELD_LABELS, address_tokens, phone_k
 # Champs d'une carte de visite comparés à la fiche existante (ordre d'affichage)
 CARD_FIELDS = ("last_name", "first_name", "specialty", "practice_type", "establishment",
                "address", "city", "district", "phone", "email")
+# Demande de modification (« Modifier » une fiche) : tous les champs du formulaire
+EDIT_FIELDS = CARD_FIELDS + ("segment", "frequency", "preferred_slot", "patients_per_day", "reception_days", "notes")
+LABELS = FIELD_LABELS | {
+    "segment": "Segment (potentiel)", "frequency": "Ciblage", "preferred_slot": "Créneau préféré",
+    "patients_per_day": "Patients par jour", "reception_days": "Jours de réception", "notes": "Notes",
+}
+
+# Valeurs lisibles (le tableau de l'administrateur et « Mes demandes » affichent des mots, pas des codes)
+_READABLE = {
+    "practice_type": {"cabinet": "Cabinet", "clinique": "Clinique", "hopital_public": "Hôpital public"},
+    "frequency": {"F1": "F1, une visite par mois", "F2": "F2, deux visites par mois"},
+    "preferred_slot": {"matin": "Matin", "midi": "Midi", "apres_midi": "Après-midi"},
+    "prescription": {"regulier": "Régulier", "occasionnel": "Occasionnel", "non_prescripteur": "Non prescripteur"},
+}
+_DAYS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+
+
+def readable(field: str, value) -> str:
+    """Valeur affichable d'un champ ; "" si vide (sauf ciblage vide = « Hors cible »)."""
+    if field == "frequency" and not value:
+        return "Hors cible"
+    if field == "reception_days" and not value:
+        return "Tous les jours"
+    if value is None or value == "":
+        return ""
+    if field == "reception_days":
+        return ", ".join(_DAYS[int(d)] for d in str(value).split(",") if d.isdigit() and int(d) < 6)
+    kind = "prescription" if field.startswith("prescription:") else field
+    return _READABLE.get(kind, {}).get(str(value), str(value))
+
+
+def _row(field: str, label: str, current, proposed, action: str, selected: bool) -> dict:
+    return {"field": field, "label": label, "current": current, "proposed": proposed,
+            "current_display": readable(field, current), "proposed_display": readable(field, proposed),
+            "action": action, "selected": selected}
 
 
 # ---------------------------------------------------------------------------
@@ -74,6 +112,9 @@ def to_out(db: Session, req: DoctorRequest, *, count_duplicates: bool = False) -
         "delegue_region": req.delegue.region,
         "created_at": req.created_at,
         "source": req.source,
+        "kind": "modification" if req.target_doctor_id else "creation",
+        "target_doctor_id": req.target_doctor_id,
+        "target_doctor_name": req.target_doctor.full_name if req.target_doctor else None,
         "doctor": p,
         "doctor_name": f"Dr {p.get('first_name', '')} {p.get('last_name', '')}".strip(),
         "has_image": bool(req.image),
@@ -89,7 +130,7 @@ def to_out(db: Session, req: DoctorRequest, *, count_duplicates: bool = False) -
         "applied_changes": req.applied_changes,
         "possible_duplicates": (
             len(duplicate_service.find_duplicates(db, req.delegue, _identity(p), limit=3))
-            if count_duplicates and req.status == DoctorRequestStatus.EN_ATTENTE else 0
+            if count_duplicates and req.status == DoctorRequestStatus.EN_ATTENTE and not req.target_doctor_id else 0
         ),
     }
 
@@ -102,6 +143,7 @@ def list_requests(db: Session, user: User, status: str | None = None) -> list[di
     """
     query = select(DoctorRequest).options(
         selectinload(DoctorRequest.delegue), selectinload(DoctorRequest.reviewer), selectinload(DoctorRequest.doctor),
+        selectinload(DoctorRequest.target_doctor),
     )
     if user.role != Role.ADMIN_CRM:
         query = query.where(DoctorRequest.delegue_id.in_(access.visible_delegue_ids(db, user)))
@@ -140,11 +182,42 @@ def compare_fields(doctor: Doctor, payload: dict) -> list[dict]:
             action = "orthographe"
         else:
             action = "remplacement"
-        rows.append({
-            "field": field, "label": FIELD_LABELS[field], "current": old, "proposed": new,
-            "action": action,
-            "selected": action == "ajout" or (action == "remplacement" and field not in ("specialty", "practice_type")),
-        })
+        rows.append(_row(field, FIELD_LABELS[field], old, new, action,
+                         action == "ajout" or (action == "remplacement" and field not in ("specialty", "practice_type"))))
+    return rows
+
+
+def _clean(value):
+    """Valeur comparable : texte sans espaces autour, texte vide = None."""
+    if isinstance(value, str):
+        value = value.strip()
+        return value or None
+    return value
+
+
+def compare_changes(db: Session, doctor: Doctor, payload: dict) -> list[dict]:
+    """
+    Demande de MODIFICATION : seulement ce que le délégué a changé dans la fiche, champ par champ
+    (tout est coché par défaut : c'est une modification voulue). Les statuts de prescription
+    modifiés font une ligne par produit.
+    """
+    rows = []
+    for field in EDIT_FIELDS:
+        old, new = _clean(getattr(doctor, field)), _clean(payload.get(field))
+        if old == new:
+            continue
+        action = "ajout" if old is None else "suppression" if new is None else "remplacement"
+        rows.append(_row(field, LABELS[field], old, new, action, True))
+
+    current = {p.product_id: p.status for p in doctor.prescriptions}
+    for item in payload.get("prescriptions") or []:
+        old = current.get(item["product_id"], "non_prescripteur")
+        if item["status"] != old:
+            product = db.get(Product, item["product_id"])
+            if product is None:
+                continue
+            field = f"prescription:{product.id}"
+            rows.append(_row(field, f"Prescription {product.brand_name}", old, item["status"], "remplacement", True))
     return rows
 
 
@@ -160,7 +233,12 @@ def _same(field: str, old: str, new: str) -> bool:
 def get_detail(db: Session, user: User, request_id: int) -> dict:
     """Détail d'une demande ; pour l'administrateur, avec les fiches qui ressemblent et la comparaison."""
     req = _get_request(db, user, request_id)
-    out = to_out(db, req) | {"raw_text": req.raw_text, "image": req.image, "candidates": []}
+    out = to_out(db, req) | {"raw_text": req.raw_text, "image": req.image, "candidates": [], "changes": []}
+    if req.target_doctor_id:
+        # Modification : ce qui change dans la fiche (délégué et administrateur)
+        if req.status == DoctorRequestStatus.EN_ATTENTE:
+            out["changes"] = compare_changes(db, req.target_doctor, req.payload)
+        return out
     if user.role == Role.ADMIN_CRM and req.status == DoctorRequestStatus.EN_ATTENTE:
         matches = duplicate_service.find_duplicates(db, user, _identity(req.payload), limit=3)
         for m in matches:
@@ -178,6 +256,11 @@ def submit(db: Session, user: User, data: DoctorRequestIn) -> dict:
     """Le délégué envoie la fiche qu'il a relue. Rien n'est créé tant que l'administrateur n'a pas validé."""
     if user.role != Role.DELEGUE:
         raise HTTPException(403, "Seul un délégué envoie des demandes de fiches")
+    if data.target_doctor_id is not None:
+        # Modification : seulement une fiche de son portefeuille, et il faut qu'elle change
+        target = access.get_doctor_or_403(db, user, data.target_doctor_id)
+        if not compare_changes(db, target, data.doctor.model_dump()):
+            raise HTTPException(400, "Aucune modification : la fiche est déjà comme ceci")
     payload = data.doctor.model_dump(exclude={"delegue_id"})
     source = payload.pop("source", DoctorSource.MANUEL) or DoctorSource.MANUEL
     req = DoctorRequest(
@@ -189,6 +272,7 @@ def submit(db: Session, user: User, data: DoctorRequestIn) -> dict:
         image=(data.image or None),
         uncertain_fields=data.uncertain_fields,
         message=(data.message or "").strip() or None,
+        target_doctor_id=data.target_doctor_id,
         status=DoctorRequestStatus.EN_ATTENTE,
     )
     db.add(req)
@@ -210,6 +294,8 @@ def _close(req: DoctorRequest, user: User, status: str) -> None:
 def approve_creation(db: Session, user: User, request_id: int) -> dict:
     """Crée la fiche demandée, dans le portefeuille du délégué qui l'a envoyée."""
     req = _get_pending(db, user, request_id)
+    if req.target_doctor_id:
+        raise HTTPException(400, "Demande de modification : appliquez-la à la fiche existante, ou refusez-la")
     data = DoctorCreate(**req.payload, delegue_id=req.delegue_id, source=req.source)
     doctor = doctor_service.create_doctor(db, user, data)  # enregistre la fiche (commit)
     req.doctor_id = doctor.id
@@ -226,8 +312,12 @@ def approve_update(db: Session, user: User, request_id: int, decision: UpdateDec
     doctor = db.get(Doctor, decision.doctor_id)
     if doctor is None:
         raise HTTPException(404, "Médecin introuvable")
+    edit = req.target_doctor_id is not None
+    if edit and doctor.id != req.target_doctor_id:
+        raise HTTPException(400, "Cette demande concerne une autre fiche")
 
-    rows = {r["field"]: r for r in compare_fields(doctor, req.payload) if r["action"] != "identique"}
+    rows = {r["field"]: r for r in (compare_changes(db, doctor, req.payload) if edit else compare_fields(doctor, req.payload))
+            if r["action"] != "identique"}
     chosen = set(decision.fields)
     unknown = chosen - set(rows)
     if unknown:
@@ -239,12 +329,17 @@ def approve_update(db: Session, user: User, request_id: int, decision: UpdateDec
         raise HTTPException(400, "Cochez au moins un champ à mettre à jour, ou refusez la demande")
 
     changes, notes = [], []
-    for field in CARD_FIELDS:  # ordre stable
+    for field, row in rows.items():  # ordre du tableau
         if field not in chosen:
             continue
-        row = rows[field]
-        setattr(doctor, field, row["proposed"])
-        changes.append({"label": row["label"], "old": row["current"], "new": row["proposed"]})
+        if field.startswith("prescription:"):
+            product_id = int(field.split(":")[1])
+            doctor_service._apply_prescriptions(db, doctor, [PrescriptionIn(product_id=product_id, status=row["proposed"])])
+        else:
+            if field == "frequency":
+                doctor_service._check_frequency(row["proposed"])
+            setattr(doctor, field, row["proposed"])
+        changes.append({"label": row["label"], "old": row["current_display"] or None, "new": row["proposed_display"] or None})
         if field == "phone" and row["current"]:
             notes.append(f"Ancien téléphone : {row['current']}.")
     # Nom écrit autrement sur la carte, graphie de la base gardée : on le note pour la recherche
@@ -262,7 +357,8 @@ def approve_update(db: Session, user: User, request_id: int, decision: UpdateDec
                     doctor.latitude, doctor.longitude = lat, lon
         doctor.territory = territory_of(doctor.city, doctor.district)
 
-    notes.append(f"Fiche mise à jour depuis la demande n° {req.id} de {req.delegue.name}, validée par {user.name}.")
+    what = "modifiée" if edit else "mise à jour"
+    notes.append(f"Fiche {what} depuis la demande n° {req.id} de {req.delegue.name}, validée par {user.name}.")
     doctor.notes = "\n".join(filter(None, [doctor.notes, " ".join(notes)]))
 
     req.doctor_id = doctor.id

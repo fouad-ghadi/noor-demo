@@ -1,8 +1,9 @@
 /**
  * Demandes de fiches médecins (/demandes).
  *
- * - Délégué : « Mes demandes » : les fiches qu'il a soumises (après le scan d'une carte de visite)
- *   et la décision de l'administrateur CRM (en attente, validée, refusée + motif).
+ * - Délégué : « Mes demandes » : les fiches qu'il a soumises (après le scan d'une carte de visite),
+ *   les modifications de fiches qu'il a demandées (« Modifier »), et la décision de l'administrateur CRM
+ *   (en attente, validée, refusée + motif).
  * - Administrateur CRM : la file des demandes à traiter (la plus ancienne en tête), puis l'historique.
  *   Un clic ouvre la demande : comparaison avec les fiches qui ressemblent, puis Créer / Mettre à jour / Refuser.
  */
@@ -34,6 +35,9 @@ function where(r: DoctorRequest) {
 
 const SOURCE: Record<string, string> = { carte_de_visite: "Carte de visite", manuel: "Saisie manuelle", import: "Import" };
 
+/** Nature de la demande : nouvelle fiche (carte ou saisie) ou modification d'une fiche existante. */
+const origin = (r: DoctorRequest) => (r.kind === "modification" ? "Modification de la fiche" : (SOURCE[r.source] ?? r.source));
+
 // ---------------------------------------------------------------------------
 // Délégué : mes demandes
 // ---------------------------------------------------------------------------
@@ -49,7 +53,7 @@ function MyRequests() {
         backTo="/medecins"
         backLabel="Médecins"
         title="Mes demandes de fiches"
-        description="Les fiches que vous avez soumises, et la décision de l'administrateur CRM."
+        description="Les fiches et les modifications que vous avez soumises, et la décision de l'administrateur CRM."
         actions={
           <Button asChild>
             <Link to="/medecins/nouveau">
@@ -92,7 +96,7 @@ function MyRequestItem({ r }: { r: DoctorRequest }) {
         <div className="min-w-0">
           <p className="font-display text-ink text-[17px] font-semibold">{r.doctor_name}</p>
           <p className="text-muted-foreground text-sm">
-            {where(r)}. {SOURCE[r.source] ?? r.source}, envoyée le {formatDateTime(r.created_at)}.
+            {where(r)}. {origin(r)}, envoyée le {formatDateTime(r.created_at)}.
           </p>
         </div>
         <StatusPill dot={status.dot} label={status.label} />
@@ -100,7 +104,12 @@ function MyRequestItem({ r }: { r: DoctorRequest }) {
 
       <div className="px-4 pt-3 pb-4 text-sm sm:px-5">
         {r.status === "en_attente" && (
-          <p className="text-ink">L'administrateur CRM n'a pas encore traité cette demande. Rien n'a été créé ni modifié.</p>
+          <p className="text-ink">
+            L'administrateur CRM n'a pas encore traité cette demande. Rien n'a été créé ni modifié.{" "}
+            <Link to={`/demandes/${r.id}`} className="text-pine font-medium underline underline-offset-2">
+              Voir le détail
+            </Link>
+          </p>
         )}
 
         {r.status === "validee" && (
@@ -108,7 +117,9 @@ function MyRequestItem({ r }: { r: DoctorRequest }) {
             <p className="text-ink">
               {r.decision === "creation"
                 ? `Fiche créée dans votre portefeuille par ${r.reviewer_name}`
-                : `Fiche existante de ${r.result_doctor_name} complétée par ${r.reviewer_name}`}
+                : r.kind === "modification"
+                  ? `Modifications appliquées à la fiche par ${r.reviewer_name}`
+                  : `Fiche existante de ${r.result_doctor_name} complétée par ${r.reviewer_name}`}
               {r.reviewed_at && <>, le {formatDateTime(r.reviewed_at)}</>}.
             </p>
             {r.applied_changes && r.applied_changes.length > 0 && (
@@ -165,7 +176,7 @@ function AdminQueue() {
     <>
       <PageHeader
         title="Demandes de fiches"
-        description="Les délégués scannent et soumettent ; vous comparez avec les fiches existantes, puis vous créez, mettez à jour ou refusez."
+        description="Les délégués soumettent les nouvelles fiches et les modifications ; vous comparez avec les fiches existantes, puis vous créez, mettez à jour ou refusez."
       />
       <RequestDemoScope className="mb-5" />
 
@@ -230,10 +241,12 @@ function QueueItem({ r }: { r: DoctorRequest }) {
         <p className="text-ink mt-3 text-sm">
           De {r.delegue_name} ({r.delegue_region}), le {formatDateTime(r.created_at)}.
         </p>
-        <p className="text-muted-foreground text-sm">{SOURCE[r.source] ?? r.source}</p>
+        <p className="text-muted-foreground text-sm">{origin(r)}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-3">
           {r.status === "en_attente" ? (
-            r.possible_duplicates > 0 ? (
+            r.kind === "modification" ? (
+              <StatusPill dot="bg-sky-500" label="Modification de fiche" />
+            ) : r.possible_duplicates > 0 ? (
               <StatusPill dot="bg-rose-500" label={`${plural(r.possible_duplicates, "fiche proche", "fiches proches")} à comparer`} />
             ) : (
               <StatusPill dot="bg-emerald-500" label="Aucune fiche proche" />
@@ -241,7 +254,7 @@ function QueueItem({ r }: { r: DoctorRequest }) {
           ) : (
             <StatusPill
               dot={status.dot}
-              label={r.status === "validee" ? (r.decision === "creation" ? "Fiche créée" : "Fiche mise à jour") : "Refusée"}
+              label={r.status === "validee" ? (r.decision === "creation" ? "Fiche créée" : r.kind === "modification" ? "Modification appliquée" : "Fiche mise à jour") : "Refusée"}
             />
           )}
           {r.uncertain_fields.length > 0 && r.status === "en_attente" && (

@@ -201,3 +201,84 @@ def test_refus_avec_motif(client, users):
     mine = {x["id"]: x for x in client.get("/api/doctor-requests", headers=headers(youssef)).json()}
     assert mine[req["id"]]["status"] == "refusee"
     assert mine[req["id"]]["rejection_reason"] == "Carte illisible : merci de reprendre la photo"
+
+
+# ---------------------------------------------------------------------------
+# « Modifier » une fiche : demande de modification
+# ---------------------------------------------------------------------------
+
+def _doctor_payload(client, user, doctor_id):
+    """La fiche telle que le formulaire « Modifier » l'envoie."""
+    d = client.get(f"/api/doctors/{doctor_id}", headers=headers(user)).json()
+    keys = ("first_name", "last_name", "specialty", "practice_type", "address", "establishment", "city", "district",
+            "phone", "email", "latitude", "longitude", "segment", "frequency", "preferred_slot", "patients_per_day",
+            "reception_days", "notes")
+    return {k: d[k] for k in keys} | {"prescriptions": [{"product_id": p["product_id"], "status": p["status"]} for p in d["prescriptions"]]}
+
+
+def _a_doctor_of(client, user, index=10):
+    return client.get("/api/doctors", headers=headers(user)).json()[index]["id"]
+
+
+def test_modifier_une_fiche_passe_par_l_admin(client, users):
+    salma, admin = users["salma.berrada"], _admin(users)
+    doctor_id = _a_doctor_of(client, salma)
+    before = _doctor_payload(client, salma, doctor_id)
+    product_id = before["prescriptions"][0]["product_id"] if before["prescriptions"] else 1
+    other = [p for p in before["prescriptions"] if p["product_id"] != product_id]
+    changed = before | {
+        "phone": "06 11 22 33 44", "reception_days": "0,2", "frequency": "F2",
+        "prescriptions": other + [{"product_id": product_id, "status": "regulier"}],
+    }
+    req = _submit(client, salma, changed, target_doctor_id=doctor_id, message="Nouveau numéro")
+    assert req["kind"] == "modification" and req["target_doctor_id"] == doctor_id
+    assert req["possible_duplicates"] == 0
+    # Rien n'a changé dans la fiche avant la validation
+    assert _doctor_payload(client, salma, doctor_id)["phone"] == before["phone"]
+
+    detail = client.get(f"/api/doctor-requests/{req['id']}", headers=headers(admin)).json()
+    assert detail["candidates"] == []
+    rows = {r["field"]: r for r in detail["changes"]}
+    assert {"phone", "reception_days"} <= set(rows) and all(r["selected"] for r in rows.values())
+    assert rows["reception_days"]["proposed_display"] == "lun., mer."
+    if before["frequency"] != "F2":
+        assert rows["frequency"]["proposed_display"] == "F2, deux visites par mois"
+    # Une modification ne peut pas « créer » une fiche, ni viser une autre fiche
+    assert client.post(f"/api/doctor-requests/{req['id']}/create", headers=headers(admin)).status_code == 400
+    other_id = _a_doctor_of(client, salma, 11)
+    assert client.post(f"/api/doctor-requests/{req['id']}/update", json={"doctor_id": other_id, "fields": ["phone"]},
+                       headers=headers(admin)).status_code == 400
+
+    # L'administrateur applique tout sauf les jours de réception
+    fields = [f for f in rows if f != "reception_days"]
+    out = client.post(f"/api/doctor-requests/{req['id']}/update", json={"doctor_id": doctor_id, "fields": fields},
+                      headers=headers(admin))
+    assert out.status_code == 200, out.text
+    after = _doctor_payload(client, salma, doctor_id)
+    assert after["phone"] == "06 11 22 33 44" and after["frequency"] == "F2"
+    assert after["reception_days"] == before["reception_days"]
+    statuses = {p["product_id"]: p["status"] for p in after["prescriptions"]}
+    assert statuses[product_id] == "regulier"
+    assert f"Fiche modifiée depuis la demande n° {req['id']}" in after["notes"]
+
+
+def test_modification_sans_changement_refusee(client, users):
+    salma = users["salma.berrada"]
+    doctor_id = _a_doctor_of(client, salma, 12)
+    r = client.post("/api/doctor-requests", json={"doctor": _doctor_payload(client, salma, doctor_id), "target_doctor_id": doctor_id},
+                    headers=headers(salma))
+    assert r.status_code == 400
+
+
+def test_modification_d_une_fiche_d_un_collegue_interdite(client, users):
+    salma, youssef = users["salma.berrada"], users["youssef.elidrissi"]
+    doctor_id = _a_doctor_of(client, salma, 13)
+    payload = _doctor_payload(client, salma, doctor_id) | {"phone": "06 99 99 99 99"}
+    r = client.post("/api/doctor-requests", json={"doctor": payload, "target_doctor_id": doctor_id}, headers=headers(youssef))
+    assert r.status_code == 403
+
+
+def test_modification_de_demo_en_attente(client, users):
+    rows = client.get("/api/doctor-requests", headers=headers(_admin(users))).json()
+    edits = [r for r in rows if r["kind"] == "modification" and r["status"] == "en_attente" and r["delegue_name"] == "Imane Fassi Fihri"]
+    assert len(edits) == 1 and edits[0]["target_doctor_name"]
