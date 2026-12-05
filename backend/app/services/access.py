@@ -3,6 +3,7 @@ Règles de visibilité des données (qui voit quoi).
 
 - Un délégué ne voit que SES médecins, SES visites, SES objectifs.
 - Un superviseur voit tout ce qui concerne les délégués de son équipe.
+- L'administrateur CRM voit toutes les fiches (il valide les demandes de fiches médecins).
 
 ⚠️ Démo : l'utilisateur courant est simplement identifié par l'en-tête HTTP
 `X-User-Id`. Il n'y a pas de vraie authentification.
@@ -19,6 +20,8 @@ def visible_delegue_ids(db: Session, user: User) -> list[int]:
     """Liste des délégués dont `user` a le droit de voir les données."""
     if user.role == Role.DELEGUE:
         return [user.id]
+    if user.role == Role.ADMIN_CRM:
+        return list(db.scalars(select(User.id).where(User.role == Role.DELEGUE).order_by(User.id)))
     return list(
         db.scalars(select(User.id).where(User.supervisor_id == user.id, User.role == Role.DELEGUE))
     )

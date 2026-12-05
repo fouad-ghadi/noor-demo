@@ -13,7 +13,13 @@ import type { User } from "@/api/types";
 
 interface AuthState {
   user: User | null;
+  /**
+   * Vue « équipe », sans les actions du délégué (planifier, préparer...) : superviseur ET administrateur CRM
+   * (l'administrateur voit toutes les fiches des délégués).
+   */
   isSupervisor: boolean;
+  /** Administrateur CRM : valide les demandes de création / mise à jour de fiches médecins. */
+  isAdmin: boolean;
   login: (user: User) => void;
   logout: () => void;
 }
@@ -49,7 +55,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [queryClient]);
 
   const value = useMemo(
-    () => ({ user, isSupervisor: user?.role === "superviseur", login, logout }),
+    () => ({
+      user,
+      isSupervisor: user?.role === "superviseur" || user?.role === "admin_crm",
+      isAdmin: user?.role === "admin_crm",
+      login,
+      logout,
+    }),
     [user, login, logout],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

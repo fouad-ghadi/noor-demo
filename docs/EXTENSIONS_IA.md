@@ -97,8 +97,11 @@ Code commun : `app/ai/llm.py` (appel à Claude, sorties JSON garanties, retour a
   (vérification pendant la saisie) et `/merge` (fiche existante complétée, rien n'est enregistré).
 - **Évaluation** : `python scripts/evaluer_doublons.py` → 10/10 paires, 0 fausse alerte sur ~860 fiches.
 - **Frontend** : `components/doctors/CardScanDialog.tsx` (photo, import ou 4 cartes d'exemple dans
-  `public/demo-cards/`), `DuplicatePanel.tsx` (« Compléter cette fiche » / « Ce n'est pas le même médecin »).
-- **Tests** : `backend/tests/test_card_scanner.py` (`python -m pytest`).
+  `public/demo-cards/`), `DuplicatePanel.tsx` (doublons affichés pour information au délégué).
+- **Validation par l'administrateur CRM** (5 déc. 2026) : le délégué soumet une demande (`POST /api/doctor-requests`,
+  `services/doctor_request_service.py`, table `doctor_requests`) ; l'administrateur compare (`compare_fields`),
+  puis `/create`, `/update` (champs cochés) ou `/reject` (motif). Pages `pages/requests/`.
+- **Tests** : `backend/tests/test_card_scanner.py` et `test_validation_fiches.py` (`python -m pytest`).
 
 ## ✨ Recommandations — `recommendations.py`
 

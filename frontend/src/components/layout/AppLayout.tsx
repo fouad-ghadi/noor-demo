@@ -40,7 +40,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { NAV_ITEMS } from "./navigation";
 
-const ROLE_LABEL = { delegue: "Délégué médical (VM)", superviseur: "Superviseur (DSM)" } as const;
+const ROLE_LABEL = { delegue: "Délégué médical (VM)", superviseur: "Superviseur (DSM)", admin_crm: "Administrateur CRM" } as const;
 
 function Sidebar() {
   const user = useCurrentUser();
@@ -183,7 +183,8 @@ function MobileBottomNav() {
   const user = useCurrentUser();
   return (
     <nav className="pb-safe border-line fixed inset-x-0 bottom-0 z-30 border-t bg-white lg:hidden">
-      <div className="grid grid-cols-5">
+      {/* Autant de colonnes que d'onglets (5 pour un délégué, 3 pour l'administrateur CRM) */}
+      <div className="grid" style={{ gridTemplateColumns: `repeat(${NAV_ITEMS[user.role].filter((item) => item.mobile).length}, minmax(0, 1fr))` }}>
         {NAV_ITEMS[user.role].filter((item) => item.mobile).map(({ to, short, icon: Icon }) => (
           <NavLink
             key={to}

@@ -28,7 +28,8 @@ frontend/  npm install ; npm run dev                           → http://localh
 ```
 Python **3.11–3.13** (pas 3.14+/3.15 : paquets non disponibles sous Windows). Node 20+.
 Comptes : nadia.tazi@ (superviseur), youssef.elidrissi@ (en avance), salma.berrada@ (dans les temps),
-hamza.aitlahcen@ (en retard), imane.fassifihri@ (en retard, annulations) — `@noor-demo.ma`, mot de passe `demo`.
+hamza.aitlahcen@ (en retard), imane.fassifihri@ (en retard, annulations), karim.bouzoubaa@ (administrateur CRM)
+— `@noor-demo.ma`, mot de passe `demo`.
 
 ## Architecture et conventions
 
@@ -67,7 +68,7 @@ hamza.aitlahcen@ (en retard), imane.fassifihri@ (en retard, annulations) — `@n
     pages, le rideau d'entrée de la connexion (`EntryCurtain`) prolongé par `EntryVeil` (AppLayout, drapeau `noor-entree`).
     Classes CSS partagées dans `index.css` : `noor-enter`, `line-reveal`, `bar-grow`, `now-pulse` (safran = maintenant), `rail-draw`.
     Chiffres qui comptent : `shared/AnimatedNumber.tsx`. Tout est coupé par prefers-reduced-motion. Aucun crédit Higgsfield utilisé.
-  - Page de connexion : **seulement les 4 délégués** (le superviseur reste en base, accessible par email : demande de Fouad).
+  - Page de connexion : **les 4 délégués + l'administrateur CRM** (tuile à part ; le superviseur reste en base, accessible par email : demande de Fouad).
   - Tableaux de bord : bandeau `HeroBand` + tournée `DayRoute` ; fiche médecin avec monogramme ;
     compte-rendu en étapes reliées par un rail. Règle CSS `main .grid > * { min-width: 0 }` : évite les débordements mobiles.
 - **Commits** en français, poussés sur `main` (pas de PR sauf demande).
@@ -130,6 +131,14 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   + règles `extract_fields`. Doublons : `services/duplicate_service.py` (cherchés dans toute la base, fiche d'un collègue
   signalée sans accès), vérifiés aussi pendant la saisie manuelle ; « Compléter cette fiche » → page de modification
   pré-remplie par `/ai/card-scanner/merge` (graphie de la base gardée, ancien téléphone noté). Éval. `scripts/evaluer_doublons.py` : 10/10, 0 fausse alerte.
+  **Depuis le 5 déc. 2026 (retour du laboratoire, point 1) : le délégué ne décide plus.** Il vérifie et clique « Soumettre la demande »
+  (`DoctorFormPage`, table `doctor_requests`, `services/doctor_request_service.py`, routes `/api/doctor-requests`) ;
+  l'**administrateur CRM** (rôle `admin_crm`, voit toutes les fiches, `isAdmin` / `isSupervisor` dans `AuthContext`)
+  traite la file `/demandes` : comparaison champ par champ (`compare_fields`), Créer / Mettre à jour (champs cochés) / Refuser avec motif.
+  Le délégué suit « Mes demandes » (`/demandes`, bouton sur la page Médecins). Seed : 2 en attente (Wazzani, Ettahiri),
+  1 validée, 1 refusée (`seed_data/doctor_requests.py`) ; cartes Elamrani et Bennis libres pour la démo en direct.
+  Compte admin ajouté au démarrage s'il manque (`user_service.ensure_admin_crm`). Étiquettes `shared/DemoStatus.tsx`.
+  Tests : `tests/test_validation_fiches.py`. Guide du chatbot : section 31.
 - **Tests** : `cd backend ; pip install -r requirements-dev.txt ; python -m pytest` (base de démo temporaire via `NOOR_DB_PATH`,
   la vraie base n'est pas touchée ; `tests/pharmacovigilance/` utilise sa propre petite base en mémoire).
 - **Demandes du laboratoire (22 nov. 2026, tout sans clé, « l'IA propose, le délégué valide », pourquoi toujours affiché)** :

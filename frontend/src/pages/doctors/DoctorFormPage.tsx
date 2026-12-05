@@ -1,22 +1,29 @@
 /**
  * Formulaire de création / modification d'un médecin.
- * - /medecins/nouveau          → création (avec scan de carte de visite et détection des doublons)
- * - /medecins/:id/modifier     → modification (ou « compléter la fiche » avec une carte scannée)
+ * - /medecins/nouveau          → délégué : DEMANDE de création (scan de carte de visite, doublons signalés),
+ *                                validée ensuite par l'administrateur CRM (page /demandes) ;
+ *                                superviseur ou administrateur : création directe.
+ * - /medecins/:id/modifier     → modification de la fiche.
+ *
+ * Retour du laboratoire (5 déc. 2026) : le délégué ne choisit plus lui-même « Compléter cette fiche »
+ * ou « Créer quand même ». Il vérifie les champs et soumet ; l'administrateur décide.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GitMerge, Loader2, Save, ScanLine } from "lucide-react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Loader2, Save, ScanLine, Send } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
-import { aiApi, type CardFields, type CardScanResult, type DuplicateMatch, type MergeProposal } from "@/api/ai";
+import { aiApi, type CardScanResult } from "@/api/ai";
 import { api } from "@/api/client";
+import { requestsApi } from "@/api/doctorRequests";
 import type { DoctorInput, PrescribingStatus } from "@/api/types";
 import { useAuth } from "@/auth/AuthContext";
 import { AiFeatureButton } from "@/components/ai/AiFeatureButton";
 import { CardScanDialog } from "@/components/doctors/CardScanDialog";
 import { DuplicatePanel } from "@/components/doctors/DuplicatePanel";
 import { usePageContext } from "@/components/assistant/AssistantContext";
+import { RequestSteps } from "@/components/doctors/RequestSteps";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ErrorState, LoadingState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
@@ -102,11 +109,6 @@ function Field({ label, htmlFor, children, required, uncertain }: { label: strin
   );
 }
 
-/** Message d'arrivée sur la page de modification depuis « Compléter cette fiche ». */
-interface MergeState {
-  cardMerge?: CardFields;
-}
-
 /** Liste déroulante simple à partir d'un objet {valeur: libellé}. */
 function SimpleSelect({ value, onChange, options, placeholder }: {
   value: string;
@@ -130,10 +132,7 @@ function SimpleSelect({ value, onChange, options, placeholder }: {
   );
 }
 
-/**
- * La page est « remise à zéro » quand on passe de la création à la modification
- * (ex. « Compléter cette fiche ») : sinon l'état du scan resterait affiché.
- */
+/** La page est « remise à zéro » quand on passe de la création à la modification (état du scan). */
 export function DoctorFormPage() {
   const params = useParams();
   return <DoctorForm key={params.id ?? "nouveau"} />;
@@ -144,9 +143,10 @@ function DoctorForm() {
   const editId = params.id ? Number(params.id) : null;
   const isEdit = editId !== null;
   const navigate = useNavigate();
-  const location = useLocation();
   const queryClient = useQueryClient();
-  const { isSupervisor } = useAuth();
+  const { isSupervisor, user } = useAuth();
+  // Un délégué ne crée pas la fiche lui-même : il envoie une demande à l'administrateur CRM
+  const isRequest = !isEdit && user?.role === "delegue";
 
   usePageContext({ page: "doctor_form", title: isEdit ? "Modification d'un médecin" : "Nouveau médecin", doctorId: editId ?? undefined });
 
@@ -163,9 +163,8 @@ function DoctorForm() {
   const [scan, setScan] = useState<{ result: CardScanResult; image: string } | null>(null);
   const [uncertain, setUncertain] = useState<string[]>([]);
   const [dismissedIds, setDismissedIds] = useState<number[]>([]);
-  // Fusion avec une carte (modification)
-  const [merge, setMerge] = useState<MergeProposal | null>(null);
-  const mergeStarted = useRef(false);
+  // Mot du délégué pour l'administrateur CRM (demande de création)
+  const [message, setMessage] = useState("");
 
   // En modification : on pré-remplit le formulaire avec la fiche existante
   useEffect(() => {
@@ -192,20 +191,7 @@ function DoctorForm() {
       notes: d.notes ?? "",
     });
     setPrescriptions(Object.fromEntries(d.prescriptions.map((p) => [p.product_id, p.status])));
-
-    // « Compléter cette fiche » depuis une carte scannée : on propose la fiche fusionnée
-    const card = (location.state as MergeState | null)?.cardMerge;
-    if (card && !mergeStarted.current) {
-      mergeStarted.current = true;
-      aiApi
-        .mergeCard(d.id, card)
-        .then((proposal) => {
-          setMerge(proposal);
-          setForm((f) => ({ ...f, ...proposal.fields, phone: proposal.fields.phone ?? "", email: proposal.fields.email ?? "", notes: proposal.fields.notes ?? "" }));
-        })
-        .catch((e: Error) => toast.error(e.message));
-    }
-  }, [existing.data, location.state]);
+  }, [existing.data]);
 
   const set = <K extends keyof DoctorInput>(key: K, value: DoctorInput[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -256,25 +242,38 @@ function DoctorForm() {
     setScan({ result, image });
     setUncertain(result.uncertain_fields);
     setDismissedIds([]);
-    toast.success("Fiche pré-remplie depuis la carte", { description: "Relisez les champs avant d'enregistrer." });
+    toast.success("Fiche pré-remplie depuis la carte", {
+      description: isRequest ? "Vérifiez les champs, puis soumettez la demande." : "Relisez les champs avant d'enregistrer.",
+    });
   };
 
-  /** « Compléter cette fiche » : on part sur la fiche existante, complétée par ce qui a été saisi ici. */
-  const mergeInto = (m: DuplicateMatch) => {
-    const card: CardFields = {
-      first_name: form.first_name,
-      last_name: form.last_name,
-      specialty: form.specialty,
-      practice_type: form.practice_type,
-      address: form.address,
-      establishment: form.establishment || null,
-      city: form.city || null,
-      district: form.district || null,
-      phone: form.phone || null,
-      email: form.email || null,
-    };
-    navigate(`/medecins/${m.doctor_id}/modifier`, { state: { cardMerge: card } satisfies MergeState });
-  };
+  /** Délégué : envoie la fiche relue à l'administrateur CRM (rien n'est créé tout de suite). */
+  const submitRequest = useMutation({
+    mutationFn: () =>
+      requestsApi.submit({
+        doctor: {
+          ...form,
+          phone: form.phone || null,
+          email: form.email || null,
+          establishment: form.establishment?.trim() || null,
+          notes: form.notes || null,
+          source: scan ? "carte_de_visite" : "manuel",
+          prescriptions: Object.entries(prescriptions).map(([product_id, status]) => ({ product_id: Number(product_id), status })),
+        },
+        raw_text: scan?.result.raw_text ?? null,
+        image: scan?.image ?? null,
+        uncertain_fields: uncertain,
+        message: message.trim() || null,
+      }),
+    onSuccess: (req) => {
+      queryClient.invalidateQueries({ queryKey: ["doctor-requests"] });
+      toast.success("Demande envoyée à l'administrateur CRM", {
+        description: `${req.doctor_name} : vous verrez sa décision dans « Mes demandes ».`,
+      });
+      navigate("/demandes");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
 
   const mutation = useMutation({
     mutationFn: () => {
@@ -316,7 +315,13 @@ function DoctorForm() {
       <PageHeader
         backTo={isEdit ? `/medecins/${editId}` : "/medecins"}
         title={isEdit ? `Modifier Dr ${existing.data?.first_name} ${existing.data?.last_name}` : "Nouveau médecin"}
-        description={isEdit ? "Mettez à jour la fiche du médecin." : `Le médecin sera ajouté ${isSupervisor ? "au portefeuille du délégué choisi" : "à votre portefeuille"}.`}
+        description={
+          isEdit
+            ? "Mettez à jour la fiche du médecin."
+            : isRequest
+              ? "Vérifiez la fiche puis soumettez-la : l'administrateur CRM la valide avant qu'elle n'entre dans votre portefeuille."
+              : "Le médecin sera ajouté au portefeuille du délégué choisi."
+        }
       />
 
       <form
@@ -325,15 +330,19 @@ function DoctorForm() {
           e.preventDefault();
           if (!form.city || !form.district) return toast.error("Choisissez la ville et le quartier");
           if (!isEdit && isSupervisor && !delegueId) return toast.error("Choisissez le délégué responsable");
-          mutation.mutate();
+          if (isRequest) submitRequest.mutate();
+          else mutation.mutate();
         }}
       >
+        {/* Parcours de la demande : scanner, vérifier, soumettre ; l'administrateur valide */}
+        {isRequest && <RequestSteps current={scan ? 2 : 1} />}
+
         {/* 📷 IA : scan de carte de visite (backend/app/ai/card_scanner.py) */}
         {!isEdit && (
           <div className="bg-pine flex flex-col gap-3 rounded-xl p-4 text-white sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <p className="text-[15px] text-[#CFEDE7]">
               {scan
-                ? "Fiche remplie depuis la carte de visite. Relisez chaque champ, surtout ceux marqués « à vérifier »."
+                ? "Fiche remplie depuis la carte de visite. Vérifiez chaque champ, surtout ceux marqués « à vérifier »."
                 : "Vous avez sa carte de visite ? Photographiez-la : NOOR remplira la fiche et vérifiera les doublons."}
             </p>
             <AiFeatureButton
@@ -366,35 +375,9 @@ function DoctorForm() {
         {!isEdit && (
           <DuplicatePanel
             matches={visibleDuplicates}
-            onMerge={mergeInto}
+            mode={isRequest ? "demande" : "direct"}
             onDismiss={() => setDismissedIds((ids) => [...ids, ...visibleDuplicates.map((m) => m.doctor_id)])}
           />
-        )}
-
-        {/* Modification arrivée par « Compléter cette fiche » : ce qui change */}
-        {merge && (
-          <section className="border-pine/30 bg-mint-wash/60 rounded-xl border px-5 py-4">
-            <h2 className="font-display text-ink flex items-center gap-2 text-[17px] font-semibold">
-              <GitMerge className="text-pine size-4" /> Fiche complétée avec la carte de visite
-            </h2>
-            {merge.changes.length === 0 ? (
-              <p className="text-ink mt-1 text-sm">La carte n'apporte rien de nouveau : la fiche est déjà à jour.</p>
-            ) : (
-              <>
-                <p className="text-muted-foreground mt-1 text-sm">Rien n'est encore enregistré. Relisez, puis cliquez sur « Enregistrer ».</p>
-                <ul className="mt-3 space-y-1 text-sm">
-                  {merge.changes.map((c) => (
-                    <li key={c.field} className="text-ink">
-                      <span className="font-medium">{c.label}</span>
-                      {c.action === "ajout" && <> ajouté : {c.new}</>}
-                      {c.action === "remplacement" && <> : {c.old} remplacé par {c.new}</>}
-                      {c.action === "conserve" && <> gardé ({c.old}) ; la carte écrit « {c.new} », noté dans les notes</>}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
         )}
 
         <Card>
@@ -584,14 +567,43 @@ function DoctorForm() {
           </CardContent>
         </Card>
 
-        <div className="border-line shadow-pine/10 sticky bottom-20 z-10 flex justify-end gap-2 rounded-xl border bg-white/95 p-3 shadow-lg backdrop-blur lg:bottom-4">
+        {isRequest && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Message pour l'administrateur CRM</CardTitle>
+              <CardDescription>Facultatif : où vous avez rencontré le médecin, ce qui a changé, un doute sur un champ.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Textarea
+                id="request-message"
+                aria-label="Message pour l'administrateur CRM"
+                value={message}
+                maxLength={1000}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Ex. il a changé de cabinet le mois dernier, nouveau numéro au dos de la carte."
+              />
+            </CardContent>
+          </Card>
+        )}
+
+        <div className="border-line shadow-pine/10 sticky bottom-20 z-10 flex flex-wrap items-center justify-end gap-2 rounded-xl border bg-white/95 p-3 shadow-lg backdrop-blur lg:bottom-4">
+          {isRequest && (
+            <p className="text-muted-foreground mr-auto hidden text-[13px] sm:block">Rien n'est créé avant la validation de l'administrateur.</p>
+          )}
           <Button type="button" variant="outline" onClick={() => navigate(-1)}>
             Annuler
           </Button>
-          <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? <Loader2 className="animate-spin" /> : <Save />}
-            {isEdit ? "Enregistrer" : strongDuplicate ? "Créer quand même" : "Créer le médecin"}
-          </Button>
+          {isRequest ? (
+            <Button type="submit" disabled={submitRequest.isPending}>
+              {submitRequest.isPending ? <Loader2 className="animate-spin" /> : <Send />}
+              Soumettre la demande
+            </Button>
+          ) : (
+            <Button type="submit" disabled={mutation.isPending}>
+              {mutation.isPending ? <Loader2 className="animate-spin" /> : <Save />}
+              {isEdit ? "Enregistrer" : strongDuplicate ? "Créer quand même" : "Créer le médecin"}
+            </Button>
+          )}
         </div>
       </form>
     </div>

@@ -2,12 +2,16 @@
  * 🔁 Doublons possibles, affichés dans le formulaire « Nouveau médecin » AVANT l'enregistrement
  * (après un scan de carte de visite, ou pendant la saisie à la main).
  *
- * Pour chaque fiche proche : niveau (très probable / probable / possible), raisons lisibles
- * (« même téléphone », « nom proche : Wazzani / Ouazzani »), et le choix du délégué :
- * compléter la fiche existante, ou indiquer que ce n'est pas le même médecin.
+ * Pour chaque fiche proche : niveau (très probable / probable / possible) et raisons lisibles
+ * (« même téléphone », « nom proche : Wazzani / Ouazzani »).
+ *
+ * Deux modes :
+ *  - « demande » (délégué) : simple information. Le délégué soumet sa demande ; c'est l'administrateur CRM
+ *    qui compare et décide (créer, mettre à jour la fiche existante ou refuser), page /demandes ;
+ *  - « direct » (superviseur, administrateur) : création directe, « Ce n'est pas le même médecin » masque l'alerte.
  * Une fiche suivie par un collègue est signalée sans lien (pas d'accès).
  */
-import { ExternalLink, GitMerge, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import type { DuplicateMatch } from "@/api/ai";
@@ -23,12 +27,12 @@ const LEVEL: Record<DuplicateMatch["level"], { label: string; dot: string }> = {
 
 interface Props {
   matches: DuplicateMatch[];
-  onMerge: (match: DuplicateMatch) => void;
+  mode: "demande" | "direct";
   onDismiss: () => void;
   className?: string;
 }
 
-export function DuplicatePanel({ matches, onMerge, onDismiss, className }: Props) {
+export function DuplicatePanel({ matches, mode, onDismiss, className }: Props) {
   if (matches.length === 0) return null;
   const strong = matches.some((m) => m.level !== "possible");
   return (
@@ -41,7 +45,9 @@ export function DuplicatePanel({ matches, onMerge, onDismiss, className }: Props
           {matches.length === 1 ? "Ce médecin existe peut-être déjà" : `Ce médecin existe peut-être déjà (${matches.length} fiches proches)`}
         </h2>
         <p className="text-muted-foreground mt-0.5 text-[13px]">
-          Vérifiez avant de créer une nouvelle fiche : un doublon fausse le ciblage et les statistiques.
+          {mode === "demande"
+            ? "Vous pouvez quand même soumettre votre demande : l'administrateur CRM comparera les fiches et décidera de créer la fiche ou de compléter celle qui existe."
+            : "Vérifiez avant de créer une nouvelle fiche : un doublon fausse le ciblage et les statistiques."}
         </p>
       </div>
 
@@ -65,17 +71,10 @@ export function DuplicatePanel({ matches, onMerge, onDismiss, className }: Props
                   </li>
                 ))}
               </ul>
-              {!m.in_scope && (
-                <p className="text-muted-foreground text-sm">
-                  Fiche suivie par {m.delegue_name}. Prévenez votre superviseur plutôt que de la recréer.
-                </p>
-              )}
+              {!m.in_scope && <p className="text-muted-foreground text-sm">Fiche suivie par {m.delegue_name}.</p>}
             </div>
             {m.in_scope && (
               <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col sm:items-stretch">
-                <Button type="button" size="sm" onClick={() => onMerge(m)}>
-                  <GitMerge /> Compléter cette fiche
-                </Button>
                 <Button type="button" size="sm" variant="outline" asChild>
                   <Link to={`/medecins/${m.doctor_id}`} target="_blank" rel="noreferrer">
                     <ExternalLink /> Voir la fiche
@@ -87,11 +86,13 @@ export function DuplicatePanel({ matches, onMerge, onDismiss, className }: Props
         ))}
       </ul>
 
-      <div className="border-line flex justify-end border-t px-5 py-3">
-        <Button type="button" variant="ghost" size="sm" onClick={onDismiss}>
-          <X /> Ce n'est pas le même médecin
-        </Button>
-      </div>
+      {mode === "direct" && (
+        <div className="border-line flex justify-end border-t px-5 py-3">
+          <Button type="button" variant="ghost" size="sm" onClick={onDismiss}>
+            <X /> Ce n'est pas le même médecin
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

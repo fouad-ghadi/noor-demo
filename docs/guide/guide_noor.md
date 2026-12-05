@@ -6,7 +6,7 @@ Ce guide décrit les écrans réels de l'application : le mettre à jour quand u
 
 ## 1. Se connecter et naviguer
 
-Sur la page de connexion, cliquez sur votre nom parmi les délégués : l'application s'ouvre directement sur votre tableau de bord. Le menu donne accès aux pages Tableau de bord, Médecins, Planning, Statistiques, Analyse des ventes, Catalogue médicaments et Objectifs. Sur téléphone, le menu est une barre de navigation en bas de l'écran ; les autres pages sont dans le menu utilisateur (votre photo, en haut à droite). Un superviseur (connexion par email) dispose en plus de la page Vue équipe. Pour vous déconnecter, ouvrez le menu utilisateur.
+Sur la page de connexion, cliquez sur votre nom parmi les délégués : l'application s'ouvre directement sur votre tableau de bord. Le menu donne accès aux pages Tableau de bord, Médecins, Planning, Statistiques, Analyse des ventes, Catalogue médicaments et Objectifs. Sur téléphone, le menu est une barre de navigation en bas de l'écran ; les autres pages sont dans le menu utilisateur (votre photo, en haut à droite). Un superviseur (connexion par email) dispose en plus de la page Vue équipe. Sous les délégués, la tuile « Administrateur CRM » ouvre la file des demandes de fiches médecins à valider (voir la section Demandes de fiches médecins). Pour vous déconnecter, ouvrez le menu utilisateur.
 
 ## 2. Le tableau de bord
 
@@ -14,7 +14,7 @@ Le tableau de bord est la page d'accueil. En haut, le bandeau résume le mois : 
 
 ## 3. Ajouter ou modifier un médecin
 
-Ouvrez la page Médecins puis cliquez sur Nouveau médecin. Remplissez l'identité (prénom, nom, spécialité), le segment (A fort potentiel, B potentiel moyen, C faible potentiel), le ciblage (F2 deux visites par mois, F1 une visite par mois, ou Hors cible) et le lieu d'exercice (ville, quartier, adresse, téléphone). Le territoire de vente est calculé automatiquement à partir du quartier. Pour modifier une fiche existante, ouvrez la fiche du médecin et cliquez sur Modifier. Pour gagner du temps, utilisez le bouton « Scanner une carte de visite » (voir la section Scanner une carte de visite).
+Ouvrez la page Médecins puis cliquez sur Nouveau médecin. Un délégué ne crée pas la fiche directement : il remplit le formulaire puis clique sur « Soumettre la demande », et l'administrateur CRM valide la création (voir la section Demandes de fiches médecins). Remplissez l'identité (prénom, nom, spécialité), le segment (A fort potentiel, B potentiel moyen, C faible potentiel), le ciblage (F2 deux visites par mois, F1 une visite par mois, ou Hors cible) et le lieu d'exercice (ville, quartier, adresse, téléphone). Le territoire de vente est calculé automatiquement à partir du quartier. Pour modifier une fiche existante, ouvrez la fiche du médecin et cliquez sur Modifier. Pour gagner du temps, utilisez le bouton « Scanner une carte de visite » (voir la section Scanner une carte de visite).
 
 ## 4. Rechercher un médecin
 
@@ -102,7 +102,7 @@ Dans la page Analyse des ventes (Mes performances), la carte « Ce que NOOR en d
 
 ## 25. Scanner une carte de visite et éviter les doublons
 
-Sur la page Nouveau médecin, cliquez sur « Scanner une carte de visite ». Choisissez « Prendre une photo » (sur téléphone), « Importer une image », ou une carte d'exemple. NOOR lit la carte et pré-remplit le formulaire : nom, prénom, spécialité, adresse, ville, téléphone, e-mail. Relisez toujours les champs avant d'enregistrer. NOOR cherche aussi les doublons dans toute la base, même si l'orthographe diffère (Ouazzani et Wazzani, El Amrani et Elamrani, numéros écrits autrement). Si une fiche proche existe, cliquez sur « Compléter cette fiche » pour mettre à jour la fiche existante au lieu d'en créer une deuxième, ou sur « Ce n'est pas le même médecin » pour continuer. La vérification des doublons fonctionne aussi pendant la saisie manuelle.
+Sur la page Nouveau médecin, cliquez sur « Scanner une carte de visite ». Choisissez « Prendre une photo » (sur téléphone), « Importer une image », ou une carte d'exemple. NOOR lit la carte et pré-remplit le formulaire : nom, prénom, spécialité, adresse, ville, téléphone, e-mail. Vérifiez toujours les champs, surtout ceux marqués « à vérifier ». NOOR cherche aussi les doublons dans toute la base, même si l'orthographe diffère (Ouazzani et Wazzani, El Amrani et Elamrani, numéros écrits autrement) : si une fiche proche existe, elle est affichée pour information. Vous n'avez rien à décider : ajoutez si besoin un message pour l'administrateur CRM, puis cliquez sur « Soumettre la demande ». C'est l'administrateur CRM qui compare avec les fiches existantes et décide de créer la fiche ou de mettre à jour celle qui existe. La vérification des doublons fonctionne aussi pendant la saisie manuelle.
 
 ## 26. Imprévu : réorganiser ma journée
 
@@ -124,3 +124,6 @@ Dans « Analyse des ventes » (Mes performances), la carte « Objectifs et résu
 
 Si le réseau coupe, un bandeau « Hors connexion » s'affiche. Vous pouvez continuer à rédiger vos comptes-rendus : ils sont gardés sur l'appareil, puis envoyés automatiquement au retour de la connexion (le bandeau affiche la synchronisation). Pour une démonstration, le menu propose « Simuler une coupure réseau (démo) » puis « Rétablir la connexion ». Dans ce prototype, seuls les comptes-rendus sont gardés hors connexion.
 
+## 31. Demandes de fiches médecins : soumettre, suivre, valider
+
+Délégué : après avoir scanné une carte de visite (ou rempli la fiche à la main) sur la page Nouveau médecin, vérifiez les champs puis cliquez sur « Soumettre la demande ». Rien n'est créé ni modifié tout de suite. Suivez vos demandes dans la page Médecins, bouton « Mes demandes » : « En attente de validation », « Validée » (fiche créée dans votre portefeuille, ou fiche existante complétée, avec la liste des champs mis à jour et le lien « Voir la fiche ») ou « Refusée » avec le motif de l'administrateur. Administrateur CRM : la page « Demandes de fiches » liste les demandes à traiter, la plus ancienne en premier, avec le nombre de fiches proches. Ouvrez une demande : à gauche la carte et les champs envoyés par le délégué, à droite les fiches qui ressemblent. Pour compléter une fiche existante, sélectionnez-la, cochez les champs à reporter dans le tableau « Fiche actuelle / Demande » (le nom garde par défaut l'orthographe de la fiche) puis cliquez sur « Mettre à jour la fiche ». Si c'est un autre médecin, choisissez « Créer une nouvelle fiche » puis « Créer la fiche ». Sinon, cliquez sur « Refuser » et choisissez ou écrivez un motif : le délégué le lira dans « Mes demandes ». Les étiquettes « En direct », « Simulé » et « À intégrer » indiquent ce qui fonctionne vraiment dans la démonstration et ce qui reste à brancher sur le vrai NOOR.

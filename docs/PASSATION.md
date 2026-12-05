@@ -53,6 +53,10 @@ Mis à jour le 22 novembre 2026. Complète `CLAUDE.md` (conventions, architectur
 7. **Livrables de présentation** : deck de feedback (artifact Slides), pitch du 22 oct. (PowerPoint sur le modèle
    Canva de l'équipe, avec script oral dans les notes), fichier `docs/IA_explications_jury.txt`.
 8. **Outils** : compétence de design **Impeccable** dans `.claude/skills/impeccable` (`/impeccable audit`, `polish`...).
+9. **Validation des fiches par l'administrateur CRM** (5 déc., retour du laboratoire, point 1) : le délégué scanne,
+   vérifie et « Soumet la demande » (plus de « Compléter cette fiche » / « Créer quand même ») ; l'administrateur CRM
+   (compte Karim Bouzoubaa, tuile sur la page de connexion) compare aux doublons, puis crée, met à jour champ par champ
+   ou refuse avec motif. Pages `/demandes` et `/demandes/:id`, étiquettes En direct / Simulé / À intégrer.
 
 ## 4. Ce que le partenaire attend (son mail, ses documents)
 

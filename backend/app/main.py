@@ -13,6 +13,7 @@ from app.api import (
     activity,
     ai,
     alerts,
+    doctor_requests,
     doctors,
     meta,
     objectives,
@@ -24,12 +25,14 @@ from app.api import (
     visits,
 )
 from app.database import Base, add_missing_columns, engine
-from app.services import daily_reseed
+from app.services import daily_reseed, user_service
 
 # Crée les tables si elles n'existent pas encore (le seed les recrée de toute façon)
 Base.metadata.create_all(bind=engine)
 # Base locale créée avant l'ajout de nouvelles colonnes : on les ajoute (sinon il faudrait relancer le seed)
 add_missing_columns(engine)
+# Base locale créée avant l'arrivée du compte « Administrateur CRM » : on l'ajoute (sans relancer le seed)
+user_service.ensure_admin_crm()
 
 
 @asynccontextmanager
@@ -54,7 +57,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for module in (users, meta, doctors, visits, products, objectives, alerts, pharmacovigilance, stats, activity, sales, ai):
+for module in (users, meta, doctors, doctor_requests, visits, products, objectives, alerts, pharmacovigilance, stats, activity, sales, ai):
     app.include_router(module.router, prefix="/api")
 
 

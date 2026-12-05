@@ -11,6 +11,9 @@ from enum import StrEnum
 class Role(StrEnum):
     DELEGUE = "delegue"
     SUPERVISEUR = "superviseur"
+    # Administrateur CRM (siège du laboratoire) : valide les demandes de création / mise à jour
+    # de fiches médecins envoyées par les délégués. Il voit toutes les fiches.
+    ADMIN_CRM = "admin_crm"
 
 
 class PracticeType(StrEnum):
@@ -57,6 +60,19 @@ class DoctorSource(StrEnum):
     MANUEL = "manuel"
     CARTE_DE_VISITE = "carte_de_visite"
     IMPORT = "import"
+
+
+class DoctorRequestStatus(StrEnum):
+    """Demande de fiche médecin envoyée par un délégué à l'administrateur CRM."""
+    EN_ATTENTE = "en_attente"
+    VALIDEE = "validee"
+    REFUSEE = "refusee"
+
+
+class DoctorRequestDecision(StrEnum):
+    """Ce que l'administrateur a fait d'une demande validée."""
+    CREATION = "creation"        # nouvelle fiche créée
+    MISE_A_JOUR = "mise_a_jour"  # fiche existante complétée (champ par champ)
 
 
 class VisitStatus(StrEnum):

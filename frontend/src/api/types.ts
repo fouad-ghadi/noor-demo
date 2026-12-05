@@ -3,7 +3,8 @@
  * Ils reprennent les schémas Pydantic du backend (backend/app/schemas/).
  */
 
-export type Role = "delegue" | "superviseur";
+/** admin_crm : administrateur CRM du siège, valide les demandes de fiches médecins. */
+export type Role = "delegue" | "superviseur" | "admin_crm";
 export type Segment = "A" | "B" | "C";
 export type VisitStatus = "planifiee" | "realisee" | "annulee" | "reportee";
 export type PrescribingStatus = "non_prescripteur" | "occasionnel" | "regulier";

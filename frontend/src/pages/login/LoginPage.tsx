@@ -6,8 +6,9 @@
  * À droite : choix d'un profil de délégué (un clic), ou connexion par email.
  * Au clic, un « rideau » vert pin s'ouvre depuis le profil choisi et l'étoile NOOR tourne
  * pendant la connexion : on entre dans l'application sans écran blanc.
- * La démonstration ne montre que les délégués (le compte superviseur existe toujours en base,
- * mais n'est plus proposé ici). Mot de passe de tous les comptes : « demo ».
+ * La démonstration montre les délégués et, à part, l'administrateur CRM du siège (il valide les
+ * demandes de fiches médecins). Le compte superviseur existe toujours en base, mais n'est plus
+ * proposé ici. Mot de passe de tous les comptes : « demo ».
  */
 import { useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -20,6 +21,7 @@ import { api } from "@/api/client";
 import type { User } from "@/api/types";
 import { useAuth } from "@/auth/AuthContext";
 import { SothemaLogo } from "@/components/brand/SothemaLogo";
+import { HOME_PATH } from "@/components/layout/navigation";
 import { ZelligeField } from "@/components/brand/ZelligeField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,8 +42,9 @@ const STAR_CLIP =
   "polygon(50.0% 0.0%, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100.0% 50.0%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50.0% 100.0%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0.0% 50.0%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%)";
 
 /** Tuile de profil : monogramme dans une étoile, nom, ville. Connexion en un clic. */
-function ProfileTile({ user, onPick, disabled, loading, index }: {
+function ProfileTile({ user, onPick, disabled, loading, index, subtitle }: {
   user: User;
+  subtitle?: string;
   onPick: (e: React.MouseEvent) => void;
   disabled: boolean;
   loading: boolean;
@@ -67,7 +70,7 @@ function ProfileTile({ user, onPick, disabled, loading, index }: {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-[17px] font-semibold leading-tight text-[#0E2A2B]">{user.name}</span>
-        <span className="mt-0.5 block text-sm text-[#0E2A2B]/60">{user.region}</span>
+        <span className="mt-0.5 block text-sm text-[#0E2A2B]/60">{subtitle ?? user.region}</span>
       </span>
       <span className="pointer-events-none absolute right-4 bottom-4 hidden text-xs font-medium text-[#0D7F75] opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block sm:-translate-x-1">
         Entrer
@@ -77,7 +80,7 @@ function ProfileTile({ user, onPick, disabled, loading, index }: {
 }
 
 /** Rideau d'entrée : un cercle vert pin s'ouvre depuis le profil choisi. */
-function EntryCurtain({ origin, name }: { origin: { x: number; y: number }; name: string }) {
+function EntryCurtain({ origin, name, admin }: { origin: { x: number; y: number }; name: string; admin?: boolean }) {
   const at = `${origin.x}px ${origin.y}px`;
   return (
     <motion.div
@@ -111,7 +114,7 @@ function EntryCurtain({ origin, name }: { origin: { x: number; y: number }; name
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.5 }}
       >
-        Préparation de votre tournée
+        {admin ? "Ouverture des demandes de fiches" : "Préparation de votre tournée"}
       </motion.p>
     </motion.div>
   );
@@ -126,7 +129,7 @@ export function LoginPage() {
   const [showEmail, setShowEmail] = useState(false);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
   // Rideau d'entrée : point de départ (clic) et prénom affiché
-  const [curtain, setCurtain] = useState<{ x: number; y: number; name: string } | null>(null);
+  const [curtain, setCurtain] = useState<{ x: number; y: number; name: string; admin?: boolean } | null>(null);
   const startedAt = useRef(0);
 
   const users = useQuery({ queryKey: ["users"], queryFn: api.users });
@@ -139,7 +142,7 @@ export function LoginPage() {
       // Le tableau de bord prolonge le rideau puis l'efface (voir EntryVeil dans AppLayout)
       if (!reduceMotion) sessionStorage.setItem("noor-entree", "1");
       login(u);
-      navigate(u.role === "superviseur" ? "/equipe" : "/tableau-de-bord");
+      navigate(HOME_PATH[u.role]);
     },
     onError: (e: Error) => {
       setCurtain(null);
@@ -149,10 +152,10 @@ export function LoginPage() {
   });
 
   /** Lance la connexion et ouvre le rideau depuis le point cliqué (ou le centre de l'écran). */
-  const start = (creds: { email: string; password: string }, name: string, origin?: { x: number; y: number }) => {
+  const start = (creds: { email: string; password: string }, name: string, origin?: { x: number; y: number }, admin?: boolean) => {
     startedAt.current = Date.now();
     if (!reduceMotion) {
-      setCurtain({ ...(origin ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }), name });
+      setCurtain({ ...(origin ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }), name, admin });
     }
     loginMutation.mutate(creds);
   };
@@ -161,13 +164,15 @@ export function LoginPage() {
     // Clic clavier (Entrée) : pas de coordonnées, on part du centre du bouton
     const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const origin = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-    start({ email: u.email, password: "demo" }, u.name.split(" ")[0], origin);
+    start({ email: u.email, password: "demo" }, u.name.split(" ")[0], origin, u.role === "admin_crm");
   };
 
   if (user) return <Navigate to="/" replace />;
 
   // Démonstration centrée sur les délégués : le profil superviseur n'est pas proposé
   const delegates = users.data?.filter((u) => u.role === "delegue") ?? [];
+  // Côté laboratoire : l'administrateur CRM valide les demandes de fiches médecins des délégués
+  const admins = users.data?.filter((u) => u.role === "admin_crm") ?? [];
 
   return (
     <div className="grid min-h-dvh bg-[#FAFBF9] lg:grid-cols-[1.35fr_1fr]">
@@ -252,6 +257,25 @@ export function LoginPage() {
             </div>
           )}
 
+          {admins.length > 0 && (
+            <div className="noor-enter mt-6" style={{ animationDelay: "0.65s" }}>
+              <p className="mb-2 text-sm font-medium text-[#0E2A2B]/65">Au siège, la validation des fiches médecins</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {admins.map((u, i) => (
+                  <ProfileTile
+                    key={u.id}
+                    user={u}
+                    subtitle="Administrateur CRM"
+                    index={delegates.length + i}
+                    onPick={(e) => pick(u, e)}
+                    disabled={loginMutation.isPending}
+                    loading={pendingEmail === u.email}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Connexion par email (repliée par défaut) */}
           <div className="noor-enter mt-7 border-t border-[#0E2A2B]/10 pt-4" style={{ animationDelay: "0.7s" }}>
             <button
@@ -299,7 +323,7 @@ export function LoginPage() {
         </div>
       </section>
 
-      <AnimatePresence>{curtain && <EntryCurtain origin={curtain} name={curtain.name} />}</AnimatePresence>
+      <AnimatePresence>{curtain && <EntryCurtain origin={curtain} name={curtain.name} admin={curtain.admin} />}</AnimatePresence>
     </div>
   );
 }

@@ -7,10 +7,11 @@
  */
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, Phone, Plus, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Phone, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { api, type DoctorFilters } from "@/api/client";
+import { requestsApi } from "@/api/doctorRequests";
 import type { DoctorListItem } from "@/api/types";
 import { useAuth } from "@/auth/AuthContext";
 import { usePageContext } from "@/components/assistant/AssistantContext";
@@ -90,8 +91,11 @@ function FilterSelect({
 
 export function DoctorsPage() {
   usePageContext({ page: "doctors", title: "Liste des médecins" });
-  const { isSupervisor } = useAuth();
+  const { isSupervisor, isAdmin, user } = useAuth();
   const navigate = useNavigate();
+  // Demandes de fiches en attente de validation (délégué)
+  const myRequests = useQuery({ queryKey: ["doctor-requests"], queryFn: requestsApi.list, enabled: user?.role === "delegue" });
+  const pendingRequests = myRequests.data?.filter((r) => r.status === "en_attente").length ?? 0;
   const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState(params.get("search") ?? "");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -218,15 +222,36 @@ export function DoctorsPage() {
         title="Médecins"
         description={
           doctors.data
-            ? `${doctors.data.length} médecin${doctors.data.length > 1 ? "s" : ""}${activeCount || debouncedSearch ? " correspondant aux filtres" : isSupervisor ? " dans l'équipe" : " dans votre portefeuille"}`
+            ? `${doctors.data.length} médecin${doctors.data.length > 1 ? "s" : ""}${activeCount || debouncedSearch ? " correspondant aux filtres" : isAdmin ? " dans la base" : isSupervisor ? " dans l'équipe" : " dans votre portefeuille"}`
             : "Chargement…"
         }
         actions={
-          <Button asChild>
-            <Link to="/medecins/nouveau">
-              <Plus /> Nouveau médecin
-            </Link>
-          </Button>
+          isAdmin ? (
+            <Button asChild>
+              <Link to="/demandes">
+                <ClipboardCheck /> Demandes de fiches
+              </Link>
+            </Button>
+          ) : (
+            <>
+              {/* Délégué : suivi de ses demandes de fiches (validées par l'administrateur CRM) */}
+              {!isSupervisor && (
+                <Button variant="outline" asChild>
+                  <Link to="/demandes">
+                    <ClipboardCheck /> Mes demandes
+                    {pendingRequests > 0 && (
+                      <span className="bg-pine ml-0.5 rounded-full px-1.5 text-[11px] leading-5 font-semibold text-white">{pendingRequests}</span>
+                    )}
+                  </Link>
+                </Button>
+              )}
+              <Button asChild>
+                <Link to="/medecins/nouveau">
+                  <Plus /> Nouveau médecin
+                </Link>
+              </Button>
+            </>
+          )
         }
       />
 

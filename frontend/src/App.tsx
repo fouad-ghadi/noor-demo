@@ -6,6 +6,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useAuth } from "@/auth/AuthContext";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { HOME_PATH } from "@/components/layout/navigation";
 import { DashboardPage } from "@/pages/dashboard/DashboardPage";
 import { DoctorDetailPage } from "@/pages/doctors/DoctorDetailPage";
 import { DoctorFormPage } from "@/pages/doctors/DoctorFormPage";
@@ -14,6 +15,8 @@ import { LoginPage } from "@/pages/login/LoginPage";
 import { ObjectivesPage } from "@/pages/objectives/ObjectivesPage";
 import { PharmacovigilancePage } from "@/pages/pharmacovigilance/PharmacovigilancePage";
 import { PvCasePage } from "@/pages/pharmacovigilance/PvCasePage";
+import { RequestReviewPage } from "@/pages/requests/RequestReviewPage";
+import { RequestsPage } from "@/pages/requests/RequestsPage";
 import { PlanningPage } from "@/pages/planning/PlanningPage";
 import { ProductDetailPage } from "@/pages/products/ProductDetailPage";
 import { ProductsPage } from "@/pages/products/ProductsPage";
@@ -31,7 +34,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 /** Page d'accueil selon le rôle. */
 function HomeRedirect() {
   const { user } = useAuth();
-  return <Navigate to={user?.role === "superviseur" ? "/equipe" : "/tableau-de-bord"} replace />;
+  return <Navigate to={user ? HOME_PATH[user.role] : "/login"} replace />;
 }
 
 export default function App() {
@@ -51,6 +54,9 @@ export default function App() {
         <Route path="medecins/nouveau" element={<DoctorFormPage />} />
         <Route path="medecins/:id" element={<DoctorDetailPage />} />
         <Route path="medecins/:id/modifier" element={<DoctorFormPage />} />
+        {/* Demandes de fiches médecins : « Mes demandes » (délégué) ou file de validation (administrateur CRM) */}
+        <Route path="demandes" element={<RequestsPage />} />
+        <Route path="demandes/:id" element={<RequestReviewPage />} />
         <Route path="planning" element={<PlanningPage />} />
         <Route path="visites/:id/compte-rendu" element={<VisitReportPage />} />
         <Route path="produits" element={<ProductsPage />} />

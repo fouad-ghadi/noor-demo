@@ -80,7 +80,8 @@ from app.seed_data.texts import (
     PHARMACOVIGILANCE_NOTES,
     PHARMACOVIGILANCE_SITUATION_NOTES,
 )
-from app.services import alert_service, pharmacovigilance_service
+from app.seed_data.doctor_requests import create_doctor_requests
+from app.services import alert_service, pharmacovigilance_service, user_service
 from app.services.dates import (
     elapsed_fraction,
     is_working_day,
@@ -283,6 +284,8 @@ def create_users(db) -> tuple[User, list[tuple[User, dict]]]:
         user = User(role=Role.DELEGUE, password="demo", supervisor_id=supervisor.id, **fields)
         db.add(user)
         delegates.append((user, profile))
+    # Administrateur CRM (siège) : valide les demandes de fiches médecins des délégués
+    db.add(User(role=Role.ADMIN_CRM, password="demo", **user_service.ADMIN_CRM_PROFILE))
     db.flush()
     return supervisor, delegates
 
@@ -995,6 +998,7 @@ def main() -> None:
         create_alerts(db, delegates)
         n_pv = pharmacovigilance.scan_all(db)  # IA : cas « effet indésirable / situation à déclarer »
         n_declared = declare_past_pv_cases(db)
+        n_requests = create_doctor_requests(db, TODAY)  # demandes de fiches (délégué → administrateur CRM)
         write_duplicates_doc(pairs, pv_notes)
 
         # Résumé
@@ -1002,7 +1006,7 @@ def main() -> None:
         n_targeted = db.query(Doctor).filter(Doctor.frequency.isnot(None)).count()
         n_visits = db.query(Visit).count()
         status_counts = Counter(s for (s,) in db.query(Visit.status).all())
-        print(f"✓ {1 + len(delegates)} utilisateurs, {len(products)} produits, {n_doctors} médecins "
+        print(f"✓ {2 + len(delegates)} utilisateurs, {len(products)} produits, {n_doctors} médecins "
               f"({n_targeted} ciblés, {len(pairs)} doublons volontaires)")
         print(f"✓ {n_visits} visites du {HISTORY_START:%d/%m/%Y} au "
               f"{TODAY + timedelta(days=PLANNING_DAYS):%d/%m/%Y} : {dict(status_counts)}")
@@ -1010,8 +1014,10 @@ def main() -> None:
         print(f"✓ {db.query(Objective).count()} objectifs mensuels, {db.query(Alert).count()} alertes")
         print(f"✓ {len(pv_notes)} notes de pharmacovigilance ({n_pv} cas créés par le module IA, "
               f"{n_declared} déjà déclarés), seed_duplicates.md généré")
+        print(f"✓ {n_requests} demandes de fiches médecins pour l'administrateur CRM")
         print("\nComptes de démo (mot de passe : demo) :")
         print(f"  Superviseur : {supervisor.email}")
+        print(f"  Admin CRM   : {user_service.ADMIN_CRM_PROFILE['email']}")
         for user, _ in delegates:
             print(f"  Délégué     : {user.email}  ({user.region})")
 

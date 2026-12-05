@@ -7,6 +7,7 @@ et pour pouvoir écrire simplement `from app.models import Doctor, Visit`.
 from app.models.alert import Alert
 from app.models.closing import DayClosing
 from app.models.doctor import Doctor, DoctorProductStatus
+from app.models.doctor_request import DoctorRequest
 from app.models.event import Event
 from app.models.objective import Objective, ObjectiveProduct
 from app.models.pharmacovigilance import PharmacovigilanceCase
@@ -20,6 +21,7 @@ __all__ = [
     "DayClosing",
     "Doctor",
     "DoctorProductStatus",
+    "DoctorRequest",
     "Document",
     "Event",
     "MarketProduct",

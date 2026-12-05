@@ -2,6 +2,7 @@
 import {
   BarChart3,
   CalendarDays,
+  ClipboardCheck,
   LayoutDashboard,
   LineChart,
   Package,
@@ -23,6 +24,13 @@ export interface NavItem {
   mobile?: boolean;
 }
 
+/** Page d'accueil de chaque rôle (après la connexion, ou adresse inconnue). */
+export const HOME_PATH: Record<Role, string> = {
+  delegue: "/tableau-de-bord",
+  superviseur: "/equipe",
+  admin_crm: "/demandes",
+};
+
 export const NAV_ITEMS: Record<Role, NavItem[]> = {
   delegue: [
     { to: "/tableau-de-bord", label: "Tableau de bord", short: "Accueil", icon: LayoutDashboard, mobile: true },
@@ -43,5 +51,11 @@ export const NAV_ITEMS: Record<Role, NavItem[]> = {
     { to: "/produits", label: "Catalogue médicaments", short: "Catalogue", icon: Package },
     { to: "/objectifs", label: "Objectifs", short: "Objectifs", icon: Target },
     { to: "/pharmacovigilance", label: "Pharmacovigilance", short: "PV", icon: ShieldAlert },
+  ],
+  // Administrateur CRM (siège) : file des demandes de fiches et consultation des fiches
+  admin_crm: [
+    { to: "/demandes", label: "Demandes de fiches", short: "Demandes", icon: ClipboardCheck, mobile: true },
+    { to: "/medecins", label: "Médecins", short: "Médecins", icon: Stethoscope, mobile: true },
+    { to: "/produits", label: "Catalogue médicaments", short: "Catalogue", icon: Package, mobile: true },
   ],
 };

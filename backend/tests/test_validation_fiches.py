@@ -1,0 +1,203 @@
+"""
+Demandes de fiches médecins : le délégué soumet, l'administrateur CRM valide
+(retour du laboratoire partenaire du 5 déc. 2026).
+
+Vérifie : rien n'est créé tant que l'administrateur n'a pas décidé, droits d'accès,
+comparaison champ par champ avec les doublons, création / mise à jour / refus avec motif.
+"""
+from sqlalchemy import func, select
+
+from tests.conftest import headers
+
+CARD_ELAMRANI = ("Dr Mohamed ELAMRANI\nCardiologue\nCabinet de cardiologie Zerktouni\n45, Bd Zerktouni\n"
+                 "Maârif - Casablanca\nTél : +212 522-251478\nGSM : 06 61 90 12 34")
+
+NEW_DOCTOR = {
+    "first_name": "Nadia", "last_name": "Lamrini", "specialty": "Endocrinologue", "practice_type": "cabinet",
+    "address": "12, Rue Ibnou Mounir", "city": "Casablanca", "district": "Maârif", "phone": "05 22 98 76 54",
+    "segment": "B", "source": "carte_de_visite",
+}
+
+
+def _admin(users):
+    return users["karim.bouzoubaa"]
+
+
+def _doctor_count(db):
+    from app.models import Doctor
+
+    db.expire_all()
+    return db.scalar(select(func.count(Doctor.id)))
+
+
+def _submit(client, user, doctor, **extra):
+    r = client.post("/api/doctor-requests", json={"doctor": doctor, **extra}, headers=headers(user))
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def _seeded(client, users, name):
+    rows = client.get("/api/doctor-requests", headers=headers(_admin(users))).json()
+    return next(r for r in rows if r["doctor_name"] == name)
+
+
+# ---------------------------------------------------------------------------
+# Compte administrateur et données de démo
+# ---------------------------------------------------------------------------
+
+def test_compte_admin_crm_dans_la_demo(client):
+    users = client.get("/api/users").json()
+    admins = [u for u in users if u["role"] == "admin_crm"]
+    assert len(admins) == 1
+    r = client.post("/api/auth/login", json={"email": admins[0]["email"], "password": "demo"})
+    assert r.status_code == 200 and r.json()["role"] == "admin_crm"
+
+
+def test_ensure_admin_crm_ne_cree_pas_de_doublon(client):
+    from app.services import user_service
+
+    user_service.ensure_admin_crm()
+    user_service.ensure_admin_crm()
+    assert sum(u["role"] == "admin_crm" for u in client.get("/api/users").json()) == 1
+
+
+def test_file_de_demo_admin(client, users):
+    rows = client.get("/api/doctor-requests", headers=headers(_admin(users))).json()
+    statuses = [r["status"] for r in rows]
+    # En attente d'abord, puis les demandes traitées
+    assert statuses[:2] == ["en_attente", "en_attente"]
+    assert {"validee", "refusee"} <= set(statuses)
+    refused = next(r for r in rows if r["status"] == "refusee")
+    assert refused["rejection_reason"] and "Dr Dr" not in refused["rejection_reason"]
+
+
+def test_admin_voit_toutes_les_fiches(client, users):
+    """L'administrateur voit les médecins de tous les délégués (lecture)."""
+    team = client.get("/api/users/team", headers=headers(_admin(users))).json()
+    assert len(team) == 4 and all(u["role"] == "delegue" for u in team)
+
+
+# ---------------------------------------------------------------------------
+# Côté délégué
+# ---------------------------------------------------------------------------
+
+def test_soumettre_ne_cree_aucune_fiche(client, db, users):
+    youssef = users["youssef.elidrissi"]
+    card = client.post("/api/ai/card-scanner", json={"raw_text": CARD_ELAMRANI}, headers=headers(youssef)).json()
+    fields = {k: v for k, v in card["doctor"].items() if v is not None} | {"segment": "B", "source": "carte_de_visite"}
+    before = _doctor_count(db)
+
+    req = _submit(client, youssef, fields, raw_text=card["raw_text"], message="Vu au cabinet ce matin")
+    assert req["status"] == "en_attente" and req["doctor_id"] is None
+    assert req["source"] == "carte_de_visite" and req["message"] == "Vu au cabinet ce matin"
+    assert _doctor_count(db) == before  # rien n'est créé avant la validation
+
+    mine = client.get("/api/doctor-requests", headers=headers(youssef)).json()
+    assert req["id"] in [r["id"] for r in mine]
+    assert all(r["delegue_id"] == youssef.id for r in mine)
+    # Un collègue ne voit pas cette demande
+    salma = users["salma.berrada"]
+    assert req["id"] not in [r["id"] for r in client.get("/api/doctor-requests", headers=headers(salma)).json()]
+    assert client.get(f"/api/doctor-requests/{req['id']}", headers=headers(salma)).status_code == 403
+    # Le délégué voit sa demande, sans la comparaison réservée à l'administrateur
+    detail = client.get(f"/api/doctor-requests/{req['id']}", headers=headers(youssef)).json()
+    assert detail["candidates"] == []
+
+
+def test_seul_un_delegue_soumet(client, users):
+    for login in ("nadia.tazi", "karim.bouzoubaa"):
+        r = client.post("/api/doctor-requests", json={"doctor": NEW_DOCTOR}, headers=headers(users[login]))
+        assert r.status_code == 403
+
+
+def test_seul_l_admin_decide(client, users):
+    youssef = users["youssef.elidrissi"]
+    req = _submit(client, youssef, NEW_DOCTOR | {"first_name": "Samira"})
+    for login in ("youssef.elidrissi", "nadia.tazi"):
+        h = headers(users[login])
+        assert client.post(f"/api/doctor-requests/{req['id']}/create", headers=h).status_code == 403
+        assert client.post(f"/api/doctor-requests/{req['id']}/reject", json={"reason": "non"}, headers=h).status_code == 403
+
+
+# ---------------------------------------------------------------------------
+# Côté administrateur
+# ---------------------------------------------------------------------------
+
+def test_comparaison_avec_le_doublon(client, users):
+    req = _seeded(client, users, "Dr Youssef Wazzani")
+    assert req["possible_duplicates"] >= 1
+    detail = client.get(f"/api/doctor-requests/{req['id']}", headers=headers(_admin(users))).json()
+    best = detail["candidates"][0]
+    assert best["doctor_name"] == "Dr Youssef Ouazzani" and best["level"] == "tres_probable"
+    rows = {r["field"]: r for r in best["comparison"]}
+    # Graphie de la base gardée par défaut, établissement ajouté, téléphone identique
+    assert rows["last_name"]["action"] == "orthographe" and not rows["last_name"]["selected"]
+    assert rows["establishment"]["action"] == "ajout" and rows["establishment"]["selected"]
+    assert rows["phone"]["action"] == "identique"
+    # Type d'exercice différent : proposé mais pas coché d'office (valeur par défaut du formulaire)
+    if "practice_type" in rows and rows["practice_type"]["action"] == "remplacement":
+        assert not rows["practice_type"]["selected"]
+
+
+def test_creation_dans_le_portefeuille_du_delegue(client, db, users):
+    youssef = users["youssef.elidrissi"]
+    req = _submit(client, youssef, NEW_DOCTOR)
+    before = _doctor_count(db)
+    r = client.post(f"/api/doctor-requests/{req['id']}/create", headers=headers(_admin(users)))
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["status"] == "validee" and out["decision"] == "creation" and out["reviewer_name"] == "Karim Bouzoubaa"
+    assert _doctor_count(db) == before + 1
+    doctor = client.get(f"/api/doctors/{out['doctor_id']}", headers=headers(youssef)).json()
+    assert doctor["delegue_id"] == youssef.id and doctor["source"] == "carte_de_visite"
+    assert doctor["last_name"] == "Lamrini" and doctor["territory"]
+    # Une demande traitée ne peut pas l'être une deuxième fois
+    assert client.post(f"/api/doctor-requests/{req['id']}/create", headers=headers(_admin(users))).status_code == 409
+
+
+def test_mise_a_jour_champ_par_champ(client, db, users):
+    req = _seeded(client, users, "Dr Saïd Ettahiri")
+    admin = _admin(users)
+    detail = client.get(f"/api/doctor-requests/{req['id']}", headers=headers(admin)).json()
+    target = detail["candidates"][0]
+    assert target["doctor_name"] == "Dr Said Tahiri"
+    selectable = [r["field"] for r in target["comparison"] if r["action"] != "identique"]
+    assert "email" in selectable
+
+    # Champ inconnu ou aucun champ : refusé
+    bad = client.post(f"/api/doctor-requests/{req['id']}/update",
+                      json={"doctor_id": target["doctor_id"], "fields": ["segment"]}, headers=headers(admin))
+    assert bad.status_code == 400
+    empty = client.post(f"/api/doctor-requests/{req['id']}/update",
+                        json={"doctor_id": target["doctor_id"], "fields": []}, headers=headers(admin))
+    assert empty.status_code == 400
+
+    r = client.post(f"/api/doctor-requests/{req['id']}/update",
+                    json={"doctor_id": target["doctor_id"], "fields": ["email"]}, headers=headers(admin))
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["decision"] == "mise_a_jour" and out["doctor_id"] == target["doctor_id"]
+    assert [c["label"] for c in out["applied_changes"]] == ["E-mail"]
+
+    hamza = users["hamza.aitlahcen"]
+    doctor = client.get(f"/api/doctors/{target['doctor_id']}", headers=headers(hamza)).json()
+    assert doctor["email"] == "dr.ettahiri@gmail.com"
+    assert doctor["last_name"] == "Tahiri"  # graphie de la base gardée
+    assert "Ettahiri" in doctor["notes"] and f"demande n° {req['id']}" in doctor["notes"]
+
+    # Le délégué voit la décision
+    mine = client.get("/api/doctor-requests", headers=headers(hamza)).json()
+    assert next(x for x in mine if x["id"] == req["id"])["status"] == "validee"
+
+
+def test_refus_avec_motif(client, users):
+    youssef = users["youssef.elidrissi"]
+    req = _submit(client, youssef, NEW_DOCTOR | {"first_name": "Rim", "last_name": "Lamrini Test"})
+    admin = _admin(users)
+    assert client.post(f"/api/doctor-requests/{req['id']}/reject", json={"reason": ""}, headers=headers(admin)).status_code == 422
+    r = client.post(f"/api/doctor-requests/{req['id']}/reject",
+                    json={"reason": "Carte illisible : merci de reprendre la photo"}, headers=headers(admin))
+    assert r.status_code == 200
+    mine = {x["id"]: x for x in client.get("/api/doctor-requests", headers=headers(youssef)).json()}
+    assert mine[req["id"]]["status"] == "refusee"
+    assert mine[req["id"]]["rejection_reason"] == "Carte illisible : merci de reprendre la photo"
