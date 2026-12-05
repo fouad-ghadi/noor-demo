@@ -44,6 +44,7 @@ import { Link } from "react-router-dom";
 
 import { aiApi, type AskItem, type AskKind } from "@/api/ai";
 import { SothemaBadge } from "@/components/brand/SothemaLogo";
+import { DemoStatus } from "@/components/shared/DemoStatus";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useProducts } from "@/hooks/queries";
@@ -238,6 +239,12 @@ export function AssistantPanel({ context, onClose }: AssistantPanelProps) {
                   ))}
                 </div>
               ))}
+            </div>
+            {/* Ce qui marche vraiment, ce qui est imité, ce qui reste à brancher (demande du laboratoire) */}
+            <div className="space-y-1.5">
+              <DemoStatus status="direct" text="Réponses calculées à chaque question, à partir des documents et de vos données." />
+              <DemoStatus status="simule" text="Documents (RCP, fiches, guide) et données fictifs, écrits pour la démo." />
+              <DemoStatus status="a_integrer" text="Les documents validés du laboratoire et les vraies données NOOR." />
             </div>
             <p className="border-line bg-paper text-muted-foreground rounded-lg border px-3 py-2 text-xs leading-relaxed">
               Prototype de démonstration : les fiches produits et médicales sont des documents fictifs rédigés pour
