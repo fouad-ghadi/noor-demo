@@ -146,6 +146,12 @@ def _de(name: str) -> str:
 # Les outils
 # ---------------------------------------------------------------------------
 
+def _vs_objective(freq: str, value: float) -> str:
+    """« objectif 85 % atteint » ou « objectif 85 % non atteint » (objectifs du laboratoire)."""
+    target = activity_service.objectives()[freq]
+    return f"objectif {target} % {'atteint' if value >= target else 'non atteint'}"
+
+
 def indicateurs_activite(db: Session, user: User, mois: str = "courant", delegue: str = "", focus: str = "cpa") -> ToolResult:
     """CPA, couverture, moyenne de visites par jour : mêmes calculs que la page Statistiques."""
     targets = _targets(db, user, delegue)
@@ -166,6 +172,7 @@ def indicateurs_activite(db: Session, user: User, mois: str = "courant", delegue
         "f1_vus_au_moins_1_fois": row.f1_ok, "f2_vus_au_moins_2_fois": row.f2_ok,
         "cibles_vus": row.targeted_visited,
         "definition_cpa": "(F1 vus au moins 1 fois + F2 vus au moins 2 fois) / médecins ciblés",
+        "objectifs_cpa_pct": activity_service.objectives(),
     }
     if len(rows) > 1:
         data["par_delegue"] = [{"delegue": r.name, "cpa_pct": r.cpa_pct, "couverture_pct": r.coverage_pct,
@@ -175,8 +182,9 @@ def indicateurs_activite(db: Session, user: User, mois: str = "courant", delegue
     values = {"cpa": fmt_pct(row.cpa_pct), "couverture": fmt_pct(row.coverage_pct), "moyenne": fmt_num(row.avg_visits_per_day)}
     details = {
         "cpa": f"{_plural(row.f1_ok, 'médecin')} F1 sur {row.targeted_f1} {_vu(row.f1_ok)} au moins une fois "
-               f"(CPA F1 {fmt_pct(row.cpa_f1_pct)}) et {_plural(row.f2_ok, 'médecin')} F2 sur {row.targeted_f2} "
-               f"{_vu(row.f2_ok)} au moins deux fois (CPA F2 {fmt_pct(row.cpa_f2_pct)})",
+               f"(CPA F1 {fmt_pct(row.cpa_f1_pct)}, {_vs_objective('F1', row.cpa_f1_pct)}) et "
+               f"{_plural(row.f2_ok, 'médecin')} F2 sur {row.targeted_f2} "
+               f"{_vu(row.f2_ok)} au moins deux fois (CPA F2 {fmt_pct(row.cpa_f2_pct)}, {_vs_objective('F2', row.cpa_f2_pct)})",
         "couverture": f"{row.targeted_visited} médecins ciblés vus sur {row.targeted}",
         "moyenne": f"{row.calls} visites sur {fmt_num(row.worked_days)} jours travaillés",
     }
@@ -196,7 +204,9 @@ def indicateurs_activite(db: Session, user: User, mois: str = "courant", delegue
                                         "cpa_f1_pct": p.cpa_f1_pct, "cpa_f2_pct": p.cpa_f2_pct}
         text += (f"\n\nLe mois en cours n'est pas terminé. Sur le dernier mois complet ({period_label(prev)}), "
                  f"le CPA était de {fmt_pct(p.cpa_pct)} : CPA F1 {fmt_pct(p.cpa_f1_pct)} ({p.f1_ok} sur {p.targeted_f1}), "
-                 f"CPA F2 {fmt_pct(p.cpa_f2_pct)} ({p.f2_ok} sur {p.targeted_f2}).")
+                 f"CPA F2 {fmt_pct(p.cpa_f2_pct)} ({p.f2_ok} sur {p.targeted_f2}). "
+                 f"Par rapport aux objectifs du laboratoire : F1 {_vs_objective('F1', p.cpa_f1_pct)}, "
+                 f"F2 {_vs_objective('F2', p.cpa_f2_pct)}.")
     if focus == "cpa" and len(rows) == 1:
         text += ("\n\nPour voir quels médecins ne sont pas conformes au ciblage, et pourquoi, demandez par exemple : "
                  "« Quels médecins F1 ne sont pas conformes en " + period_label(previous_periods(period, 2)[0] if is_current else period).split()[0] + " ? »")
@@ -693,6 +703,8 @@ PATTERNS: list[tuple[str, str]] = [
     ("comptes_rendus_en_attente", r"(comptes?.?rendus?|\bcr\b).*(attente|retard|rediger|reste|manque|faire|pas encore)"
                                   r"|(attente|retard|rediger|reste).*(comptes?.?rendus?|\bcr\b)"),
     ("ventes_produit", r"\bventes?\b|\bvendu|part de marche|parts de marche|chiffre d.?affaires"),
+    # « Quel est l'objectif de CPA ? » : les indicateurs d'activité comparent le CPA aux objectifs (85 % / 90 %)
+    ("indicateurs_activite", r"objectifs?.*\bcpa\b|\bcpa\b.*objectifs?"),
     ("objectifs_du_mois", r"\bobjectifs?\b"),
     ("analyse_cpa", r"non.?conform|pas conform|conformite|analys\w*.*\b(cpa|ciblage|activite)\b"
                     r"|pourquoi .*\b(cpa|couverture)\b|\b(cpa|couverture)\b.*\b(bas|faible|baisse|insuffisant)"
@@ -711,6 +723,9 @@ HOWTO = re.compile(
     r"^(comment|ou (trouver|voir|se trouve|est |sont |puis|peut|faut|cliquer|ajouter|changer|modifier|saisir)|a quoi|c.?est quoi|qu.?est.?ce|que (signifie|veut dire|faire)|pourquoi|explique|definition|aide)"
     r"|comment (on |je |faire|calcul|est calcule|ajout|creer|planifi|amelior|utilis|marche|fonctionne|declar|signal"
     r"|modifi|supprim|annul|report|dict|redig|deplac|filtr|cherch|trouv|lire|interpret)"
+    # Calendrier de la procédure NOOR (guide, section 32)
+    r"|date limite|avant quelle date|avant le combien|\bprocedure\b|quand (le ciblage|change le ciblage|est revu"
+    r"|(dois|doit|faut).?(je|il|on)? ?(saisir|planifier|valider|faire) (mon |le )?(planning|ciblage|comptes?.?rendus?))"
 )
 
 

@@ -189,6 +189,15 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   `frontend/public/products/<produit>.webp` ; boîte dessinée en CSS si un visuel manque (`GENERATED_PACKSHOTS`).
 - Explications pour le jury : `docs/IA_explications_jury.txt` ; guide technique : `docs/EXTENSIONS_IA.md`.
 
+- **Documents du laboratoire (7 déc. 2026)** : refus de transmettre médecins, historique, planning et RCP (confidentialité) :
+  la démo reste sur données fictives. Reçus : guide NOOR, méthode du CPA, tableau de création, captures.
+  Alignement : objectifs de CPA `enums.CPA_OBJECTIVES` (F1 85 %, F2 90 %), carte « CPA, médecins visités à la bonne fréquence »
+  sur `/statistiques` (Nombre de jours, Ciblage, Bonne fréquence, Non conformes, CPA, Objectif) avec liste des médecins au clic
+  (`GET /activity/cpa-doctors`, `components/stats/CpaDoctorsSheet.tsx`) ; fiche médecin : `Doctor.civility` (M / Mme) et `Doctor.fax`,
+  libellés « Potentiel cabinet » et « Exercice » ; export Excel au format du tableau de création
+  (`GET /doctor-requests/export.xlsx`, `services/xlsx_export.py` sans dépendance) ; guide du chatbot section 32 (calendrier :
+  ciblage mi-juin / mi-décembre, planning avant le 25, saisie fermée le 3, journée non saisie = travaillée). Tests : `tests/test_documents_sothema.py`.
+
 ## Mise en ligne
 
 - `Dockerfile` (build frontend → image Python 3.13, seed au démarrage, TZ Africa/Casablanca) et `render.yaml`

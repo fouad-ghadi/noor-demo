@@ -15,6 +15,7 @@ import {
   MapPin,
   Pencil,
   Phone,
+  Printer,
   UserRound,
   Users,
 } from "lucide-react";
@@ -235,6 +236,11 @@ function InfoCard({ doctor: d }: { doctor: DoctorDetail }) {
             <span className="text-muted-foreground">Non renseigné</span>
           )}
         </InfoRow>
+        {d.fax && (
+          <InfoRow icon={Printer}>
+            <span className="text-muted-foreground">Fax :</span> {d.fax}
+          </InfoRow>
+        )}
         <InfoRow icon={Mail}>
           {d.email ? (
             <a className="break-all text-[#0D7F75] hover:underline" href={`mailto:${d.email}`}>

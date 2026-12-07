@@ -9,7 +9,8 @@
  */
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, ScanLine } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, ScanLine } from "lucide-react";
+import { toast } from "sonner";
 import { Link } from "react-router-dom";
 
 import { REQUEST_STATUS, requestsApi, type DoctorRequest } from "@/api/doctorRequests";
@@ -177,6 +178,20 @@ function AdminQueue() {
       <PageHeader
         title="Demandes de fiches"
         description="Les délégués soumettent les nouvelles fiches et les modifications ; vous comparez avec les fiches existantes, puis vous créez, mettez à jour ou refusez."
+        actions={
+          // Même colonnes que le tableau de création du laboratoire (procédure actuelle)
+          <Button
+            variant="outline"
+            onClick={() =>
+              requestsApi
+                .exportCreationTable()
+                .then(() => toast.success("Tableau de création téléchargé", { description: "Une ligne par demande, au format du laboratoire." }))
+                .catch((e: Error) => toast.error(e.message))
+            }
+          >
+            <FileSpreadsheet /> Tableau de création (Excel)
+          </Button>
+        }
       />
       <RequestDemoScope className="mb-5" />
 

@@ -357,6 +357,8 @@ def _build_doctor(delegue: User, used_names: set, products: list[Product], **ove
         ["matin", "midi", "apres_midi"], weights=[45, 15, 40])[0]
 
     doctor = Doctor(
+        # Civilité déduite du prénom (aucun tirage au hasard : le reste des données ne bouge pas)
+        civility=override.pop("civility", None) or ("Mme" if first in FEMALE_FIRST_NAMES else "M"),
         first_name=first,
         last_name=last,
         specialty=specialty,

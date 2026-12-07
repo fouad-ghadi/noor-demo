@@ -210,8 +210,8 @@ def test_refus_avec_motif(client, users):
 def _doctor_payload(client, user, doctor_id):
     """La fiche telle que le formulaire « Modifier » l'envoie."""
     d = client.get(f"/api/doctors/{doctor_id}", headers=headers(user)).json()
-    keys = ("first_name", "last_name", "specialty", "practice_type", "address", "establishment", "city", "district",
-            "phone", "email", "latitude", "longitude", "segment", "frequency", "preferred_slot", "patients_per_day",
+    keys = ("civility", "first_name", "last_name", "specialty", "practice_type", "address", "establishment", "city", "district",
+            "phone", "fax", "email", "latitude", "longitude", "segment", "frequency", "preferred_slot", "patients_per_day",
             "reception_days", "notes")
     return {k: d[k] for k in keys} | {"prescriptions": [{"product_id": p["product_id"], "status": p["status"]} for p in d["prescriptions"]]}
 

@@ -153,6 +153,8 @@ export interface VisitReportInput {
 
 // --- Médecins -----------------------------------------------------------
 export interface DoctorFields {
+  /** Civilité, comme dans le tableau de création du laboratoire. */
+  civility?: "M" | "Mme" | null;
   first_name: string;
   last_name: string;
   specialty: string;
@@ -163,6 +165,7 @@ export interface DoctorFields {
   city: string;
   district: string;
   phone: string | null;
+  fax?: string | null;
   email: string | null;
   latitude: number | null;
   longitude: number | null;
@@ -432,6 +435,7 @@ export interface ActivityRow {
   cpa_pct: number;
   cpa_f1_pct: number;
   cpa_f2_pct: number;
+  good_frequency: number; // « bonne fréquence » = F1 vus ≥ 1 fois + F2 vus ≥ 2 fois
 }
 
 export interface Activity {
@@ -444,6 +448,27 @@ export interface Activity {
   breakdown: { key: "terrain" | EventType; days: number }[];
   trend: { period: string; label: string; avg_visits_per_day: number; coverage_pct: number; cpa_pct: number }[];
   periods: string[];
+  cpa_objectives: Record<"F1" | "F2", number>; // objectifs du laboratoire (85 et 90 %)
+}
+
+/** Un médecin ciblé et ses visites du mois (liste « bonne fréquence »). */
+export interface CpaDoctor {
+  doctor_id: number;
+  name: string;
+  specialty: string;
+  city: string;
+  delegue_name: string;
+  frequency: "F1" | "F2";
+  expected: number;
+  visits: number;
+  ok: boolean;
+}
+
+export interface CpaDoctors {
+  period: string;
+  period_label: string;
+  objectives: Record<"F1" | "F2", number>;
+  doctors: CpaDoctor[];
 }
 
 export interface AgendaEvent {

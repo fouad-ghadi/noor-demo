@@ -21,6 +21,7 @@ class PrescriptionIn(BaseModel):
 
 class DoctorBase(BaseModel):
     """Champs modifiables d'une fiche médecin (formulaire de création / édition)."""
+    civility: str | None = None       # « M » ou « Mme »
     first_name: str = Field(min_length=1)
     last_name: str = Field(min_length=1)
     specialty: str
@@ -30,6 +31,7 @@ class DoctorBase(BaseModel):
     city: str
     district: str
     phone: str | None = None
+    fax: str | None = None
     email: str | None = None
     latitude: float | None = None
     longitude: float | None = None

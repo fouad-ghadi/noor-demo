@@ -127,6 +127,7 @@ class CardFields(BaseModel):
     city: str | None = None
     district: str | None = None
     phone: str | None = None
+    fax: str | None = None            # numéro de fax s'il est écrit (« Fax : 05 22 ... »)
     email: str | None = None
 
 

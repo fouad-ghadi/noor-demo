@@ -29,16 +29,17 @@ from app.services.duplicate_service import FIELD_LABELS, address_tokens, phone_k
 
 # Champs d'une carte de visite comparés à la fiche existante (ordre d'affichage)
 CARD_FIELDS = ("last_name", "first_name", "specialty", "practice_type", "establishment",
-               "address", "city", "district", "phone", "email")
+               "address", "city", "district", "phone", "fax", "email")
 # Demande de modification (« Modifier » une fiche) : tous les champs du formulaire
-EDIT_FIELDS = CARD_FIELDS + ("segment", "frequency", "preferred_slot", "patients_per_day", "reception_days", "notes")
+EDIT_FIELDS = ("civility",) + CARD_FIELDS + ("segment", "frequency", "preferred_slot", "patients_per_day", "reception_days", "notes")
 LABELS = FIELD_LABELS | {
-    "segment": "Segment (potentiel)", "frequency": "Ciblage", "preferred_slot": "Créneau préféré",
+    "segment": "Potentiel cabinet", "frequency": "Ciblage", "preferred_slot": "Créneau préféré",
     "patients_per_day": "Patients par jour", "reception_days": "Jours de réception", "notes": "Notes",
 }
 
 # Valeurs lisibles (le tableau de l'administrateur et « Mes demandes » affichent des mots, pas des codes)
 _READABLE = {
+    "civility": {"M": "M.", "Mme": "Mme"},
     "practice_type": {"cabinet": "Cabinet", "clinique": "Clinique", "hopital_public": "Hôpital public"},
     "frequency": {"F1": "F1, une visite par mois", "F2": "F2, deux visites par mois"},
     "preferred_slot": {"matin": "Matin", "midi": "Midi", "apres_midi": "Après-midi"},
@@ -378,3 +379,53 @@ def reject(db: Session, user: User, request_id: int, reason: str) -> dict:
     db.commit()
     db.refresh(req)
     return to_out(db, req)
+
+
+# ---------------------------------------------------------------------------
+# Export au format du « tableau de création » du laboratoire
+# ---------------------------------------------------------------------------
+
+# Mêmes colonnes, dans le même ordre, que le modèle transmis par le laboratoire (7 déc. 2026),
+# suivies de 4 colonnes utiles au suivi de la demande dans NOOR.
+CREATION_TABLE_HEADERS = [
+    "Civilité (M / Mme)", "NOM", "PRÉNOM", "SPÉCIALITÉ", "EXERCICE", "POTENTIEL CABINET",
+    "VILLE", "TERRITOIRE", "TÉLÉPHONE", "ADRESSE", "ADRESSE MAIL",
+    "N° DEMANDE", "TYPE", "DÉLÉGUÉ", "JUSTIFICATIF", "STATUT",
+]
+_STATUS_LABEL = {"en_attente": "En attente", "validee": "Validée", "refusee": "Refusée"}
+
+
+def creation_table_rows(db: Session, user: User, status: str | None = None,
+                        request_id: int | None = None) -> list[list]:
+    """Une ligne par demande (création ou modification), dans l'ordre de la file."""
+    requests = list_requests(db, user, status)
+    if request_id is not None:
+        requests = [r for r in requests if r["id"] == request_id]
+        if not requests:
+            raise HTTPException(404, "Demande introuvable")
+    rows = []
+    for r in requests:
+        p = r["doctor"]
+        address = ", ".join(filter(None, [p.get("establishment"), p.get("address"), p.get("district")]))
+        rows.append([
+            p.get("civility") or "", (p.get("last_name") or "").upper(), p.get("first_name") or "",
+            p.get("specialty") or "", readable("practice_type", p.get("practice_type")), p.get("segment") or "",
+            p.get("city") or "", territory_of(p.get("city") or "", p.get("district") or ""),
+            p.get("phone") or "", address, p.get("email") or "",
+            r["id"], "Modification" if r["kind"] == "modification" else "Création", r["delegue_name"],
+            # Procédure du laboratoire : toute création est justifiée (carte de visite et/ou ordonnance cachetée)
+            "Carte de visite scannée" if r["has_image"] or r["source"] == "carte_de_visite"
+            else "Non requis (modification)" if r["kind"] == "modification" else "À joindre",
+            _STATUS_LABEL.get(r["status"], r["status"]),
+        ])
+    return rows
+
+
+def export_creation_table(db: Session, user: User, status: str | None = None,
+                          request_id: int | None = None) -> bytes:
+    """Fichier Excel prêt à envoyer, au format du tableau de création du laboratoire."""
+    from app.services.xlsx_export import build_xlsx  # import local : seulement pour l'export
+
+    rows = creation_table_rows(db, user, status, request_id)
+    widths = [18, 18, 16, 20, 14, 18, 16, 22, 16, 44, 30, 12, 14, 20, 24, 12]
+    return build_xlsx("Tableau de création", CREATION_TABLE_HEADERS, rows, widths)

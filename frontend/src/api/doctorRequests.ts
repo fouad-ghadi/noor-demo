@@ -3,7 +3,7 @@
  * Backend : app/api/doctor_requests.py et app/services/doctor_request_service.py.
  */
 import type { DuplicateMatch } from "./ai";
-import { apiRequest } from "./client";
+import { apiDownload, apiRequest } from "./client";
 import type { DoctorInput } from "./types";
 
 export type DoctorRequestStatus = "en_attente" | "validee" | "refusee";
@@ -74,6 +74,12 @@ export const requestsApi = {
   update: (id: number, doctor_id: number, fields: string[]) =>
     apiRequest<DoctorRequest>("POST", `/doctor-requests/${id}/update`, { doctor_id, fields }),
   reject: (id: number, reason: string) => apiRequest<DoctorRequest>("POST", `/doctor-requests/${id}/reject`, { reason }),
+  /** Fichier Excel au format du tableau de création du laboratoire (toutes les demandes, ou une seule). */
+  exportCreationTable: (request_id?: number) =>
+    apiDownload(
+      `/doctor-requests/export.xlsx${request_id ? `?request_id=${request_id}` : ""}`,
+      request_id ? `tableau_creation_demande_${request_id}.xlsx` : "tableau_creation_medecins.xlsx",
+    ),
 };
 
 /** Statut affiché (point de couleur + libellé, comme les autres statuts de NOOR). */

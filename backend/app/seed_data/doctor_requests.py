@@ -30,7 +30,11 @@ CARD_ETTAHIRI = ("Dr Saïd ETTAHIRI\nRhumatologue\nOstéoporose - Rhumatismes\n5
 
 def _payload(fields: dict) -> dict:
     """Fiche complète telle que le formulaire l'enverrait (valeurs par défaut du formulaire)."""
-    data = DoctorCreate(**{"segment": "B", "preferred_slot": "matin", **fields})
+    # Civilité choisie par le délégué dans le formulaire (déduite ici du prénom)
+    from app.seed_data.names import FEMALE_FIRST_NAMES
+
+    civility = "Mme" if fields.get("first_name") in FEMALE_FIRST_NAMES else "M"
+    data = DoctorCreate(**{"segment": "B", "preferred_slot": "matin", "civility": civility, **fields})
     return data.model_dump(exclude={"delegue_id", "source", "prescriptions"}) | {"prescriptions": []}
 
 

@@ -231,10 +231,10 @@ def test_claude_respecte_les_droits_d_acces(db, users, fake_claude):
 
 
 def test_sans_appel_d_outil_on_revient_aux_regles(db, users, fake_claude):
-    fake_claude.script = [_text("Votre CPA est sûrement de 90 %.")]  # réponse « devinée » : refusée
+    fake_claude.script = [_text("Votre CPA est sûrement de 93,7 %.")]  # réponse « devinée » : refusée
     response = ask(db, users["hamza"], "Quel est mon CPA ?")
     row = activity_service.delegue_activity(db, users["hamza"])
-    assert "90 %" not in response.answer
+    assert "93,7 %" not in response.answer
     assert crm_data.fmt_pct(row.cpa_pct) in response.answer
 
 

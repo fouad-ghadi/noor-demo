@@ -9,7 +9,8 @@
  * Tout est calculé côté serveur : GET /api/activity (voir backend/app/services/activity_service.py).
  */
 import { useQuery } from "@tanstack/react-query";
-import { CalendarRange, Gauge, Repeat, Target } from "lucide-react";
+import { CalendarRange, Gauge, ListChecks, Repeat, Target } from "lucide-react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -19,7 +20,9 @@ import { useCurrentUser } from "@/auth/AuthContext";
 import { usePageContext } from "@/components/assistant/AssistantContext";
 import { ChartTooltip } from "@/components/dashboard/ChartTooltip";
 import { KpiCard, KpiStrip } from "@/components/dashboard/KpiCard";
+import { StatusPill } from "@/components/shared/badges";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { CpaDoctorsSheet } from "@/components/stats/CpaDoctorsSheet";
 import { ErrorState, LoadingState } from "@/components/shared/states";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -104,14 +107,19 @@ export function ActivityPage() {
 
       {activity.isLoading && <LoadingState rows={4} />}
       {activity.isError && <ErrorState error={activity.error} onRetry={() => activity.refetch()} />}
-      {a && <ActivityContent a={a} showTeam={isSupervisor} />}
+      {a && <ActivityContent a={a} showTeam={isSupervisor} delegueId={delegueId} />}
     </>
   );
 }
 
-function ActivityContent({ a, showTeam }: { a: Activity; showTeam: boolean }) {
+type SheetFilter = { frequency: "F1" | "F2" | "tous"; status: "conformes" | "non_conformes" | "tous" };
+
+function ActivityContent({ a, showTeam, delegueId }: { a: Activity; showTeam: boolean; delegueId?: number }) {
+  // Liste « bonne fréquence » ouverte au clic sur un nombre (comme dans le CRM du laboratoire)
+  const [sheet, setSheet] = useState<SheetFilter | null>(null);
   const scope = a.total ?? a.rows[0];
   if (!scope) return null;
+  const obj = a.cpa_objectives;
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
       <KpiStrip className="grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
@@ -133,7 +141,7 @@ function ActivityContent({ a, showTeam }: { a: Activity; showTeam: boolean }) {
           icon={Repeat}
           value={pct(scope.cpa_pct)}
           progress={{ value: scope.cpa_pct }}
-          detail={`F1 : ${pct(scope.cpa_f1_pct)} (${scope.f1_ok} sur ${scope.targeted_f1}). F2 : ${pct(scope.cpa_f2_pct)} (${scope.f2_ok} sur ${scope.targeted_f2})`}
+          detail={`F1 : ${pct(scope.cpa_f1_pct)}, objectif ${obj.F1} %. F2 : ${pct(scope.cpa_f2_pct)}, objectif ${obj.F2} %`}
         />
         <KpiCard
           label="Jours travaillés"
@@ -147,6 +155,8 @@ function ActivityContent({ a, showTeam }: { a: Activity; showTeam: boolean }) {
           }
         />
       </KpiStrip>
+
+      <CpaCard a={a} scope={scope} onOpen={setSheet} />
 
       <Card>
         <CardHeader>
@@ -166,15 +176,113 @@ function ActivityContent({ a, showTeam }: { a: Activity; showTeam: boolean }) {
         <TrendChart a={a} className="lg:col-span-3" />
       </div>
 
-      <Definitions />
+      <Definitions objectives={obj} />
+
+      <CpaDoctorsSheet
+        open={sheet !== null}
+        onOpenChange={(open) => !open && setSheet(null)}
+        period={a.period}
+        delegueId={delegueId}
+        initialFrequency={sheet?.frequency}
+        initialStatus={sheet?.status}
+      />
     </div>
+  );
+}
+
+/**
+ * CPA par fréquence, présenté comme le tableau CPA du CRM du laboratoire :
+ * Nombre de jours, Ciblage, Bonne fréquence, CPA, comparé à l'objectif (F1 85 %, F2 90 %).
+ * Un clic sur « Bonne fréquence » ou « Non conformes » ouvre la liste des médecins.
+ */
+function CpaCard({ a, scope, onOpen }: { a: Activity; scope: ActivityRow; onOpen: (f: SheetFilter) => void }) {
+  const lines = [
+    { key: "F1" as const, label: "F1, une visite par mois", targeted: scope.targeted_f1, ok: scope.f1_ok, cpa: scope.cpa_f1_pct, objective: a.cpa_objectives.F1 },
+    { key: "F2" as const, label: "F2, deux visites par mois", targeted: scope.targeted_f2, ok: scope.f2_ok, cpa: scope.cpa_f2_pct, objective: a.cpa_objectives.F2 },
+  ];
+  const numberButton = (value: number, filter: SheetFilter, label: string) => (
+    <button
+      type="button"
+      onClick={() => onOpen(filter)}
+      aria-label={label}
+      className="text-pine decoration-pine/40 cursor-pointer font-semibold underline underline-offset-4 hover:decoration-pine"
+    >
+      {value}
+    </button>
+  );
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ListChecks className="text-pine size-5" /> CPA, médecins visités à la bonne fréquence
+        </CardTitle>
+        <CardDescription>
+          Même méthode et mêmes objectifs que le laboratoire : F1 {a.cpa_objectives.F1} %, F2 {a.cpa_objectives.F2} %.
+          Cliquez sur un nombre pour voir les médecins.
+          {a.is_current && " Le mois n'est pas terminé : comparez plutôt un mois complet."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Table className="min-w-[680px]">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Fréquence</TableHead>
+              <TableHead className="text-right">Nombre de jours</TableHead>
+              <TableHead className="text-right">Ciblage</TableHead>
+              <TableHead className="text-right">Bonne fréquence</TableHead>
+              <TableHead className="text-right">Non conformes</TableHead>
+              <TableHead className="text-right">CPA</TableHead>
+              <TableHead>Objectif</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {lines.map((l) => {
+              const reached = l.cpa >= l.objective;
+              return (
+                <TableRow key={l.key}>
+                  <TableCell className="font-medium">{l.label}</TableCell>
+                  <TableCell className="tabular text-right">{num(scope.worked_days)}</TableCell>
+                  <TableCell className="tabular text-right">{l.targeted}</TableCell>
+                  <TableCell className="tabular text-right">
+                    {numberButton(l.ok, { frequency: l.key, status: "conformes" }, `Voir les ${l.ok} médecins ${l.key} à la bonne fréquence`)}
+                  </TableCell>
+                  <TableCell className="tabular text-right">
+                    {numberButton(l.targeted - l.ok, { frequency: l.key, status: "non_conformes" }, `Voir les médecins ${l.key} non conformes`)}
+                  </TableCell>
+                  <TableCell className="tabular text-right font-semibold">{pct(l.cpa)}</TableCell>
+                  <TableCell>
+                    <StatusPill
+                      dot={reached ? "bg-emerald-500" : "bg-rose-500"}
+                      label={`${l.objective} %, ${reached ? "atteint" : "non atteint"}`}
+                    />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+            <TableRow className="bg-mint-wash/60 font-semibold">
+              <TableCell>Total ciblage</TableCell>
+              <TableCell className="tabular text-right">{num(scope.worked_days)}</TableCell>
+              <TableCell className="tabular text-right">{scope.targeted}</TableCell>
+              <TableCell className="tabular text-right">
+                {numberButton(scope.good_frequency, { frequency: "tous", status: "conformes" }, "Voir tous les médecins à la bonne fréquence")}
+              </TableCell>
+              <TableCell className="tabular text-right">
+                {numberButton(scope.targeted - scope.good_frequency, { frequency: "tous", status: "non_conformes" }, "Voir tous les médecins non conformes")}
+              </TableCell>
+              <TableCell className="tabular text-right">{pct(scope.cpa_pct)}</TableCell>
+              <TableCell />
+            </TableRow>
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
   );
 }
 
 function ActivityTable({ rows, total, showName }: { rows: ActivityRow[]; total: ActivityRow | null; showName: boolean }) {
   const all = total ? [...rows, total] : rows;
   return (
-    <Table className="min-w-[860px]">
+    <Table className="min-w-[940px]">
       <TableHeader>
         <TableRow>
           <TableHead>{showName ? "Délégué (VM)" : "Région"}</TableHead>
@@ -185,6 +293,7 @@ function ActivityTable({ rows, total, showName }: { rows: ActivityRow[]; total: 
           <TableHead className="text-right">Contacts</TableHead>
           <TableHead className="text-right">Couverture</TableHead>
           <TableHead className="text-right">Moyenne</TableHead>
+          <TableHead className="text-right">Bonne fréquence</TableHead>
           <TableHead className="text-right">CPA</TableHead>
           <TableHead className="text-right">CPA F1</TableHead>
           <TableHead className="text-right">CPA F2</TableHead>
@@ -208,6 +317,7 @@ function ActivityTable({ rows, total, showName }: { rows: ActivityRow[]; total: 
               <TableCell className="tabular text-right">{r.contacts}</TableCell>
               <TableCell className="tabular text-right">{pct(r.coverage_pct)}</TableCell>
               <TableCell className="tabular text-right">{num(r.avg_visits_per_day, 2)}</TableCell>
+              <TableCell className="tabular text-right">{r.good_frequency}</TableCell>
               <TableCell className="tabular text-right">{pct(r.cpa_pct)}</TableCell>
               <TableCell className="tabular text-right">{pct(r.cpa_f1_pct)}</TableCell>
               <TableCell className="tabular text-right">{pct(r.cpa_f2_pct)}</TableCell>
@@ -310,7 +420,7 @@ function TrendChart({ a, className }: { a: Activity; className?: string }) {
 }
 
 /** Définitions des indicateurs (comme les infobulles du CRM du laboratoire), lisibles aussi sur mobile. */
-function Definitions() {
+function Definitions({ objectives }: { objectives: Activity["cpa_objectives"] }) {
   const items = [
     ["Jours travaillés", "Jours ouvrés de la période (le samedi matin compte pour ½ jour) moins les jours d'événements : réunion, formation, congrès, congé, jour férié."],
     ["Ciblage", "Médecins ciblés, avec leur fréquence : F1 = une visite par mois, F2 = deux visites par mois."],
@@ -318,6 +428,7 @@ function Definitions() {
     ["Moyenne de visites", "Visites réalisées ÷ jours travaillés. Exemple : 255 visites en 20 jours = 12,75 par jour."],
     ["Couverture", "Médecins ciblés visités au moins une fois ÷ médecins ciblés. Exemple : 205 vus sur 220 = 93 %."],
     ["CPA (Call Plan Adherence)", "Médecins vus à la bonne fréquence ÷ médecins ciblés : F1 vus au moins 1 fois, F2 vus au moins 2 fois."],
+    ["Objectifs de CPA", `Fixés par le laboratoire : F1 ${objectives.F1} %, F2 ${objectives.F2} %. Exemple : 144 médecins F1 vus sur 173 ciblés = 83 %, objectif non atteint.`],
   ];
   return (
     <details className="border-line rounded-xl border bg-white px-4 py-3 text-sm lg:px-5">

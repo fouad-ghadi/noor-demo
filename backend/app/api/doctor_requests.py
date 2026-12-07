@@ -2,7 +2,7 @@
 Routes des demandes de fiches médecins (le délégué propose, l'administrateur CRM valide).
 Logique métier : app/services/doctor_request_service.py.
 """
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 from app.api.deps import DB, CurrentUser
 from app.schemas.doctor_request import (
@@ -21,6 +21,21 @@ router = APIRouter(prefix="/doctor-requests", tags=["Demandes de fiches médecin
 def list_requests(db: DB, user: CurrentUser, status: str | None = None):
     """Délégué : ses demandes. Administrateur CRM : la file complète (en attente d'abord)."""
     return service.list_requests(db, user, status)
+
+
+@router.get("/export.xlsx")
+def export_creation_table(db: DB, user: CurrentUser, status: str | None = None, request_id: int | None = None):
+    """
+    Les demandes au format du « tableau de création » du laboratoire (fichier Excel) :
+    Civilité, Nom, Prénom, Spécialité, Exercice, Potentiel cabinet, Ville, Territoire, Téléphone, Adresse, E-mail.
+    """
+    content = service.export_creation_table(db, user, status, request_id)
+    name = f"tableau_creation_demande_{request_id}.xlsx" if request_id else "tableau_creation_medecins.xlsx"
+    return Response(
+        content,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{name}"'},
+    )
 
 
 @router.post("", response_model=DoctorRequestOut, status_code=201)

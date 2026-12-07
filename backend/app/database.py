@@ -41,6 +41,8 @@ NEW_COLUMNS = [
     ("doctors", "establishment", "VARCHAR(120)"),
     ("visits", "confirmed", "BOOLEAN NOT NULL DEFAULT 0"),
     ("doctor_requests", "target_doctor_id", "INTEGER"),  # demande de modification d'une fiche existante
+    ("doctors", "civility", "VARCHAR(4)"),  # champs du formulaire « Nouveau contact » du laboratoire (7 déc. 2026)
+    ("doctors", "fax", "VARCHAR(30)"),
 ]
 
 

@@ -11,6 +11,7 @@ class Doctor(Base):
     __tablename__ = "doctors"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    civility: Mapped[str | None] = mapped_column(String(4))     # « M » ou « Mme » (tableau de création du laboratoire)
     first_name: Mapped[str] = mapped_column(String(80))
     last_name: Mapped[str] = mapped_column(String(80), index=True)
     specialty: Mapped[str] = mapped_column(String(60), index=True)
@@ -21,6 +22,7 @@ class Doctor(Base):
     city: Mapped[str] = mapped_column(String(60), index=True)
     district: Mapped[str] = mapped_column(String(80))           # quartier
     phone: Mapped[str | None] = mapped_column(String(30))
+    fax: Mapped[str | None] = mapped_column(String(30))
     email: Mapped[str | None] = mapped_column(String(160))
     latitude: Mapped[float | None] = mapped_column(Float)
     longitude: Mapped[float | None] = mapped_column(Float)

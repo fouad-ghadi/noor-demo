@@ -33,6 +33,7 @@ export interface CardFields {
   city: string | null;
   district: string | null;
   phone: string | null;
+  fax?: string | null;
   email: string | null;
 }
 

@@ -31,7 +31,7 @@ class Segment(StrEnum):
 
 class Frequency(StrEnum):
     """
-    Fréquence de visite d'un médecin ciblé (« ciblage » fait deux fois par an, janvier et juillet) :
+    Fréquence de visite d'un médecin ciblé (« ciblage » revu deux fois par an, mi-juin et mi-décembre) :
     F1 = une visite par mois, F2 = deux visites par mois. Un médecin sans fréquence est hors cible.
     """
     F1 = "F1"
@@ -40,6 +40,10 @@ class Frequency(StrEnum):
 
 # Nombre de visites attendues par mois selon la fréquence (sert au CPA, Call Plan Adherence)
 VISITS_PER_MONTH = {Frequency.F1: 1, Frequency.F2: 2}
+
+# Objectifs de CPA fixés par le laboratoire (méthode de calcul transmise le 7 déc. 2026) :
+# au moins 85 % des médecins F1 et 90 % des médecins F2 vus à la bonne fréquence.
+CPA_OBJECTIVES = {Frequency.F1: 85, Frequency.F2: 90}
 
 
 class PrescribingStatus(StrEnum):

@@ -12,7 +12,7 @@
  */
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ExternalLink, FilePlus2, GitMerge, Loader2, X } from "lucide-react";
+import { Check, ExternalLink, FilePlus2, FileSpreadsheet, GitMerge, Loader2, X } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -65,15 +65,17 @@ const REJECT_REASONS = [
 
 /** Champs de la demande affichés à gauche (ordre de la carte de visite). */
 const SUBMITTED_FIELDS: { key: keyof DoctorRequest["doctor"]; label: string }[] = [
+  { key: "civility", label: "Civilité" },
   { key: "last_name", label: "Nom" },
   { key: "first_name", label: "Prénom" },
   { key: "specialty", label: "Spécialité" },
-  { key: "practice_type", label: "Type d'exercice" },
+  { key: "practice_type", label: "Exercice" },
   { key: "establishment", label: "Établissement" },
   { key: "address", label: "Adresse" },
   { key: "city", label: "Ville" },
   { key: "district", label: "Quartier" },
   { key: "phone", label: "Téléphone" },
+  { key: "fax", label: "Fax" },
   { key: "email", label: "E-mail" },
 ];
 
@@ -81,6 +83,7 @@ const SUBMITTED_FIELDS: { key: keyof DoctorRequest["doctor"]; label: string }[] 
 function display(field: string, value: unknown): string {
   if (value === null || value === undefined || value === "") return "";
   if (field === "practice_type") return PRACTICE_TYPE[value as PracticeType] ?? String(value);
+  if (field === "civility") return value === "M" ? "M." : String(value);
   return String(value);
 }
 
@@ -176,6 +179,16 @@ export function RequestReviewPage() {
             Demande de {r.delegue_name} ({r.delegue_region}), le {formatDateTime(r.created_at)}.
             <StatusPill dot={status.dot} label={status.label} />
           </span>
+        }
+        actions={
+          isAdmin && (
+            <Button
+              variant="outline"
+              onClick={() => requestsApi.exportCreationTable(r.id).catch((e: Error) => toast.error(e.message))}
+            >
+              <FileSpreadsheet /> Exporter (tableau de création)
+            </Button>
+          )
         }
       />
 

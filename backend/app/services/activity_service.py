@@ -11,6 +11,7 @@ Indicateurs d'activité terrain, calculés comme dans les rapports mensuels des 
 - Couverture        = médecins ciblés visités / ciblage.
 - CPA (Call Plan Adherence) = médecins ciblés vus à la bonne fréquence / ciblage
                       (F1 : au moins 1 visite dans le mois, F2 : au moins 2).
+                      Objectifs du laboratoire : F1 85 %, F2 90 % (`enums.CPA_OBJECTIVES`).
 
 Le ciblage pris en compte est celui d'aujourd'hui (la démo ne garde pas l'historique des cibles).
 """
@@ -22,11 +23,13 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Doctor, Event, User, Visit
-from app.models.enums import VISITS_PER_MONTH, EventType, Frequency, Role, VisitStatus
+from app.models.enums import CPA_OBJECTIVES, VISITS_PER_MONTH, EventType, Frequency, Role, VisitStatus
 from app.schemas.activity import (
     ActivityOut,
     ActivityRow,
     ActivityTrendPoint,
+    CpaDoctor,
+    CpaDoctorsOut,
     EventBreakdown,
     EventCreate,
     EventOut,
@@ -109,6 +112,7 @@ def _row(name: str, region: str, delegue_id: int | None, period_days_: float, ev
         cpa_pct=_pct(f1_ok + f2_ok, len(targeted)),
         cpa_f1_pct=_pct(f1_ok, len(f1)),
         cpa_f2_pct=_pct(f2_ok, len(f2)),
+        good_frequency=f1_ok + f2_ok,
     )
 
 
@@ -197,7 +201,42 @@ def activity_overview(db: Session, user: User, period: str | None = None,
         breakdown=breakdown,
         trend=trend,
         periods=periods,
+        cpa_objectives=objectives(),
     )
+
+
+def objectives() -> dict[str, int]:
+    """Objectifs de CPA du laboratoire, par fréquence : {"F1": 85, "F2": 90}."""
+    return {f.value: v for f, v in CPA_OBJECTIVES.items()}
+
+
+def cpa_doctors(db: Session, user: User, period: str | None = None,
+                delegue_id: int | None = None) -> CpaDoctorsOut:
+    """
+    Liste des médecins ciblés avec leur nombre de visites sur le mois, comme le clic sur
+    « bonne fréquence » dans le CRM du laboratoire. Les non conformes viennent en premier.
+    """
+    periods = available_periods()
+    period = period or periods[0]
+    if period not in periods:
+        raise HTTPException(400, "Mois non disponible")
+    ids = access.resolve_delegue_ids(db, user, delegue_id)
+    first, last = period_range(period)
+    _, visits = _raw_counts(db, ids, first, last)
+    names = dict(db.execute(select(User.id, User.name).where(User.id.in_(ids))).all())
+    doctors = db.scalars(
+        select(Doctor).where(Doctor.delegue_id.in_(ids), Doctor.frequency.is_not(None))
+    ).all()
+    out = []
+    for d in doctors:
+        expected = VISITS_PER_MONTH[Frequency(d.frequency)]
+        out.append(CpaDoctor(
+            doctor_id=d.id, name=d.full_name, specialty=d.specialty, city=d.city,
+            delegue_name=names.get(d.delegue_id, ""), frequency=d.frequency,
+            expected=expected, visits=visits[d.id], ok=visits[d.id] >= expected,
+        ))
+    out.sort(key=lambda c: (c.ok, c.visits - c.expected, c.name))
+    return CpaDoctorsOut(period=period, period_label=period_label(period), objectives=objectives(), doctors=out)
 
 
 # ---------------------------------------------------------------------------

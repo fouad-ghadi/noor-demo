@@ -7,6 +7,7 @@
  */
 import type {
   Activity,
+  CpaDoctors,
   AgendaEvent,
   AgendaEventInput,
   Alert,
@@ -74,6 +75,26 @@ export async function apiRequest<T>(method: string, path: string, body?: unknown
     throw new ApiError(res.status, message);
   }
   return res.status === 204 ? (undefined as T) : res.json();
+}
+
+/**
+ * Télécharge un fichier renvoyé par l'API (ex. export Excel) : même en-tête X-User-Id que les
+ * autres appels, puis le navigateur enregistre le fichier sous `filename`.
+ */
+export async function apiDownload(path: string, filename: string): Promise<void> {
+  const headers: Record<string, string> = {};
+  const userId = currentUserId();
+  if (userId) headers["X-User-Id"] = userId;
+  const res = await fetch(`/api${path}`, { headers });
+  if (!res.ok) throw new ApiError(res.status, `Erreur ${res.status}`);
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 
 /** Construit une query string en ignorant les valeurs vides. */
@@ -157,6 +178,8 @@ export const api = {
   // Activité terrain, événements d'agenda, analyse des ventes
   activity: (period?: string, delegue_id?: number) =>
     apiRequest<Activity>("GET", `/activity${qs({ period, delegue_id })}`),
+  cpaDoctors: (period?: string, delegue_id?: number) =>
+    apiRequest<CpaDoctors>("GET", `/activity/cpa-doctors${qs({ period, delegue_id })}`),
   events: (start: string, end: string, delegue_id?: number) =>
     apiRequest<AgendaEvent[]>("GET", `/events${qs({ start, end, delegue_id })}`),
   createEvent: (data: AgendaEventInput) => apiRequest<AgendaEvent>("POST", "/events", data),

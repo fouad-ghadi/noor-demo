@@ -39,6 +39,7 @@ import { PRACTICE_TYPE, PRESCRIBING, TIME_SLOT } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
 const EMPTY: DoctorInput = {
+  civility: null,
   first_name: "",
   last_name: "",
   specialty: "Généraliste",
@@ -48,11 +49,12 @@ const EMPTY: DoctorInput = {
   city: "",
   district: "",
   phone: "",
+  fax: "",
   email: "",
   latitude: null,
   longitude: null,
   segment: "B",
-  // Nouvelle fiche : hors cible tant que le superviseur ne l'a pas ciblée (ciblage en janvier et juillet)
+  // Nouvelle fiche : hors cible tant que le superviseur ne l'a pas ciblée (ciblage revu mi-juin et mi-décembre)
   frequency: null,
   preferred_slot: "matin",
   patients_per_day: null,
@@ -172,6 +174,7 @@ function DoctorForm() {
     const d = existing.data;
     if (!d) return;
     setForm({
+      civility: d.civility ?? null,
       first_name: d.first_name,
       last_name: d.last_name,
       specialty: d.specialty,
@@ -181,6 +184,7 @@ function DoctorForm() {
       city: d.city,
       district: d.district,
       phone: d.phone ?? "",
+      fax: d.fax ?? "",
       email: d.email ?? "",
       latitude: d.latitude,
       longitude: d.longitude,
@@ -238,6 +242,7 @@ function DoctorForm() {
       latitude: place?.latitude ?? f.latitude,
       longitude: place?.longitude ?? f.longitude,
       phone: c.phone || f.phone,
+      fax: c.fax || f.fax,
       email: c.email || f.email,
     }));
     setScan({ result, image });
@@ -255,6 +260,7 @@ function DoctorForm() {
         doctor: {
           ...form,
           phone: form.phone || null,
+          fax: form.fax || null,
           email: form.email || null,
           establishment: form.establishment?.trim() || null,
           notes: form.notes || null,
@@ -282,6 +288,7 @@ function DoctorForm() {
       const payload: DoctorInput = {
         ...form,
         phone: form.phone || null,
+        fax: form.fax || null,
         email: form.email || null,
         establishment: form.establishment?.trim() || null,
         notes: form.notes || null,
@@ -389,6 +396,14 @@ function DoctorForm() {
             <CardTitle>Identité</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Field label="Civilité">
+              <SimpleSelect
+                value={form.civility ?? ""}
+                placeholder="M ou Mme"
+                onChange={(v) => set("civility", v as DoctorInput["civility"])}
+                options={{ M: "M.", Mme: "Mme" }}
+              />
+            </Field>
             <Field label="Prénom" htmlFor="first_name" required uncertain={uncertain.includes("first_name")}>
               <Input id="first_name" value={form.first_name} onChange={(e) => set("first_name", e.target.value)} required />
             </Field>
@@ -402,7 +417,7 @@ function DoctorForm() {
                 options={Object.fromEntries((meta.data?.specialties ?? []).map((s) => [s, s]))}
               />
             </Field>
-            <Field label="Segment (potentiel)" required>
+            <Field label="Potentiel cabinet" required>
               <SimpleSelect
                 value={form.segment}
                 onChange={(v) => set("segment", v as DoctorInput["segment"])}
@@ -434,7 +449,7 @@ function DoctorForm() {
             <CardTitle>Lieu d'exercice</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
-            <Field label="Type d'exercice" required>
+            <Field label="Exercice" required>
               <SimpleSelect
                 value={form.practice_type}
                 onChange={(v) => set("practice_type", v as DoctorInput["practice_type"])}
@@ -507,6 +522,15 @@ function DoctorForm() {
                 value={form.phone ?? ""}
                 onChange={(e) => set("phone", e.target.value)}
                 placeholder="05 22 00 00 00"
+              />
+            </Field>
+            <Field label="Fax" htmlFor="fax">
+              <Input
+                id="fax"
+                type="tel"
+                value={form.fax ?? ""}
+                onChange={(e) => set("fax", e.target.value)}
+                placeholder="05 22 00 00 01 (facultatif)"
               />
             </Field>
             <Field label="Email" htmlFor="email">

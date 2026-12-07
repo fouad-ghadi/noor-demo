@@ -25,6 +25,7 @@ class ActivityRow(BaseModel):
     cpa_pct: float                  # Call Plan Adherence = (F1 ok + F2 ok) / ciblage
     cpa_f1_pct: float
     cpa_f2_pct: float
+    good_frequency: int = 0         # « bonne fréquence » = F1 ok + F2 ok (colonne du CRM du laboratoire)
 
 
 class EventBreakdown(BaseModel):
@@ -51,6 +52,7 @@ class ActivityOut(BaseModel):
     breakdown: list[EventBreakdown]
     trend: list[ActivityTrendPoint]  # 6 derniers mois (équipe ou délégué choisi)
     periods: list[str]              # mois disponibles (du plus récent au plus ancien)
+    cpa_objectives: dict[str, int] = {}  # objectifs du laboratoire : {"F1": 85, "F2": 90}
 
 
 class EventOut(BaseModel):
@@ -70,3 +72,23 @@ class EventCreate(BaseModel):
     half: str | None = None          # None = journée entière, "matin" ou "apres_midi"
     comment: str | None = None
     delegue_id: int | None = None    # superviseur : pour quel délégué
+
+
+class CpaDoctor(BaseModel):
+    """Un médecin ciblé dans la liste « bonne fréquence » (clic sur le nombre, comme dans NOOR)."""
+    doctor_id: int
+    name: str
+    specialty: str
+    city: str
+    delegue_name: str
+    frequency: str                  # F1 ou F2
+    expected: int                   # visites attendues dans le mois
+    visits: int                     # visites réalisées sur la période
+    ok: bool                        # vu à la bonne fréquence
+
+
+class CpaDoctorsOut(BaseModel):
+    period: str
+    period_label: str
+    objectives: dict[str, int]      # {"F1": 85, "F2": 90}
+    doctors: list[CpaDoctor]

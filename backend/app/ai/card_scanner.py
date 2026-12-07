@@ -175,6 +175,10 @@ def extract_fields(text: str) -> tuple[CardFields, list[str]]:
     phones: list[tuple[int, str]] = []  # (priorité, numéro)
     for line in lines:
         if "fax" in simplify(line):
+            # Le fax a son propre champ (formulaire « Nouveau contact » du laboratoire)
+            fax = PHONE_RE.search(line)
+            if fax and not fields.fax:
+                fields.fax = format_phone(fax.group(0))
             continue
         for m in PHONE_RE.finditer(line):
             number = format_phone(m.group(0))
@@ -260,6 +264,7 @@ CARD_SCHEMA = llm.strict_object({
     "city": {"type": "string"},
     "district": {"type": "string", "description": "Quartier, ou chaîne vide"},
     "phone": {"type": "string", "description": "Téléphone du cabinet de préférence (pas le fax)"},
+    "fax": {"type": "string", "description": "Numéro de fax s'il est écrit, sinon chaîne vide"},
     "email": {"type": "string"},
 })
 
