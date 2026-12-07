@@ -132,7 +132,7 @@ ni sur le site public** (seule exception, voulue par Fouad le 27 nov. 2026 : le 
   Une alerte PV ne se ferme qu'en déclarant. Pages `/pharmacovigilance` et `/pharmacovigilance/:id`.
 - Carte de visite : photo / import / 4 cartes d'exemple (`frontend/public/demo-cards/`, `scripts/generer_cartes_demo.py`).
   Avec clé : Claude vision ; sans clé : OCR Tesseract.js dans le navigateur (`src/lib/cardImage.ts`, fichiers servis par NOOR dans `/ocr`, copiés par `frontend/scripts/copier-ocr.mjs` avant dev/build ; plus de CDN ; cartes d'exemple : texte connu si l'OCR échoue)
-  + règles `extract_fields`. Doublons : `services/duplicate_service.py` (cherchés dans toute la base, fiche d'un collègue
+  + règles `extract_fields` (7 déc. 2026, vraie photo : photo agrandie + gris avant l'OCR, spécialité prise dans l'ordre des lignes = titre d'abord, adresses « Cité / BT / à côté de », portables 06/07 et +213, numéro incomplet et potentiel B par défaut marqués « à vérifier »). Doublons : `services/duplicate_service.py` (cherchés dans toute la base, fiche d'un collègue
   signalée sans accès), vérifiés aussi pendant la saisie manuelle ; « Compléter cette fiche » → page de modification
   pré-remplie par `/ai/card-scanner/merge` (graphie de la base gardée, ancien téléphone noté). Éval. `scripts/evaluer_doublons.py` : 10/10, 0 fausse alerte.
   **Depuis le 5 déc. 2026 (retour du laboratoire, point 1) : le délégué ne décide plus.** Il vérifie et clique « Soumettre la demande »

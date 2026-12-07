@@ -57,9 +57,53 @@ export async function readCardText(dataUrl: string, onProgress?: (p: number) => 
     },
   });
   try {
-    const { data } = await worker.recognize(dataUrl);
+    const { data } = await worker.recognize(await enhanceForOcr(dataUrl));
     return data.text;
   } finally {
     await worker.terminate();
   }
+}
+
+/**
+ * Prépare la photo POUR L'OCR seulement (l'aperçu garde les couleurs) :
+ * - agrandit les petites photos (une capture de 500 px est illisible pour Tesseract) ;
+ * - passe en niveaux de gris et étire le contraste (texte sombre sur fond clair).
+ * Essai sur une vraie carte de 544 px : l'adresse et le téléphone n'étaient pas lus avant.
+ */
+async function enhanceForOcr(dataUrl: string): Promise<string> {
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error("Image illisible."));
+    el.src = dataUrl;
+  });
+  const scale = Math.max(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.naturalWidth * scale);
+  canvas.height = Math.round(img.naturalHeight * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return dataUrl;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = pixels.data;
+  // Niveaux de gris, puis contraste étiré entre le 1er et le 99e centile (comme « autocontraste »)
+  const histogram = new Array<number>(256).fill(0);
+  for (let i = 0; i < d.length; i += 4) {
+    const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+    d[i] = d[i + 1] = d[i + 2] = g;
+    histogram[g]++;
+  }
+  const total = d.length / 4;
+  let low = 0, high = 255, seen = 0;
+  for (let v = 0; v < 256; v++) { seen += histogram[v]; if (seen > total * 0.01) { low = v; break; } }
+  seen = 0;
+  for (let v = 255; v >= 0; v--) { seen += histogram[v]; if (seen > total * 0.01) { high = v; break; } }
+  const range = Math.max(1, high - low);
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.min(255, Math.max(0, ((d[i] - low) * 255) / range));
+    d[i] = d[i + 1] = d[i + 2] = v;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  return canvas.toDataURL("image/png");
 }

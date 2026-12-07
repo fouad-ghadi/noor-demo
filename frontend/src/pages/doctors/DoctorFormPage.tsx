@@ -246,7 +246,8 @@ function DoctorForm() {
       email: c.email || f.email,
     }));
     setScan({ result, image });
-    setUncertain(result.uncertain_fields);
+    // Le potentiel n'est jamais écrit sur une carte : « B » n'est qu'une valeur par défaut
+    setUncertain([...result.uncertain_fields, "segment"]);
     setDismissedIds([]);
     toast.success("Fiche pré-remplie depuis la carte", {
       description: isRequest ? "Vérifiez les champs, puis soumettez la demande." : "Relisez les champs avant d'enregistrer.",
@@ -417,12 +418,18 @@ function DoctorForm() {
                 options={Object.fromEntries((meta.data?.specialties ?? []).map((s) => [s, s]))}
               />
             </Field>
-            <Field label="Potentiel cabinet" required>
+            <Field label="Potentiel cabinet" required uncertain={uncertain.includes("segment")}>
               <SimpleSelect
                 value={form.segment}
                 onChange={(v) => set("segment", v as DoctorInput["segment"])}
                 options={{ A: "A — fort potentiel", B: "B — potentiel moyen", C: "C — faible potentiel" }}
               />
+              {uncertain.includes("segment") && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Valeur par défaut : une carte ne dit rien du potentiel. Choisissez A, B ou C ; si vous
+                  renseignez « Patients par jour », NOOR proposera le bon potentiel sur la fiche.
+                </p>
+              )}
             </Field>
             <Field label="Ciblage (fréquence de visite)">
               <SimpleSelect
@@ -515,7 +522,7 @@ function DoctorForm() {
             <CardTitle>Contact et visites</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
-            <Field label="Téléphone" htmlFor="phone">
+            <Field label="Téléphone" htmlFor="phone" uncertain={uncertain.includes("phone")}>
               <Input
                 id="phone"
                 type="tel"

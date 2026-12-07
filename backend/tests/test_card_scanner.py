@@ -291,3 +291,43 @@ def test_creation_depuis_une_carte_puis_doublon_detecte(client, users):
     again = client.post("/api/ai/card-scanner", json={"raw_text": CARD_BENNIS}, headers=headers(user)).json()
     assert again["duplicates"][0]["doctor_id"] == r.json()["id"]
     assert again["duplicates"][0]["score"] >= 0.95
+
+
+def test_vraie_carte_photo_floue_titre_cite_et_portable():
+    """
+    Vraie carte photographiée (Algérie, 7 déc. 2026) : la spécialité vient du titre
+    « Médecine Générale », pas de « diabète » ni « nutrition » plus bas ; adresse en « Cité ... BT » ;
+    portable en 07 collé à l'icône du téléphone ; lettres parasites avant « Dr ».
+    """
+    text = (
+        "PRINTCOM\nd Dr AIT OUAHIOUNE Said\n| Médecine Générale ee\nUrgences Médicales\n"
+        "Suivi des maladies chroniques diabète - HTA\nConsultation médicale adultes & enfants\n"
+        "Nutrition - Consultation à domicile\n© Cité AADL EL KERROUCHE BT 116\n"
+        "(à côté de l'école TALA SCHOOL,Reghaia ©0790 63 83 97"
+    )
+    fields, uncertain = card_scanner.extract_fields(text)
+    assert (fields.first_name, fields.last_name) == ("Said", "Ait Ouahioune")
+    assert fields.specialty == "Généraliste"
+    assert fields.address == "Cité AADL EL KERROUCHE BT 116"
+    assert fields.phone == "07 90 63 83 97"
+    assert "phone" not in uncertain
+
+
+def test_numero_coupe_recopie_mais_a_verifier():
+    fields, uncertain = card_scanner.extract_fields("Dr Ali Naciri\nCardiologue\nTél 0790 63 83")
+    assert fields.phone == "0790 63 83" and "phone" in uncertain
+
+
+def test_adresse_mal_lue_retrouvee_par_le_repere_a_cote_de():
+    """Texte réellement lu par l'OCR du navigateur sur la photo : « Cité » devenu « QCté »."""
+    text = ("Dr AIT OUAHIOUNE Said\nMédecine Générale a\nNutrition - Consultation à domicile\n"
+            "QCté AADL EL RERROUCHE ET 77 zou\nré\n& Côte de l'école TAL A SCHOOL Reghaia @0790 63 10")
+    fields, uncertain = card_scanner.extract_fields(text)
+    assert fields.address.startswith("QCté AADL") and "TAL A SCHOOL Reghaia" in fields.address
+    assert "address" in uncertain and "phone" in uncertain
+    assert fields.specialty == "Généraliste"
+
+
+def test_zero_lu_comme_la_lettre_o():
+    fields, _ = card_scanner.extract_fields(CARD_BENNIS.replace("05 22", "O5 22"))
+    assert fields.phone == "05 22 39 40 41"

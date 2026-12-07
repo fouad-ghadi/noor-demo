@@ -69,17 +69,34 @@ CITY_BY_PREFIX = {"0522": "Casablanca", "0523": "Mohammedia", "0537": "Rabat", "
 
 # Mots qui font partie du nom de famille quand ils le précèdent (El Amrani, Ben Jelloun, Ait Lahcen)
 NAME_PARTICLES = {"el", "al", "ben", "bel", "ibn", "ait", "ould", "abou", "bou"}
-TITLE_RE = re.compile(r"^\s*(?:dr|docteur|doctoresse|pr|professeur)\b\.?\s*(.+)$", re.IGNORECASE)
+# (une ou deux lettres parasites avant « Dr » sont tolérées : bord de la carte lu par l'OCR)
+TITLE_RE = re.compile(r"^\W*(?:\w{1,2}\W+)?(?:dr|docteur|doctoresse|pr|professeur)\b\.?\s*(.+)$", re.IGNORECASE)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # Numéros marocains : 05 22 25 14 78, 0522-251478, +212 (0)5 22..., 00212 6...
-PHONE_RE = re.compile(r"(?:(?:\+|00)\s*212[\s.\-]*(?:\(0\))?|\b0)[\s.\-]*[5-7](?:[\s.\-]*\d){8}\b")
+# (et algériens, même format : 0790 63 83 97, +213 ...). Le « 0 » peut être collé à l'icône
+# du téléphone lue par l'OCR (« @0790 »), d'où le (?<!\d) au lieu de \b.
+PHONE_RE = re.compile(r"(?:(?:\+|00)\s*21[23][\s.\-]*(?:\(0\))?|(?<!\d)0)[\s.\-]*[5-7](?:[\s.\-]*\d){8}(?!\d)")
+# Numéro incomplet (photo floue ou coupée : 0790 63 83 ..) : recopié mais marqué « à vérifier »
+PARTIAL_PHONE_RE = re.compile(r"(?<!\d)0[5-7](?:[\s.\-]*\d){6,7}(?![\s.\-]*\d)")
 ADDRESS_RE = re.compile(
     r"\b(rue|av|ave|avenue|bd|boulevard|angle|residence|res|imm|immeuble|lot|lotissement|route|place|"
     r"hay|etage|appt|appartement|centre|clinique|chu|hopital|n)\b"
 )
 # Établissement : ligne qui commence par Cabinet, Clinique, Centre, Polyclinique, Hôpital, CHU...
 ESTABLISHMENT_RE = re.compile(r"^(cabinet|clinique|polyclinique|centre|hopital|chu|espace medical|maison medicale)\b")
-STREET_WORDS = re.compile(r"\b(rue|av|avenue|bd|boulevard|route|place|angle|residence|imm|immeuble|lot)\b")
+# Mots d'une adresse (Maroc et Maghreb : Cité, Bt/Bloc, Hay, Douar, Derb, Lotissement...)
+STREET_WORDS = re.compile(
+    r"\b(rue|av|avenue|bd|boulevard|route|place|angle|residence|imm|immeuble|lot|lotissement|"
+    r"cite|bt|bloc|hay|douar|derb|quartier|zone|km)\b"
+)
+# Repère à côté de l'adresse (« à côté de l'école... », « en face de la pharmacie ») : utilisé
+# seulement si aucune ligne n'a de mot de rue (OCR qui a mal lu « Cité »)
+LANDMARK_WORDS = re.compile(r"\b(cote de|pres de|en face|face a|derriere)\b")
+
+
+def fix_ocr_digits(line: str) -> str:
+    """L'OCR lit parfois le zéro comme la lettre O : « Tél : O5 22 39 40 41 » → « 05 22 39 40 41 »."""
+    return re.sub(r"(?<![A-Za-zÀ-ÿ])[Oo](?=[\s.\-]?\d)", "0", line)
 
 
 # --- Règles : texte de la carte → champs ------------------------------------------------------
@@ -126,6 +143,19 @@ def match_specialty(text: str) -> str | None:
     return None
 
 
+def specialty_from_lines(lines: list[str]) -> str | None:
+    """
+    Spécialité lue ligne par ligne, DANS L'ORDRE de la carte : le titre (« Médecine Générale »,
+    juste sous le nom) l'emporte sur la liste des soins plus bas (« diabète », « nutrition »,
+    « adultes & enfants »), qui ferait sinon croire à un endocrinologue ou à un pédiatre.
+    """
+    for line in lines:
+        found = match_specialty(line)
+        if found:
+            return found
+    return None
+
+
 def match_city(text: str) -> str | None:
     """Première ville connue citée dans le texte (les plus longues d'abord : « Mohammedia » avant « Casa »)."""
     s = f" {simplify(text)} "
@@ -157,6 +187,9 @@ def _clean_address(line: str, city: str | None, district: str | None) -> str:
         for word in filter(None, [city, district, "Casa"]):
             out = re.sub(rf"(?i)\s*[,\-–]\s*{re.escape(word)}\s*$", "", out.strip())
     out = re.sub(r"(?i)^\s*(adresse|cabinet)\s*:?\s*", "", out)
+    # Icône « épingle » lue par l'OCR en début de ligne (« © », « @ », « Q »...) : retirée
+    out = re.sub(r"^\W+", "", out)
+    out = re.sub(r"[\s@©®&|]+$", "", out)  # icône du téléphone restée en fin de ligne
     return re.sub(r"\s{2,}", " ", out).strip(" ,-–")
 
 
@@ -165,7 +198,7 @@ def extract_fields(text: str) -> tuple[CardFields, list[str]]:
     Texte brut d'une carte (lu par l'OCR) → champs du médecin + liste des champs incertains.
     Les règles sont volontairement simples et lisibles ; le délégué corrige dans le formulaire.
     """
-    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    lines = [fix_ocr_digits(ln.strip()) for ln in (text or "").splitlines() if ln.strip()]
     fields = CardFields()
     uncertain: list[str] = []
 
@@ -188,6 +221,11 @@ def extract_fields(text: str) -> tuple[CardFields, list[str]]:
             phones.append((priority, number))
     if phones:
         fields.phone = sorted(phones, key=lambda p: p[0])[0][1]
+    else:
+        partial = next((m for ln in lines if "fax" not in simplify(ln) for m in [PARTIAL_PHONE_RE.search(ln)] if m), None)
+        if partial:
+            fields.phone = re.sub(r"[\s.\-]+", " ", partial.group(0)).strip()
+            uncertain.append("phone")
 
     # Nom : ligne qui commence par « Dr » / « Pr », sinon première ligne qui ressemble à un nom
     name_line = None
@@ -209,7 +247,7 @@ def extract_fields(text: str) -> tuple[CardFields, list[str]]:
 
     # Spécialité, type d'exercice, ville, quartier (cherchés dans tout le texte sauf la ligne du nom)
     body = "\n".join(ln for ln in lines if name_line is None or name_line not in ln)
-    fields.specialty = match_specialty(body)
+    fields.specialty = specialty_from_lines(body.splitlines())
     s = simplify(body)
     if re.search(r"\bchu\b|hopital|centre hospitalier", s):
         fields.practice_type = "hopital_public"
@@ -232,11 +270,34 @@ def extract_fields(text: str) -> tuple[CardFields, list[str]]:
             break
 
     # Adresse : première ligne qui contient un mot de rue (Rue, Av., Bd, Résidence...)
+    # (le téléphone ou l'e-mail écrit sur la même ligne est retiré, l'adresse est gardée)
+    def without_contacts(line: str) -> str:
+        return PARTIAL_PHONE_RE.sub("", PHONE_RE.sub("", EMAIL_RE.sub("", line))).strip(" ,;-–")
+
     for line in lines:
-        if EMAIL_RE.search(line) or PHONE_RE.search(line) or line == name_line:
+        rest = without_contacts(line)
+        if line == name_line or len(rest) < 4:
             continue
-        if STREET_WORDS.search(simplify(line)) or re.match(r"^\s*\d+\s*,", line):
-            fields.address = _clean_address(line, fields.city, fields.district)
+        if STREET_WORDS.search(simplify(rest)) or re.match(r"^\s*\d+\s*,", rest):
+            fields.address = _clean_address(rest, fields.city, fields.district)
+            break
+    if not fields.address:
+        # Plan B : ligne « à côté de ... », précédée de la ligne d'adresse si elle a un numéro
+        for i, line in enumerate(lines):
+            rest = without_contacts(line)
+            if line == name_line or not LANDMARK_WORDS.search(simplify(rest)):
+                continue
+            parts = [rest]
+            # ligne précédente, en sautant les miettes de l'OCR (« ré », « 7 »)
+            j = i - 1
+            while j > 0 and len(lines[j]) <= 3:
+                j -= 1
+            before = without_contacts(lines[j]) if j >= 0 else ""
+            if (re.search(r"\d", before) and len(before.split()) >= 3 and lines[j] != name_line
+                    and not match_specialty(before)):
+                parts.insert(0, before)
+            fields.address = ", ".join(_clean_address(p, fields.city, fields.district) for p in parts)
+            uncertain.append("address")
             break
 
     for field in ("first_name", "last_name", "specialty", "address"):
