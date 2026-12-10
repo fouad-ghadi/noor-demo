@@ -1,14 +1,39 @@
-# NOOR Demo — CRM pharmaceutique pour délégués médicaux
+# NOOR — CRM pharmaceutique augmenté par l'IA
 
-Réplique de démonstration d'un CRM pharma de type « NOOR » : les délégués médicaux y
-planifient leurs visites chez les médecins, rédigent leurs comptes-rendus et suivent
-leurs objectifs ; le superviseur compare son équipe. Les données sont **fictives mais
-réalistes** (~860 médecins marocains, ~11 visites par jour et par délégué, 6 mois d'historique,
-ventes du marché par territoire), et l'application est conçue
-pour accueillir ensuite des **fonctionnalités d'IA** (voir [Points d'extension IA](#points-dextension-ia)).
+**Application web pour les délégués médicaux d'un laboratoire marocain** : planifier sa tournée,
+rédiger ses comptes-rendus de visite, suivre ses objectifs, avec cinq modules d'IA qui proposent
+et expliquent toujours leur choix (le délégué garde la décision).
 
-> Projet d'innovation — École Centrale Casablanca. Les noms de produits sont inventés ;
-> les molécules (amlodipine, metformine...) sont réelles.
+**Démo en ligne : [noor-demo.onrender.com](https://noor-demo.onrender.com)** (comptes de démo, mot de passe `demo` ;
+le premier chargement peut prendre une minute).
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?logo=tailwindcss&logoColor=white)
+![Claude API](https://img.shields.io/badge/LLM-Claude_API-D97757)
+![Docker](https://img.shields.io/badge/Docker-Render-2496ED?logo=docker&logoColor=white)
+
+> Projet d'innovation de l'École Centrale Casablanca (équipe de cinq élèves ingénieurs, oct. – déc. 2026),
+> mené avec un laboratoire pharmaceutique partenaire. Toutes les données sont **fictives mais réalistes** :
+> ~860 médecins, ~4 900 visites sur 6 mois, ventes du marché par territoire, 10 produits inventés
+> (les molécules, elles, sont réelles).
+
+### En bref
+
+| Module d'IA | Ce qu'il fait |
+|---|---|
+| **Assistant NOOR** (RAG) | Répond sur les produits **en citant le passage exact** de la notice, explique le fonctionnement du CRM, donne « mes chiffres » (outils + droits d'accès) et **refuse** quand la réponse n'est pas dans les documents validés. |
+| **Copilote de tournée** | « Remplir ma semaine » : chaque visite est notée sur 100 (ciblage, fréquence, proximité) avec le détail affiché ; replanifie quand un médecin annule sans toucher aux rendez-vous confirmés. |
+| **Scan de carte de visite** | Photo → fiche médecin pré-remplie (OCR ou vision), **détection des doublons** dans toute la base, validation par un administrateur. |
+| **Compte-rendu dicté** | Dictée en français ou en darija → formulaire pré-rempli, relu par le délégué. |
+| **Pharmacovigilance** | Repère les effets indésirables et situations particulières dans les comptes-rendus et prépare la déclaration (délai de 24 h). Évaluation : 12 cas sur 12, 0 fausse alerte. |
+
+**Ingénierie** : backend FastAPI en couches (routes / services / modèles), droits d'accès par rôle,
+141 tests automatiques (`pytest`) et tests frontend (`vitest`), **tout fonctionne sans clé d'API**
+(règles, BM25, OCR dans le navigateur) et passe à Claude quand une clé est fournie, avec retour aux règles en cas d'erreur.
+Déploiement Docker sur Render, base de démo régénérée chaque nuit. Développé avec l'aide de Claude Code.
 
 | Connexion | Tableau de bord délégué | Vue équipe (superviseur) |
 |---|---|---|
