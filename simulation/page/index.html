@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur d'oubli</title>
+<meta name="claude:search" content="Simulateur interactif en français de l'oubli catastrophique en détection d'intrusions. On choisit un jeu de données ou son propre CSV, puis quatre méthodes (FT, EWC, EEIL, BiC) apprennent des attaques une par une, en direct dans le navigateur. Présenté comme une ligne de métro avec des courbes de score.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band">
+  <h1>Qui oublie le moins&nbsp;?</h1>
+  <p>Quatre méthodes apprennent de nouvelles attaques, l'une après l'autre. Elles s'entraînent en ce moment même dans votre navigateur, sur de vraies données.</p>
+</header>
+
+<main>
+<section class="band" aria-label="Simulateur">
+  <div class="reglages">
+    <label>Jeu de données<select id="jeu"></select></label>
+    <label>Mémoire&nbsp;: <output id="memoire-o"></output><input id="memoire" type="range" min="0" max="5" step="1"></label>
+    <label>Force d'EWC (λ)&nbsp;: <output id="force-o"></output><input id="force" type="range" min="0" max="5" step="1"></label>
+    <div class="boutons">
+      <button id="lecture" class="fort">Pause</button>
+      <button id="pas">Étape suivante</button>
+      <button id="melanger">Changer l'ordre</button>
+    </div>
+  </div>
+  <p id="etat" role="status"></p>
+  <div id="ligne"></div>
+  <p class="aide">Score F1 moyen sur toutes les attaques déjà vues. Pour échanger deux attaques, cliquez sur l'une puis sur l'autre.</p>
+
+  <h2>Ce que chaque méthode retient</h2>
+  <p class="intro">Une ligne par type de trafic, une colonne par mise à jour. Plus la case ressort, plus le modèle reconnaît ce trafic. Une ligne qui s'efface, c'est de l'oubli.</p>
+  <div id="cartes"></div>
+  <details><summary>Voir les scores en tableau</summary><div class="scroll" id="tableau"></div></details>
+</section>
+
+<section class="band fond" aria-labelledby="t-csv">
+  <h2 id="t-csv">Essayer avec vos données</h2>
+  <p class="intro">Un fichier CSV avec une ligne par échange réseau et une colonne qui donne le type d'attaque. Le fichier reste sur votre ordinateur&nbsp;: rien n'est envoyé.</p>
+  <div class="reglages">
+    <label>Fichier CSV<input id="fichier" type="file" accept=".csv,text/csv"></label>
+    <label class="csv" hidden>Colonne de l'attaque<select id="etiquette"></select></label>
+    <label class="csv" hidden>Trafic normal<select id="normal"></select></label>
+    <div class="csv boutons" hidden><button id="utiliser" class="fort">Lancer sur ce fichier</button></div>
+  </div>
+  <fieldset class="csv" hidden><legend>Colonnes ignorées (adresses, ports, dates&nbsp;: le modèle tricherait avec)</legend><div id="colonnes"></div></fieldset>
+  <p id="etat-csv" role="status"></p>
+</section>
+
+<section class="band" aria-labelledby="t-res">
+  <h2 id="t-res">Après six mises à jour, l'avance de BiC a fondu</h2>
+  <p class="intro">Nos résultats complets, calculés à l'avance avec le code Python&nbsp;: jusqu'à 1&nbsp;000 exemples par attaque, 25 en mémoire, et la moyenne de dix ordres d'arrivée tirés au sort. L'article 2 ne teste qu'une seule mise à jour.</p>
+  <div id="multiples"></div>
+  <p class="aide">Score F1 moyen après chaque mise à jour. Survolez une courbe pour lire les valeurs.</p>
+
+  <h2>Face aux chiffres de l'article 2</h2>
+  <p class="intro">Même protocole&nbsp;: une seule attaque ajoutée, puis on compte les points de F1 perdus par rapport à un ré-entraînement complet. Moins, c'est mieux.</p>
+  <div id="compare"></div>
+  <div id="constats">
+    <p><b>EEIL rattrape BiC</b>Après une mise à jour, BiC est 1 à 7 points sous la référence. Après six, elle est 9 à 14 points dessous, et EEIL finit au même niveau&nbsp;: moins de 2 points les séparent.</p>
+    <p><b>Le ressort d'EWC n'ajoute rien à la mémoire</b>EWC finit au niveau de FT avec une mémoire, à 1,4 point près. Un ressort plus fort retient bien les poids, mais ne corrige pas le biais&nbsp;: sur une mise à jour, le modèle répond encore plus souvent la nouvelle attaque. Dans l'article, EWC battait EEIL sur trois jeux&nbsp;; ici, c'est toujours l'inverse.</p>
+    <p><b>La mémoire compte autant que la méthode</b>Garder 50 exemples par classe au lieu de 5 fait gagner 17 à 32 points à BiC après six mises à jour.</p>
+    <p><b>FT voit la nouvelle attaque partout</b>Elle la retrouve mieux que la référence (10 à 47 points de rappel en plus), mais son F1 sur cette même attaque est 31 à 65 points plus bas.</p>
+  </div>
+</section>
+
+<section class="band fond" aria-labelledby="t-lim">
+  <h2 id="t-lim">Ce qu'il faut savoir pour lire ces résultats</h2>
+  <div class="colonnes">
+    <p><b>Le réseau n'est pas celui de l'article.</b> L'article lit les dix premiers paquets avec un CNN. Nos données résument déjà chaque échange, donc nous utilisons un petit réseau dense. Les niveaux ne se comparent pas au point près, seulement les tendances.</p>
+    <p><b>La page va plus vite que l'étude.</b> En direct, chaque méthode apprend sur 200 exemples par attaque. Les résultats complets en utilisent jusqu'à 1&nbsp;000, avec un réseau deux fois plus large et plusieurs répétitions.</p>
+    <p><b>Les données sont nettoyées.</b> Les adresses, ports et dates sont retirés, et les lignes identiques supprimées. Les attaques avec moins de 300 exemples distincts sont écartées.</p>
+    <p><b>L'article 1 n'est pas simulé.</b> Reproduire son réseau à impulsions serait un travail à part entière. UNSW-NB15 est le jeu qu'il utilise, mais ses scores ne se comparent pas aux nôtres.</p>
+  </div>
+  <p class="sources">Données&nbsp;: UNSW-NB15 et TON_IoT (UNSW Canberra), Edge-IIoTset (Ferrag et al., 2022), IoTID20 (Ullah et Mahmoud, 2020), échantillonnées et arrondies. Chiffres de l'article&nbsp;: Cerasuolo et al., <i>Computer Networks</i>, 2025. Groupe 39, École Centrale Casablanca.</p>
+</section>
+</main>
+<div id="bulle" hidden></div>
+
+<script src="donnees.js"></script>
+<script src="moteur.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

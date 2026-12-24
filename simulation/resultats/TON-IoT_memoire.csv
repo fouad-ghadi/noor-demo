@@ -1,0 +1,1051 @@
+jeu,graine,ordre,etape,nouvelle,methode,f1,f1_anciennes,f1_nouvelle,rappel_nouvelle,pauc,pauc_nouvelle,duree,memoire
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT,22.4349,15.1203,44.3787,100.0,53.1836,49.7487,0.2375,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT-Mem,67.3729,67.7798,66.1521,100.0,52.3095,49.7487,0.2382,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EWC,65.881,66.243,64.7948,100.0,52.6369,49.7487,0.5447,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EEIL,68.2462,68.6735,66.9643,100.0,58.2868,49.9442,0.3207,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,BiC,83.7602,83.8784,83.4055,96.3333,60.0748,49.7953,0.3911,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Référence,88.8999,86.6632,95.6098,98.0,68.3204,57.8262,0.8823,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Jamais mis à jour,57.6501,76.8668,0.0,0.0,66.3396,51.3307,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT,6.8966,0.0,34.4828,100.0,51.1421,49.951,0.2395,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT-Mem,56.3357,57.1218,53.1915,100.0,50.8899,49.7999,0.2426,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EWC,55.4138,56.0746,52.7704,100.0,50.4908,49.7487,0.5479,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EEIL,57.5806,58.1381,55.3506,100.0,58.8464,69.2816,0.3234,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,BiC,77.1641,79.9687,65.9459,81.3333,57.8607,61.7904,0.3907,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Référence,87.8325,87.1868,90.4153,94.3333,76.8286,98.1016,1.1201,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Jamais mis à jour,40.3888,50.486,0.0,0.0,73.383,93.1044,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT,4.902,0.0,29.4118,100.0,49.9332,49.7656,0.2418,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT-Mem,31.8641,30.9243,36.5631,100.0,50.1226,49.8205,0.2651,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EWC,29.3484,28.0238,35.9712,100.0,50.4341,49.7487,0.5905,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EEIL,32.4461,31.6845,36.2538,100.0,53.4168,50.2047,0.3583,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,BiC,60.3296,72.3956,0.0,0.0,54.3541,49.9907,0.4017,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Référence,89.83,88.577,96.0951,94.3333,74.7348,69.3002,1.361,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Jamais mis à jour,29.9348,35.9218,0.0,0.0,68.8275,51.5168,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT,1.5646,0.0,10.9519,100.0,49.927,49.9668,0.0887,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT-Mem,40.5184,43.4141,23.1441,99.0654,52.0318,50.3526,0.0887,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EWC,41.5466,44.5925,23.2711,99.0654,51.1302,50.8967,0.2608,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EEIL,42.2671,45.1049,25.2404,98.1308,53.3522,53.5137,0.1475,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,BiC,57.5641,60.6363,39.1304,33.6449,52.5306,50.8185,0.1978,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Référence,87.9089,89.3791,79.0875,97.1963,74.0713,93.4773,1.4675,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Jamais mis à jour,24.7803,28.9104,0.0,0.0,69.567,79.5186,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT,3.065,0.0,24.5198,100.0,49.9212,49.9996,0.2486,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT-Mem,19.3498,18.1372,27.8375,99.3333,50.2936,50.201,0.2781,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EWC,18.9562,17.6967,27.7726,99.3333,50.0671,49.8995,0.5972,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EEIL,32.3759,31.3851,39.3117,99.0,57.5421,58.4301,0.3755,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,BiC,42.491,45.3598,22.4094,44.3333,54.2084,55.3787,0.4294,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Référence,82.7002,81.1293,93.6968,91.6667,72.3237,80.3974,1.6839,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Jamais mis à jour,19.0266,21.7447,0.0,0.0,68.3084,61.8184,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2505,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT-Mem,30.095,30.0225,30.6748,100.0,51.5056,52.6676,0.2785,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EWC,32.1721,32.2545,31.5126,100.0,51.3978,50.6533,0.5957,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EEIL,45.7576,46.2067,42.1644,100.0,51.8367,50.8199,0.3715,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,BiC,45.8505,48.244,26.703,16.3333,53.2582,49.7674,0.4451,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Référence,82.8909,82.0802,89.3761,88.3333,74.0649,78.1593,1.9515,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Jamais mis à jour,15.2969,17.209,0.0,0.0,66.3093,54.0015,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT,13.8302,2.9724,46.4037,100.0,58.4201,53.8526,0.2486,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT-Mem,59.2605,59.1924,59.4648,100.0,63.6462,58.7986,0.2477,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EWC,59.6243,59.6649,59.5025,99.6667,64.3708,62.0789,0.5491,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EEIL,77.35,79.6413,70.4762,98.6667,69.0007,70.375,0.3216,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,BiC,87.2173,90.4088,77.643,74.6667,74.6592,66.4666,0.3939,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Référence,95.2443,95.2147,95.3333,95.3333,84.0986,86.7486,0.7841,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Jamais mis à jour,59.2709,79.0279,0.0,0.0,74.2011,57.2818,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT,6.456,0.0,32.2798,100.0,50.2263,50.0395,0.1512,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT-Mem,59.5657,62.0987,49.4336,100.0,64.7672,50.7026,0.1921,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EWC,59.3392,61.841,49.332,100.0,58.5603,51.0283,0.4473,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EEIL,74.8481,79.1008,57.8372,99.1667,64.5491,55.0414,0.2411,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,BiC,78.4265,80.6647,69.4737,68.75,67.0784,52.3427,0.2824,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Référence,94.2506,94.4178,93.5818,94.1667,74.329,55.5649,0.9444,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Jamais mis à jour,42.46,53.075,0.0,0.0,69.2688,54.739,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT,5.4142,0.0,32.4851,100.0,50.1833,50.3951,0.2389,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT-Mem,38.1187,37.1955,42.735,100.0,66.2327,72.1106,0.2648,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EWC,43.4548,43.1772,44.843,100.0,65.8846,75.3304,0.5869,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EEIL,49.9317,50.2562,48.3092,100.0,67.8491,73.3715,0.3506,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,BiC,49.8692,54.799,25.2199,28.6667,67.7831,74.1671,0.3976,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Référence,89.3698,90.3181,84.6281,85.3333,74.2554,78.0011,1.1829,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Jamais mis à jour,29.3385,35.2062,0.0,0.0,70.1136,72.7806,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT,3.9923,0.0,27.946,100.0,50.0054,50.0118,0.243,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT-Mem,47.9467,48.5902,44.0852,100.0,54.5199,57.3467,0.2705,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EWC,43.6117,43.9504,41.58,100.0,59.7418,59.3988,0.5887,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EEIL,50.3623,51.2202,45.2148,100.0,63.7116,78.9457,0.3594,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,BiC,48.9428,55.1597,11.6418,13.0,72.7079,92.0994,0.4095,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Référence,81.2638,81.5902,79.3054,91.3333,76.4678,94.7329,1.4509,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Jamais mis à jour,22.1271,25.8149,0.0,0.0,73.8918,89.5961,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT,3.065,0.0,24.5198,100.0,50.0,50.0,0.2413,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT-Mem,39.6968,39.3896,41.8474,99.6667,50.7641,50.5648,0.2806,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EWC,38.6941,38.1402,42.5714,99.3333,51.7372,49.7487,0.5955,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EEIL,53.6194,53.9204,51.5125,99.3333,53.1873,54.9174,0.3627,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,BiC,45.8303,43.0262,65.4589,90.3333,68.7664,51.9542,0.4363,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Référence,80.4759,78.6169,93.4891,93.3333,71.6262,54.5505,1.6653,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Jamais mis à jour,17.155,19.6057,0.0,0.0,71.3322,58.1333,0.0,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT,2.4269,0.0,21.842,100.0,49.9712,49.9982,0.2519,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT-Mem,41.5338,42.1243,36.8098,100.0,50.6386,49.8971,0.2825,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EWC,41.2938,42.16,34.3643,100.0,50.3314,49.9977,0.591,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EEIL,56.6789,58.0714,45.5385,98.6667,50.7867,49.9739,0.3657,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,BiC,45.8119,45.3384,49.6,72.3333,66.7592,51.5075,0.4403,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Référence,81.8626,80.6904,91.2397,92.0,73.1417,84.8409,1.89,5
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Jamais mis à jour,13.7916,15.5155,0.0,0.0,69.5659,58.6916,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT,26.5016,20.7002,43.906,99.6667,63.9013,51.7774,0.2298,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT-Mem,84.9752,87.5798,77.1613,99.6667,70.3595,56.2721,0.2345,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EWC,79.9446,82.6858,71.7208,99.3333,68.351,55.7556,0.5416,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EEIL,90.6832,92.4753,85.3067,99.6667,78.9581,73.2552,0.3202,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,BiC,90.6603,92.4763,85.2123,97.0,80.0825,74.3346,0.3875,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Référence,96.4087,96.0917,97.3597,98.3333,85.3,89.4472,0.9397,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Jamais mis à jour,62.4875,83.3166,0.0,0.0,81.9095,62.5442,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT,9.4821,3.4161,33.7458,100.0,56.9684,57.4749,0.2359,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT-Mem,45.9695,46.1497,45.2489,100.0,73.8605,71.9768,0.2359,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EWC,51.3126,52.3668,47.0958,100.0,70.4855,74.8325,0.5406,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EEIL,56.9049,58.5891,50.1678,99.6667,73.0632,74.9767,0.3207,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,BiC,75.1755,84.4257,38.1743,30.6667,77.2846,76.3447,0.3936,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Référence,89.2272,92.5042,76.1194,68.0,81.3349,74.6324,1.1922,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Jamais mis à jour,43.7679,54.7099,0.0,0.0,80.7161,77.1357,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT,7.0898,2.7329,28.8739,100.0,52.8331,53.0765,0.2351,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT-Mem,50.4858,51.6477,44.6761,100.0,65.0041,54.7478,0.2608,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EWC,40.8263,40.3085,43.4153,100.0,69.0529,58.3176,0.5806,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EEIL,53.3688,54.4927,47.7492,99.0,65.5368,51.1092,0.3516,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,BiC,65.5077,65.4439,65.8263,78.3333,72.0547,51.8798,0.4011,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Référence,93.9403,93.2308,97.4874,97.0,82.3516,76.2982,1.4163,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Jamais mis à jour,32.3864,38.8637,0.0,0.0,76.0283,57.2771,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT,3.0075,0.0,21.0526,100.0,50.068,49.7868,0.1468,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT-Mem,52.8114,54.4384,43.0493,100.0,55.4985,51.8616,0.1733,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EWC,47.1495,48.0148,41.958,100.0,60.5134,50.1966,0.462,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EEIL,67.8645,70.1222,54.3182,99.5833,62.2779,55.2624,0.242,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,BiC,64.6892,65.2417,61.374,83.75,69.8091,63.4399,0.3042,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Référence,91.5851,92.8349,84.0864,89.1667,78.5036,58.0891,1.5664,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Jamais mis à jour,25.373,29.6018,0.0,0.0,73.3357,56.5071,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT,1.1868,0.0,9.4942,100.0,49.9836,49.9286,0.0875,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT-Mem,53.0437,57.3128,23.1602,100.0,55.1618,56.3137,0.0883,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EWC,46.7914,50.3306,22.0165,100.0,56.8008,58.6249,0.2504,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EEIL,53.6786,56.7161,32.4159,99.0654,56.7607,57.9461,0.1426,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,BiC,52.2387,59.7013,0.0,0.0,68.6326,79.5447,0.2095,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Référence,85.929,90.3426,55.0336,38.3178,77.9578,87.372,1.6196,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Jamais mis à jour,21.4325,24.4942,0.0,0.0,73.7045,79.7012,0.0,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT,2.4269,0.0,21.842,100.0,49.9979,50.0003,0.2349,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT-Mem,29.0184,28.7095,31.4903,99.6667,53.9288,52.646,0.2631,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EWC,40.0049,40.659,34.7725,99.3333,51.0667,51.5619,0.5917,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EEIL,41.0985,41.0978,41.1034,99.3333,52.9237,53.5098,0.3731,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,BiC,50.7446,50.3475,53.9216,55.0,67.7039,61.3065,0.4358,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Référence,90.0075,89.6868,92.5734,89.3333,77.0244,84.557,1.91,5
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Jamais mis à jour,17.4064,19.5822,0.0,0.0,72.8199,67.3739,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT,14.4585,5.6911,40.7609,100.0,60.9936,54.3516,0.2325,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT-Mem,49.9158,49.1149,52.3185,99.6667,62.2014,52.7359,0.2343,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EWC,48.6685,47.6628,51.6854,99.6667,61.0568,50.0093,0.5438,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EEIL,51.7079,51.1621,53.3452,99.6667,84.692,74.786,0.3205,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,BiC,72.2725,83.7151,37.9447,32.0,78.3222,68.472,0.3916,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Référence,88.5762,90.9883,81.3397,85.0,81.6909,72.3432,0.9604,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Jamais mis à jour,63.3618,84.4824,0.0,0.0,85.0673,74.0089,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT,6.6667,0.0,33.3333,100.0,51.6462,50.0279,0.2353,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT-Mem,40.9666,39.2369,47.8851,100.0,63.6469,69.9516,0.2356,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EWC,38.3615,35.7666,48.7409,100.0,64.403,75.8375,0.5495,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EEIL,61.1269,61.778,58.5222,99.0,75.7433,83.6172,0.3225,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,BiC,59.6271,58.8048,62.9162,91.3333,76.1318,77.1496,0.3941,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Référence,88.0025,86.5865,93.6667,93.6667,85.2224,84.9618,1.1965,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Jamais mis à jour,43.9532,54.9415,0.0,0.0,83.7707,79.8809,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT,4.0404,0.0,24.2424,100.0,49.7654,49.7487,0.1483,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT-Mem,59.1559,62.4208,42.8315,99.5833,59.2271,51.133,0.1721,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EWC,48.633,50.5555,39.0204,99.5833,63.087,61.9975,0.4535,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EEIL,58.4148,60.1807,49.5851,99.5833,65.27,54.5587,0.2421,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,BiC,59.3379,59.2553,59.751,90.0,71.8946,50.9585,0.3093,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Référence,87.3002,88.3124,82.2394,88.75,80.863,62.2883,1.3256,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Jamais mis à jour,33.2964,39.9556,0.0,0.0,79.3567,57.2864,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT,3.663,0.0,25.641,100.0,49.997,50.003,0.2409,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT-Mem,37.8892,38.1654,36.2319,100.0,51.735,54.048,0.2665,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EWC,39.7044,40.3587,35.7782,100.0,55.304,49.7487,0.5808,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EEIL,53.8337,54.8414,47.7876,99.0,52.3214,51.6674,0.3589,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,BiC,64.1078,61.5749,79.3054,91.3333,71.4248,51.4796,0.3996,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Référence,86.9489,85.7709,94.0171,91.6667,76.8703,58.6637,1.554,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Jamais mis à jour,25.8692,30.1807,0.0,0.0,74.5711,51.6006,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT,2.8409,0.0,22.7273,100.0,50.0,50.0,0.2429,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT-Mem,50.7235,52.5353,38.0407,99.6667,57.3124,51.3276,0.2664,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EWC,43.9884,45.3063,34.7625,100.0,55.5471,50.805,0.5764,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EEIL,48.332,49.5299,39.9466,99.6667,52.8891,54.3335,0.3652,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,BiC,55.8624,55.3892,59.1743,86.0,69.5037,53.0151,0.4286,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Référence,87.3809,86.303,94.9264,96.6667,74.2914,53.4245,1.7875,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Jamais mis à jour,20.9405,23.932,0.0,0.0,71.564,54.1225,0.0,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT,0.931,0.0,8.379,100.0,50.0,50.0,0.0885,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT-Mem,38.3198,41.3557,14.0328,100.0,52.7038,50.111,0.0906,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EWC,40.6949,43.1463,21.0837,100.0,51.5702,49.7487,0.2646,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EEIL,42.8459,44.8198,27.0544,100.0,56.0142,58.3106,0.1452,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,BiC,47.3524,53.2714,0.0,0.0,68.2364,83.5627,0.2024,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Référence,80.6947,85.4895,42.3358,27.1028,75.1097,86.8762,1.8867,5
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Jamais mis à jour,17.9881,20.2366,0.0,0.0,72.0683,81.6841,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT,26.5367,27.8338,22.6455,100.0,63.9029,58.5936,0.0855,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT-Mem,53.4954,59.0706,36.7698,100.0,72.8901,60.5243,0.086,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EWC,55.0056,60.8262,37.5439,100.0,71.2455,56.9759,0.2533,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EEIL,70.8811,79.4271,45.2431,100.0,80.2841,79.9099,0.1381,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,BiC,81.6976,86.3495,67.7419,98.1308,81.0817,79.9099,0.1878,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Référence,91.2137,89.9145,95.1111,100.0,84.2328,93.9991,0.7546,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Jamais mis à jour,64.1952,85.5936,0.0,0.0,83.5576,81.6841,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT,7.4673,0.0,37.3367,100.0,56.4576,56.2276,0.2353,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT-Mem,43.5349,40.4261,55.9701,100.0,64.7928,53.8666,0.2352,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EWC,44.6492,41.6871,56.4972,100.0,69.3147,67.8122,0.5428,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EEIL,67.691,69.2845,61.3169,99.3333,73.2248,67.9695,0.3278,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,BiC,67.9468,73.2838,46.5986,45.6667,79.0162,73.8368,0.3841,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Référence,91.9892,90.9832,96.0133,96.3333,85.4564,90.6942,1.0084,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Jamais mis à jour,44.1862,55.2328,0.0,0.0,81.2452,75.7956,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT,4.4768,0.0,26.8607,100.0,51.1658,50.0596,0.1462,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT-Mem,46.6672,47.4139,42.9338,100.0,65.3104,56.7979,0.1736,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EWC,50.1036,50.5816,47.7137,100.0,56.7818,57.1934,0.4476,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EEIL,65.3583,68.2699,50.8004,99.1667,62.7733,56.2802,0.241,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,BiC,55.485,58.8952,38.4342,45.0,74.2251,55.5998,0.3112,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Référence,88.7235,89.255,86.0656,87.5,80.4343,65.2661,1.1672,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Jamais mis à jour,33.497,40.1964,0.0,0.0,79.3855,71.5824,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT,3.9923,0.0,27.946,100.0,50.0045,50.0045,0.2319,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT-Mem,47.2124,47.8031,43.6681,100.0,53.0038,55.3514,0.2601,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EWC,45.2107,45.9477,40.7886,100.0,57.422,50.0434,0.5771,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EEIL,44.9685,44.9331,45.1807,100.0,60.4275,51.9263,0.3541,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,BiC,48.14,46.8106,56.1165,96.3333,69.2864,55.7789,0.3994,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Référence,88.8194,87.8422,94.6827,92.0,79.6746,76.5587,1.4258,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Jamais mis à jour,25.986,30.317,0.0,0.0,76.1268,62.5814,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT,3.065,0.0,24.5198,100.0,50.0004,50.0004,0.2324,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT-Mem,30.4603,29.9082,34.3249,100.0,60.3014,50.6949,0.2616,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EWC,39.9742,40.4679,36.5186,100.0,53.9585,50.7344,0.5797,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EEIL,45.6486,46.8637,37.1429,99.6667,52.7279,54.1614,0.3581,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,BiC,45.5586,50.9125,8.0808,9.3333,65.6278,54.9042,0.4319,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Référence,89.2702,88.6024,93.9444,95.6667,72.4839,58.9615,1.6199,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Jamais mis à jour,20.6388,23.5872,0.0,0.0,73.319,58.8405,0.0,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT,2.4269,0.0,21.842,100.0,50.0003,50.0003,0.2343,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT-Mem,45.959,46.4296,42.1941,100.0,55.9883,64.8761,0.2668,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EWC,51.0355,52.4415,39.7878,100.0,54.062,51.9024,0.5855,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EEIL,45.1403,45.0313,46.0123,100.0,54.4105,59.3183,0.3618,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,BiC,36.8379,40.1557,10.296,13.3333,61.3181,67.3088,0.4309,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Référence,82.8809,82.979,82.0961,94.0,75.5076,93.8582,1.9128,5
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Jamais mis à jour,16.9552,19.0746,0.0,0.0,76.7871,98.1388,0.0,5
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT,22.4349,15.1203,44.3787,100.0,53.1836,49.7487,0.2345,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT-Mem,72.6216,73.437,70.1754,100.0,53.8965,49.7487,0.2647,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EWC,72.3106,73.1853,69.6864,100.0,52.8762,49.7487,0.5784,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EEIL,80.6817,81.2808,78.8845,99.0,56.9408,49.7487,0.3535,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,BiC,85.187,83.5371,90.1366,99.0,60.1297,49.758,0.4068,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Référence,92.4074,91.2834,95.7792,98.3333,69.025,59.3709,0.8436,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Jamais mis à jour,57.6501,76.8668,0.0,0.0,66.3396,51.3307,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT,6.8966,0.0,34.4828,100.0,53.0647,53.9016,0.2298,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT-Mem,60.2334,61.1674,56.4972,100.0,51.5805,49.8046,0.2614,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EWC,65.4723,67.0036,59.3472,100.0,52.1805,50.0512,0.5828,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EEIL,73.753,75.7305,65.8427,97.6667,58.4178,65.4383,0.3581,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,BiC,82.9708,83.0831,82.5215,96.0,60.8288,69.6678,0.4229,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Référence,87.1796,86.3269,90.5901,94.6667,76.0792,97.1245,1.0869,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Jamais mis à jour,40.3888,50.486,0.0,0.0,73.383,93.1044,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT,4.902,0.0,29.4118,100.0,50.4496,49.9157,0.2352,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT-Mem,39.2738,39.2394,39.4459,99.6667,51.2554,49.8558,0.2652,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EWC,37.9237,37.6857,39.1134,100.0,51.6807,49.8232,0.5828,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EEIL,56.3969,58.1525,47.619,96.6667,56.635,52.2939,0.3635,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,BiC,69.1795,77.1271,29.4416,19.3333,57.6189,50.3257,0.4305,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Référence,89.3799,88.0695,95.9322,94.3333,73.1858,73.0877,1.3077,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Jamais mis à jour,29.9348,35.9218,0.0,0.0,68.8275,51.5168,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT,1.5646,0.0,10.9519,100.0,49.9022,49.9904,0.0871,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT-Mem,54.8419,58.9987,29.9013,99.0654,51.4419,50.8837,0.0914,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EWC,60.7619,65.9333,29.7335,99.0654,52.2247,51.0272,0.2575,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EEIL,53.8794,58.1423,28.3019,98.1308,56.7795,60.5113,0.1444,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,BiC,55.4362,58.6618,36.0825,98.1308,58.0861,64.0466,0.2005,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Référence,81.9907,86.9201,52.4138,35.514,70.4007,94.9123,1.433,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Jamais mis à jour,24.7803,28.9104,0.0,0.0,69.567,79.5186,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT,3.065,0.0,24.5198,100.0,50.006,50.009,0.2386,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT-Mem,40.9474,41.4995,37.0828,100.0,50.7282,49.9372,0.2678,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EWC,40.6028,41.0293,37.6176,100.0,50.2228,49.9733,0.591,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EEIL,51.9394,53.1139,43.7175,98.0,60.4929,61.9234,0.3693,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,BiC,57.5458,57.7564,56.0714,52.3333,60.0677,60.5342,0.4317,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Référence,82.7007,81.0668,94.1379,91.0,77.6525,83.1472,1.6514,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Jamais mis à jour,19.0266,21.7447,0.0,0.0,68.3084,61.8184,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2442,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT-Mem,53.5996,54.4946,46.4396,100.0,51.0923,51.7045,0.2634,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EWC,56.1581,57.7154,43.6999,100.0,50.486,51.0888,0.5854,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EEIL,57.1559,57.4779,54.5794,97.3333,54.6042,50.7663,0.3713,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,BiC,50.7614,50.0502,56.4516,93.3333,56.0051,50.4839,0.4298,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Référence,84.025,83.4124,88.9262,88.3333,76.8859,80.7649,1.9124,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Jamais mis à jour,15.2969,17.209,0.0,0.0,66.3093,54.0015,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT,13.8302,2.9724,46.4037,100.0,58.4201,53.8526,0.2312,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT-Mem,75.6708,77.8501,69.1329,99.6667,64.2405,59.008,0.2575,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EWC,62.7012,63.3176,60.8519,100.0,65.0697,60.0689,0.5745,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EEIL,87.5859,89.2144,82.7004,98.0,71.0797,69.8027,0.3436,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,BiC,85.5864,89.6831,73.2965,66.3333,72.4913,58.7242,0.4201,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Référence,95.2152,95.1178,95.5075,95.6667,81.2476,86.3019,0.7778,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Jamais mis à jour,59.2709,79.0279,0.0,0.0,74.2011,57.2818,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT,6.456,0.0,32.2798,100.0,50.2656,49.7875,0.1452,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT-Mem,84.2976,87.4559,71.6642,99.5833,68.2208,50.8887,0.1709,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EWC,83.8998,87.0969,71.1111,100.0,65.9361,53.8956,0.4442,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EEIL,84.5068,87.6611,71.8894,97.5,63.3463,55.9894,0.2398,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,BiC,79.5242,81.5694,71.3433,99.5833,64.0612,71.1521,0.3043,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Référence,94.3814,94.6228,93.4156,94.5833,73.9576,64.3821,0.9143,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Jamais mis à jour,42.46,53.075,0.0,0.0,69.2688,54.739,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT,5.4142,0.0,32.4851,100.0,50.1904,50.2669,0.2391,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT-Mem,54.1385,54.6834,51.4139,100.0,69.6782,69.7004,0.2671,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EWC,53.2149,53.6971,50.8044,100.0,70.3991,75.8701,0.5957,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EEIL,59.4819,60.4353,54.7152,97.6667,70.5715,74.8558,0.3506,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,BiC,66.9663,67.8531,62.5323,80.6667,66.7745,74.4277,0.4193,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Référence,88.9321,90.1051,83.0671,86.6667,75.7273,78.0476,1.1531,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Jamais mis à jour,29.3385,35.2062,0.0,0.0,70.1136,72.7806,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT,3.9923,0.0,27.946,100.0,50.0065,50.01,0.2374,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT-Mem,52.4984,53.3617,47.3186,100.0,55.4788,60.5169,0.2647,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EWC,48.3201,48.4117,47.7707,100.0,57.5437,49.7487,0.5756,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EEIL,59.0239,60.1093,52.511,99.3333,73.5381,91.7085,0.3593,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,BiC,59.3138,58.0484,66.9065,93.0,71.387,92.6484,0.4215,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Référence,80.5064,80.6775,79.4798,91.6667,75.7947,94.9656,1.1976,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Jamais mis à jour,22.1271,25.8149,0.0,0.0,73.8918,89.5961,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT,3.065,0.0,24.5198,100.0,49.9914,49.9751,0.2111,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT-Mem,53.5839,54.6351,46.2257,99.0,57.4182,56.9095,0.2449,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EWC,49.6336,49.7566,48.7725,99.3333,64.0838,52.8819,0.4746,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EEIL,62.3466,63.1098,57.0048,98.3333,65.7282,54.8424,0.3264,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,BiC,59.899,59.2534,64.4182,63.6667,68.0734,50.2792,0.373,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Référence,87.0418,86.1208,93.4891,93.3333,73.0908,57.1655,1.4968,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Jamais mis à jour,17.155,19.6057,0.0,0.0,71.3322,58.1333,0.0,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2253,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT-Mem,57.9862,59.4264,46.4646,99.6667,54.933,54.2434,0.2454,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EWC,45.9217,46.1105,44.4115,100.0,61.0517,49.7487,0.4935,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EEIL,62.7113,64.0295,52.1662,98.3333,53.3431,50.0598,0.3458,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,BiC,51.9513,50.431,64.1135,75.3333,65.3321,51.1725,0.4284,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Référence,83.8609,82.9532,91.1223,90.6667,71.6477,81.9282,1.8705,10
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Jamais mis à jour,13.7916,15.5155,0.0,0.0,69.5659,58.6916,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT,26.5016,20.7002,43.906,99.6667,63.9013,51.7774,0.227,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT-Mem,91.0822,92.8303,85.8382,99.0,75.1939,55.7929,0.2536,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EWC,88.4526,90.6474,81.8681,99.3333,71.3465,54.3225,0.572,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EEIL,92.1916,93.7186,87.6106,99.0,79.6746,71.8267,0.3472,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,BiC,87.5185,91.3581,76.0,69.6667,80.2748,63.8935,0.4222,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Référence,95.997,95.8808,96.3455,96.6667,87.2232,89.7729,0.9423,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Jamais mis à jour,62.4875,83.3166,0.0,0.0,81.9095,62.5442,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT,9.7144,3.6923,33.8028,100.0,52.0496,52.1559,0.2291,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT-Mem,71.5958,74.8379,58.6275,99.6667,76.24,74.9488,0.2598,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EWC,67.9513,71.1903,54.9954,100.0,74.9325,75.777,0.5753,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EEIL,81.2305,84.6247,67.6538,99.0,73.8313,77.9453,0.3457,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,BiC,71.0034,82.8789,23.5012,16.3333,76.7495,77.0333,0.416,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Référence,91.3256,93.113,84.1762,86.0,80.2601,72.2315,1.1707,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Jamais mis à jour,43.7679,54.7099,0.0,0.0,80.7161,77.1357,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT,4.7619,0.0,28.5714,100.0,49.9719,49.8589,0.2298,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT-Mem,66.5129,69.2105,53.0249,99.3333,68.1766,51.7844,0.2597,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EWC,61.8492,64.1772,50.2092,100.0,67.6805,50.4467,0.5787,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EEIL,73.0238,74.8009,64.1387,98.6667,70.8626,50.3397,0.3528,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,BiC,73.133,72.8826,74.3849,85.6667,71.3028,51.8053,0.4257,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Référence,93.6315,92.9273,97.1524,96.6667,78.5353,67.6345,1.3784,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Jamais mis à jour,32.3864,38.8637,0.0,0.0,76.0283,57.2771,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT,3.0075,0.0,21.0526,100.0,49.9934,50.0137,0.1442,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT-Mem,70.1595,72.5999,55.5168,99.5833,65.9785,59.357,0.1729,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EWC,70.1141,72.7054,54.5662,99.5833,61.8136,49.8814,0.4424,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EEIL,76.7705,79.4751,60.5433,97.5,68.6236,60.8077,0.2477,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,BiC,69.4582,70.9305,60.6241,85.0,68.8609,60.5202,0.3057,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Référence,91.1753,92.1593,85.2713,91.6667,74.8078,62.1022,1.5518,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Jamais mis à jour,25.373,29.6018,0.0,0.0,73.3357,56.5071,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT,1.1868,0.0,9.4942,100.0,49.9943,49.9336,0.0859,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT-Mem,60.8713,65.3563,29.4766,100.0,55.3425,55.6662,0.089,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EWC,59.3885,63.9732,27.2959,100.0,65.9357,76.8703,0.2569,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EEIL,65.97,69.9791,37.9061,98.1308,62.254,71.9391,0.1438,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,BiC,58.4978,64.8446,14.0704,26.1682,67.6812,79.3359,0.1983,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Référence,88.9294,90.382,78.7611,83.1776,77.8339,84.8672,1.5973,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Jamais mis à jour,21.4325,24.4942,0.0,0.0,73.7045,79.7012,0.0,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT,2.4269,0.0,21.842,100.0,50.0016,50.0017,0.2393,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT-Mem,44.1639,44.8723,38.4964,99.0,56.497,49.8026,0.269,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EWC,46.2836,47.4621,36.855,100.0,63.6975,50.2261,0.5751,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EEIL,46.8201,47.4695,41.6251,97.3333,57.9289,52.9523,0.3614,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,BiC,67.38,67.7395,64.5038,56.3333,67.0973,64.8706,0.4287,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Référence,85.3284,84.2744,93.7605,92.6667,76.2819,83.8684,1.8281,10
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Jamais mis à jour,17.4064,19.5822,0.0,0.0,72.8199,67.3739,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT,14.4585,5.6911,40.7609,100.0,60.9936,54.3516,0.2324,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT-Mem,52.3888,51.91,53.8254,99.6667,62.3922,53.7502,0.259,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EWC,52.8109,52.3753,54.1176,99.6667,61.1561,50.214,0.5684,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EEIL,71.8089,74.7627,62.9474,99.6667,78.1314,69.263,0.3406,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,BiC,82.3658,86.2483,70.7182,85.3333,78.2896,68.8628,0.4092,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Référence,88.8084,91.1872,81.672,84.6667,77.9267,68.0998,0.9335,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Jamais mis à jour,63.3618,84.4824,0.0,0.0,85.0673,74.0089,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT,6.6667,0.0,33.3333,100.0,61.0159,70.5202,0.2365,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT-Mem,60.0879,60.9589,56.6038,100.0,68.0811,86.6229,0.2611,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EWC,57.1182,56.8204,58.309,100.0,65.586,79.169,0.5754,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EEIL,69.1881,70.6901,63.1804,98.6667,74.679,79.518,0.3505,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,BiC,76.286,76.3693,75.9531,86.3333,80.5963,78.834,0.4181,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Référence,87.9632,86.532,93.6877,94.0,84.6292,82.3469,1.1808,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Jamais mis à jour,43.9532,54.9415,0.0,0.0,83.7707,79.8809,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT,4.0404,0.0,24.2424,100.0,49.8355,49.7487,0.1453,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT-Mem,68.5176,70.8814,56.6986,98.75,60.8401,50.4525,0.172,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EWC,67.4023,69.7691,55.5686,98.75,61.3878,51.1853,0.4407,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EEIL,68.7502,70.1886,61.5584,98.75,66.3499,53.2849,0.243,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,BiC,71.9179,73.7148,62.9333,98.3333,76.3439,59.9211,0.303,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Référence,86.0054,86.597,83.0476,90.8333,81.4931,61.9626,1.2861,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Jamais mis à jour,33.2964,39.9556,0.0,0.0,79.3567,57.2864,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT,3.663,0.0,25.641,100.0,49.8425,49.7527,0.2355,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT-Mem,50.0577,51.3328,42.4069,98.6667,58.0405,49.7999,0.2656,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EWC,53.1592,54.8418,43.0636,99.3333,51.0917,52.6285,0.58,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EEIL,61.5091,63.0873,52.0399,95.6667,61.6967,50.5397,0.3564,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,BiC,73.0297,71.9716,79.3785,93.6667,72.503,51.5168,0.4203,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Référence,86.0329,84.8086,93.3786,91.6667,78.141,64.089,1.5488,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Jamais mis à jour,25.8692,30.1807,0.0,0.0,74.5711,51.6006,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT,2.8409,0.0,22.7273,100.0,50.0,50.0,0.2345,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT-Mem,55.1655,56.8125,43.6364,100.0,55.8225,51.9845,0.2613,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EWC,57.4194,59.6061,42.1127,99.6667,59.7762,59.2197,0.574,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EEIL,62.255,63.8073,51.3889,98.6667,55.2606,61.0293,0.358,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,BiC,69.8124,72.6034,50.2752,45.6667,67.1848,53.3129,0.4203,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Référence,87.3266,86.3124,94.4262,96.0,71.4942,54.1132,1.7809,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Jamais mis à jour,20.9405,23.932,0.0,0.0,71.564,54.1225,0.0,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT,0.931,0.0,8.379,100.0,49.9974,50.0,0.0871,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT-Mem,57.2211,60.9876,27.0886,100.0,54.0303,57.121,0.0892,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EWC,54.8966,58.2436,28.1209,100.0,57.8184,50.4662,0.253,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EEIL,56.3378,59.0091,34.9673,100.0,62.3877,72.8756,0.1456,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,BiC,68.6653,72.4315,38.5356,93.4579,68.5757,84.1367,0.1987,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Référence,83.5359,86.3308,61.1765,48.5981,73.9772,89.9289,1.8181,10
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Jamais mis à jour,17.9881,20.2366,0.0,0.0,72.0683,81.6841,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT,26.5367,27.8338,22.6455,100.0,63.9029,58.5936,0.0824,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT-Mem,75.9325,81.4286,59.4444,100.0,71.7746,51.5229,0.0833,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EWC,77.0229,82.2579,61.3181,100.0,69.82,49.7487,0.2559,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EEIL,85.0763,87.1128,78.9668,100.0,80.904,81.6841,0.1375,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,BiC,75.538,80.5667,60.452,100.0,80.7066,81.6841,0.1933,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Référence,91.0512,89.6979,95.1111,100.0,85.1055,94.26,0.7624,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Jamais mis à jour,64.1952,85.5936,0.0,0.0,83.5576,81.6841,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT,7.4673,0.0,37.3367,100.0,66.3148,51.5075,0.2236,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT-Mem,66.504,67.9325,60.7903,100.0,71.7888,68.5278,0.2478,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EWC,56.4127,55.2719,60.9756,100.0,77.8824,68.2859,0.5723,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EEIL,73.5434,75.5196,65.6388,99.3333,76.2661,73.0132,0.3495,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,BiC,70.9849,71.59,68.5644,92.3333,78.3925,75.1815,0.4161,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Référence,91.7836,90.9775,95.0081,98.3333,87.3554,94.37,0.987,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Jamais mis à jour,44.1862,55.2328,0.0,0.0,81.2452,75.7956,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT,4.4768,0.0,26.8607,100.0,50.2944,50.3703,0.1423,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT-Mem,66.2077,68.4147,55.1724,100.0,69.1279,51.4966,0.1696,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EWC,65.2508,67.3044,54.9828,100.0,67.8234,50.1093,0.4422,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EEIL,76.6156,78.8809,65.2893,98.75,64.192,50.1617,0.2435,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,BiC,70.9599,71.6658,67.4304,85.8333,73.9453,50.7491,0.3046,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Référence,88.5733,89.371,84.585,89.1667,78.1631,63.3236,1.1567,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Jamais mis à jour,33.497,40.1964,0.0,0.0,79.3855,71.5824,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT,3.9923,0.0,27.946,100.0,50.0062,50.007,0.2295,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT-Mem,54.23,55.1383,48.7805,100.0,53.4284,55.4171,0.2586,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EWC,53.822,54.521,49.6278,100.0,67.0549,53.8919,0.5777,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EEIL,63.8482,65.4998,53.9388,97.0,52.3709,54.4337,0.3544,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,BiC,73.7015,73.3367,75.8904,92.3333,72.5212,71.5941,0.4248,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Référence,88.7182,87.7241,94.6827,92.0,78.9745,72.0175,1.4161,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Jamais mis à jour,25.986,30.317,0.0,0.0,76.1268,62.5814,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT,3.065,0.0,24.5198,100.0,49.9965,50.001,0.2316,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT-Mem,53.9367,55.7136,41.499,99.6667,53.6498,55.2626,0.2626,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EWC,51.9549,53.7309,39.5225,99.3333,50.6309,50.9666,0.5821,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EEIL,65.3166,67.8668,47.4658,98.3333,53.432,55.5029,0.3645,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,BiC,62.7448,70.7506,6.7039,4.0,69.4881,55.8347,0.4317,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Référence,91.486,91.029,94.6844,95.0,74.7519,62.2557,1.6158,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Jamais mis à jour,20.6388,23.5872,0.0,0.0,73.319,58.8405,0.0,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT,2.4269,0.0,21.842,100.0,50.003,50.003,0.2328,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT-Mem,57.5317,58.6943,48.2315,100.0,53.9705,55.5067,0.2622,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EWC,60.5541,61.925,49.5868,100.0,50.4685,51.1859,0.5824,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EEIL,61.5334,62.2484,55.814,100.0,66.8801,86.6462,0.3656,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,BiC,56.2346,55.7971,59.735,97.6667,72.5663,97.0594,0.4346,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Référence,83.6492,83.8748,81.8444,94.6667,77.4483,95.5332,1.8547,10
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Jamais mis à jour,16.9552,19.0746,0.0,0.0,76.7871,98.1388,0.0,10
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT,22.4349,15.1203,44.3787,100.0,53.1836,49.7487,0.2317,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT-Mem,81.3624,81.8343,79.9465,99.6667,54.8171,49.7487,0.264,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EWC,79.2289,80.2579,76.1421,100.0,54.8935,49.7487,0.5807,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EEIL,87.2238,86.2529,90.1366,99.0,60.8692,49.9349,0.3591,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,BiC,88.2036,87.0492,91.6667,99.0,61.6203,50.0465,0.4195,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Référence,88.8906,86.6977,95.4693,98.3333,66.7152,61.837,0.8623,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Jamais mis à jour,57.6501,76.8668,0.0,0.0,66.3396,51.3307,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT,6.8966,0.0,34.4828,100.0,52.0455,49.8281,0.2354,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT-Mem,69.8919,71.7399,62.5,100.0,52.4768,50.5863,0.2594,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EWC,68.8988,70.5956,62.1118,100.0,53.0707,51.0422,0.5847,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EEIL,78.7122,80.0088,73.5257,97.6667,64.5327,82.6121,0.3617,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,BiC,82.4005,82.3531,82.5899,95.6667,66.3437,87.1301,0.4328,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Référence,88.9446,88.5257,90.62,95.0,75.1805,97.3199,1.101,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Jamais mis à jour,40.3888,50.486,0.0,0.0,73.383,93.1044,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT,4.902,0.0,29.4118,100.0,49.8286,49.7487,0.231,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT-Mem,51.0434,52.6104,43.2081,99.6667,58.6115,50.2699,0.2617,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EWC,46.8411,47.8979,41.5566,99.6667,52.3796,49.7487,0.5847,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EEIL,73.3751,74.7168,66.6667,95.3333,62.1051,50.6793,0.3988,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,BiC,71.7722,79.8862,31.202,20.3333,61.1231,50.6421,0.4391,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Référence,88.1915,86.6433,95.9322,94.3333,73.1072,75.349,1.3221,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Jamais mis à jour,29.9348,35.9218,0.0,0.0,68.8275,51.5168,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT,1.5646,0.0,10.9519,100.0,49.8306,49.7878,0.0856,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT-Mem,65.7304,70.583,36.6149,99.0654,55.0895,54.0016,0.1168,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EWC,58.879,63.0116,34.0836,99.0654,52.7796,49.7748,0.3024,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EEIL,79.8572,83.1381,60.1719,98.1308,63.3041,75.0961,0.2114,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,BiC,71.8311,77.02,40.6977,32.7103,61.8144,71.2738,0.2348,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Référence,81.364,86.4189,51.0345,34.5794,74.0136,91.3378,1.418,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Jamais mis à jour,24.7803,28.9104,0.0,0.0,69.567,79.5186,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT,3.065,0.0,24.5198,100.0,50.0013,50.0013,0.2334,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT-Mem,51.7454,52.8929,43.7135,99.6667,62.5768,55.5602,0.2902,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EWC,54.4057,55.9757,43.4153,100.0,53.3809,50.0651,0.63,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EEIL,76.6745,76.8262,75.6133,87.3333,61.1179,64.8171,0.4361,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,BiC,71.8267,70.9411,78.0255,81.6667,61.0434,65.4662,0.4402,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Référence,84.2343,82.6878,95.0596,93.0,74.5441,85.5248,1.6539,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Jamais mis à jour,19.0266,21.7447,0.0,0.0,68.3084,61.8184,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2333,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT-Mem,72.4328,74.3685,56.9472,97.0,55.361,50.0718,0.298,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EWC,66.6789,68.0129,56.0076,98.6667,51.3918,50.8342,0.637,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EEIL,76.0243,76.3523,73.3997,86.0,55.2858,51.3424,0.4435,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,BiC,77.1558,76.9883,78.4962,87.0,58.9243,51.8612,0.4769,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Référence,84.3379,83.736,89.1525,87.6667,71.0944,70.6402,1.8863,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Jamais mis à jour,15.2969,17.209,0.0,0.0,66.3093,54.0015,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT,13.8302,2.9724,46.4037,100.0,58.4201,53.8526,0.2329,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT-Mem,82.2816,84.4447,75.7921,99.6667,72.2307,68.4627,0.264,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EWC,80.7791,83.0355,74.0099,99.6667,72.9198,67.1506,0.5807,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EEIL,92.1607,92.9427,89.8148,97.0,78.3848,74.4649,0.3534,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,BiC,92.5988,93.5873,89.6332,93.6667,77.4904,71.3614,0.4242,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Référence,95.4652,95.2293,96.173,96.3333,81.1943,87.3674,0.7675,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Jamais mis à jour,59.2709,79.0279,0.0,0.0,74.2011,57.2818,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT,6.456,0.0,32.2798,100.0,52.853,50.2722,0.1445,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT-Mem,86.5366,89.1724,75.9936,99.5833,68.3254,62.1545,0.1769,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EWC,84.9177,87.9164,72.9231,98.75,67.2597,70.5937,0.4371,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EEIL,87.1752,89.7829,76.7442,96.25,69.5002,59.8223,0.2476,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,BiC,88.7413,90.3504,82.3045,83.3333,70.3654,54.96,0.3088,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Référence,94.4406,94.7588,93.1677,93.75,73.4048,63.3236,0.8931,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Jamais mis à jour,42.46,53.075,0.0,0.0,69.2688,54.739,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT,5.4142,0.0,32.4851,100.0,50.2009,50.3053,0.2388,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT-Mem,56.9059,57.5632,53.6193,100.0,75.0244,74.3253,0.265,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EWC,57.2558,57.8571,54.2495,100.0,72.2617,79.5087,0.5726,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EEIL,78.406,80.2633,69.1196,87.6667,68.2913,76.2051,0.3918,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,BiC,77.9214,80.02,67.4286,59.0,71.1838,73.9438,0.4229,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Référence,88.624,89.8857,82.3151,85.3333,74.9303,77.8988,1.1462,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Jamais mis à jour,29.3385,35.2062,0.0,0.0,70.1136,72.7806,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT,3.9923,0.0,27.946,100.0,50.0285,50.0628,0.2376,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT-Mem,62.3492,63.6663,54.4465,100.0,75.1387,91.7365,0.2689,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EWC,61.3136,62.5073,54.1516,100.0,73.3287,89.5729,0.5926,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EEIL,70.7309,70.5624,71.7419,92.6667,73.8575,92.7787,0.4012,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,BiC,62.5669,71.8903,6.6265,3.6667,73.5886,89.8288,0.4293,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Référence,83.6646,84.6209,77.9271,67.6667,78.7705,95.9799,1.4111,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Jamais mis à jour,22.1271,25.8149,0.0,0.0,73.8918,89.5961,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT,3.065,0.0,24.5198,100.0,50.0025,50.0025,0.2384,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT-Mem,61.5956,63.134,50.8268,97.3333,69.1738,53.1919,0.2947,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EWC,63.6269,65.4807,50.6505,97.3333,65.7018,50.1954,0.6341,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EEIL,73.6243,73.9908,71.0594,91.6667,67.7809,49.8511,0.4302,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,BiC,69.5352,68.3392,77.907,89.3333,69.8267,52.6428,0.4347,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Référence,82.578,80.9938,93.6667,93.6667,69.5766,53.9084,1.624,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Jamais mis à jour,17.155,19.6057,0.0,0.0,71.3322,58.1333,0.0,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2354,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT-Mem,69.5042,71.3236,54.9491,99.0,69.0477,69.6213,0.296,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EWC,63.9677,65.1434,54.5622,98.6667,64.8666,58.1379,0.6309,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EEIL,74.7844,74.6269,76.0446,91.0,65.6559,52.2753,0.4403,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,BiC,68.7866,67.8849,76.0,88.6667,69.482,67.2808,0.4644,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Référence,83.1548,81.9587,92.7242,91.3333,72.9759,82.6912,1.8383,25
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Jamais mis à jour,13.7916,15.5155,0.0,0.0,69.5659,58.6916,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT,26.5016,20.7002,43.906,99.6667,63.9013,51.7774,0.2242,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT-Mem,92.3393,93.7857,88.0,99.0,77.0147,60.9715,0.2511,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EWC,92.3478,93.8404,87.8698,99.0,75.8639,59.6501,0.525,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EEIL,92.4633,93.7664,88.5542,98.0,81.4877,75.349,0.3481,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,BiC,90.7961,92.6926,85.1064,86.6667,82.1329,71.7849,0.4567,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Référence,95.7497,95.3903,96.828,96.6667,87.0494,85.5109,1.0204,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Jamais mis à jour,62.4875,83.3166,0.0,0.0,81.9095,62.5442,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT,9.2416,3.125,33.7079,100.0,56.8098,56.8874,0.2537,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT-Mem,76.2131,79.5461,62.8812,99.6667,76.4564,77.9174,0.2939,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EWC,75.0674,78.0642,63.0802,99.6667,73.2773,76.1493,0.5202,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EEIL,84.683,88.0146,71.3568,94.6667,78.2221,77.5358,0.3481,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,BiC,79.8874,85.8847,55.8984,51.3333,78.9643,78.0663,0.3779,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Référence,92.8034,94.3826,86.4865,85.3333,82.2027,74.4091,1.1373,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Jamais mis à jour,43.7679,54.7099,0.0,0.0,80.7161,77.1357,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT,4.7619,0.0,28.5714,100.0,50.6766,49.807,0.2217,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT-Mem,71.0742,73.3885,59.5025,99.6667,70.6226,51.2516,0.2485,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EWC,68.643,70.5227,59.2445,99.3333,69.0266,50.5583,0.5051,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EEIL,82.8031,83.3399,80.1187,90.0,72.7266,50.9771,0.3819,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,BiC,80.1152,81.0172,75.6052,67.6667,73.8675,52.9499,0.416,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Référence,93.7807,93.072,97.3244,97.0,79.6092,70.8077,1.3411,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Jamais mis à jour,32.3864,38.8637,0.0,0.0,76.0283,57.2771,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT,3.0075,0.0,21.0526,100.0,50.0085,50.0106,0.1385,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT-Mem,77.6579,79.567,66.2031,99.1667,68.4238,49.8418,0.195,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EWC,80.0875,82.9505,62.9096,100.0,68.9106,50.121,0.4577,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EEIL,81.9081,83.3391,73.3224,93.3333,69.2532,51.5052,0.3149,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,BiC,81.1888,82.4015,73.913,85.0,70.4493,59.6478,0.2755,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Référence,90.3225,91.2368,84.8361,86.25,77.7126,56.6699,1.5237,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Jamais mis à jour,25.373,29.6018,0.0,0.0,73.3357,56.5071,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT,1.1868,0.0,9.4942,100.0,50.0377,49.9709,0.0916,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT-Mem,72.2773,76.6779,41.4729,100.0,59.0758,62.0447,0.1277,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EWC,73.0881,77.1335,44.7699,100.0,64.7806,64.5423,0.2952,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EEIL,76.9019,80.0748,54.6917,95.3271,71.4924,79.3359,0.2173,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,BiC,73.168,76.7169,48.3254,94.3925,68.7226,79.3359,0.1967,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Référence,89.5512,91.0235,79.2453,98.1308,76.4554,89.3679,1.5708,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Jamais mis à jour,21.4325,24.4942,0.0,0.0,73.7045,79.7012,0.0,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT,2.4269,0.0,21.842,100.0,49.9948,50.0019,0.2305,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT-Mem,61.66,63.9022,43.7223,98.6667,65.1625,50.4234,0.2819,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EWC,60.8348,62.9513,43.9024,99.0,69.2675,57.0747,0.551,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EEIL,75.9667,77.0631,67.1958,84.6667,64.3682,55.2019,0.4256,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,BiC,71.2216,71.6345,67.9186,72.3333,68.0647,67.8485,0.4634,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Référence,88.9413,88.5238,92.2813,89.6667,77.7617,82.9146,1.7863,25
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Jamais mis à jour,17.4064,19.5822,0.0,0.0,72.8199,67.3739,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT,14.4585,5.6911,40.7609,100.0,60.9936,54.3516,0.2178,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT-Mem,57.197,57.0776,57.5553,99.6667,62.2588,52.038,0.2465,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EWC,56.8463,56.7383,57.1702,99.6667,65.7749,62.2371,0.5041,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EEIL,83.5571,87.0039,73.2167,90.6667,80.7665,75.3117,0.3638,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,BiC,80.0615,85.696,63.1579,66.0,82.2353,70.9194,0.372,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Référence,87.8133,90.4178,80.0,84.6667,79.3877,69.0583,0.8614,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Jamais mis à jour,63.3618,84.4824,0.0,0.0,85.0673,74.0089,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT,6.6667,0.0,33.3333,100.0,54.4492,50.7259,0.2157,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT-Mem,69.7295,71.5401,62.4869,99.6667,72.634,79.9321,0.2429,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EWC,68.9298,70.9002,61.0483,99.0,69.6817,71.4033,0.5441,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EEIL,77.6049,79.4014,70.4192,98.0,79.9135,81.2163,0.3476,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,BiC,84.3252,84.7114,82.7804,87.3333,81.3768,81.1837,0.3711,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Référence,86.8927,85.795,91.2837,96.0,84.5338,84.115,0.9941,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Jamais mis à jour,43.9532,54.9415,0.0,0.0,83.7707,79.8809,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT,4.0404,0.0,24.2424,100.0,50.1729,50.3736,0.0953,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT-Mem,77.5201,79.461,67.8161,98.3333,66.0872,54.6052,0.1318,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EWC,76.1985,78.3453,65.4646,98.3333,75.709,62.5209,0.278,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EEIL,78.7061,80.6788,68.8427,96.6667,73.8818,52.6219,0.1995,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,BiC,77.902,78.9435,72.6944,83.75,76.4389,53.1454,0.2057,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Référence,88.6761,89.9855,82.1293,90.0,83.4551,69.7097,0.8907,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Jamais mis à jour,33.2964,39.9556,0.0,0.0,79.3567,57.2864,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT,3.663,0.0,25.641,100.0,50.001,50.0015,0.1547,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT-Mem,68.7601,71.1403,54.479,99.3333,59.0208,49.9349,0.1731,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EWC,67.8197,70.1579,53.7906,99.3333,60.5611,49.7487,0.3872,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EEIL,79.0043,78.6819,80.9384,92.0,66.6556,50.6793,0.3148,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,BiC,77.7142,76.9939,82.0359,91.3333,72.2904,51.2842,0.3016,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Référence,88.4605,87.6107,93.5593,92.0,76.328,59.129,1.2403,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Jamais mis à jour,25.8692,30.1807,0.0,0.0,74.5711,51.6006,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT,2.8409,0.0,22.7273,100.0,50.0,50.0,0.1738,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT-Mem,68.5122,70.7299,52.9884,99.0,61.8832,51.8332,0.2013,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EWC,66.1427,67.859,54.1284,98.3333,60.7946,50.1489,0.4364,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EEIL,71.9197,72.7667,65.991,97.6667,64.131,52.601,0.3429,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,BiC,68.9927,69.4371,65.8824,93.3333,68.4712,52.6987,0.3245,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Référence,87.9343,87.051,94.1176,96.0,72.7464,55.2299,1.4108,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Jamais mis à jour,20.9405,23.932,0.0,0.0,71.564,54.1225,0.0,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT,0.931,0.0,8.379,100.0,49.985,49.9451,0.0637,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT-Mem,62.4363,65.8751,34.9259,99.0654,57.1546,50.6228,0.0964,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EWC,60.6305,63.763,35.5705,99.0654,55.2548,49.7487,0.2857,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EEIL,67.8428,72.5009,30.5785,34.5794,63.5715,75.1875,0.1736,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,BiC,63.3199,67.3192,31.3253,24.2991,68.564,77.927,0.1525,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Référence,89.2761,89.2884,89.1775,96.2617,75.8249,88.7287,1.7314,25
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Jamais mis à jour,17.9881,20.2366,0.0,0.0,72.0683,81.6841,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT,26.5367,27.8338,22.6455,100.0,63.9029,58.5936,0.0588,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT-Mem,80.6048,84.3129,69.4805,100.0,69.1882,49.7487,0.0673,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EWC,82.5595,85.5661,73.5395,100.0,69.7055,49.7487,0.1721,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EEIL,85.2283,87.1198,79.5539,100.0,81.8715,81.6841,0.11,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,BiC,84.5349,86.6792,78.1022,100.0,81.6069,81.6841,0.1248,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Référence,91.3709,90.4377,94.1704,98.1308,84.2683,95.982,0.5613,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Jamais mis à jour,64.1952,85.5936,0.0,0.0,83.5576,81.6841,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT,7.4673,0.0,37.3367,100.0,63.0878,57.5144,0.186,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT-Mem,76.9406,78.7108,69.8598,99.6667,72.0316,65.643,0.2373,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EWC,77.1176,78.8706,70.1055,99.6667,70.6285,65.6105,0.5258,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EEIL,80.5375,82.095,74.3073,98.3333,70.9501,71.2637,0.3712,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,BiC,82.27,83.2234,78.4566,81.3333,78.8804,73.432,0.4231,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Référence,91.3751,90.704,94.0594,95.0,85.8417,90.4895,0.8193,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Jamais mis à jour,44.1862,55.2328,0.0,0.0,81.2452,75.7956,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT,4.4768,0.0,26.8607,100.0,50.8703,50.7681,0.1222,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT-Mem,78.0584,80.7897,64.4022,98.75,57.7693,57.5382,0.1401,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EWC,78.9184,81.59,65.5602,98.75,61.3446,51.0439,0.3456,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EEIL,82.0745,83.6322,74.2857,97.5,61.6441,49.7487,0.2273,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,BiC,79.8592,80.6763,75.7741,86.6667,73.2613,50.8015,0.2505,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Référence,88.5013,89.1158,85.4291,89.1667,77.5475,66.1735,0.9763,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Jamais mis à jour,33.497,40.1964,0.0,0.0,79.3855,71.5824,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT,3.9923,0.0,27.946,100.0,49.9626,49.7742,0.1957,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT-Mem,61.7351,63.2181,52.8369,99.3333,52.1595,55.3382,0.2287,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EWC,63.6797,65.1602,54.797,99.0,64.5245,56.5885,0.3874,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EEIL,79.7099,79.652,80.0574,93.0,52.2601,54.6668,0.3899,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,BiC,78.978,78.6419,80.9942,92.3333,67.9988,72.185,0.4089,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Référence,88.4732,87.4141,94.8276,91.6667,79.4184,71.7104,1.2343,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Jamais mis à jour,25.986,30.317,0.0,0.0,76.1268,62.5814,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT,3.065,0.0,24.5198,100.0,50.0001,50.0001,0.1692,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT-Mem,71.4293,73.783,54.9533,98.0,53.4523,53.918,0.2129,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EWC,71.7576,73.8896,56.8338,96.3333,60.0315,51.3493,0.4541,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EEIL,71.8241,73.1299,62.6832,92.6667,52.6505,55.5764,0.3391,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,BiC,73.1418,74.09,66.5043,91.0,65.1701,58.5861,0.3793,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Référence,89.2663,88.4649,94.876,95.6667,76.3194,58.8684,1.2778,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Jamais mis à jour,20.6388,23.5872,0.0,0.0,73.319,58.8405,0.0,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.1931,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT-Mem,69.7676,71.2839,57.6369,100.0,52.8874,50.3518,0.2503,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EWC,70.2805,71.9023,57.3066,100.0,60.0039,58.0611,0.5074,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EEIL,73.4938,73.4981,73.4591,97.3333,52.8093,50.3695,0.395,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,BiC,70.694,69.7183,78.4993,90.6667,65.2232,52.5696,0.448,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Référence,83.4462,83.6382,81.9103,94.3333,80.9116,97.4688,1.8398,25
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Jamais mis à jour,16.9552,19.0746,0.0,0.0,76.7871,98.1388,0.0,25
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT,22.4349,15.1203,44.3787,100.0,53.1836,49.7487,0.1909,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT-Mem,86.5526,85.4489,89.8638,99.0,56.3708,49.7487,0.2033,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EWC,86.2407,85.033,89.8638,99.0,60.2859,49.7487,0.407,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EEIL,88.3158,86.9692,92.3557,98.6667,62.1986,50.0465,0.3352,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,BiC,89.4357,88.4624,92.3557,98.6667,62.4844,50.3443,0.2921,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Référence,88.9088,86.5712,95.9217,98.0,64.9105,53.62,0.5982,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Jamais mis à jour,57.6501,76.8668,0.0,0.0,66.3396,51.3307,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT,6.8966,0.0,34.4828,100.0,51.0769,49.8798,0.19,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT-Mem,73.0527,74.9044,65.6455,100.0,52.8037,49.7487,0.1967,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EWC,72.3177,73.8228,66.2971,99.6667,53.4221,49.986,0.4251,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EEIL,84.5925,84.4594,85.1252,96.3333,68.0469,91.1688,0.2946,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,BiC,84.9084,85.0015,84.5361,95.6667,68.6101,92.4902,0.3949,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Référence,86.7537,85.9103,90.1274,94.3333,76.2164,98.0458,0.8676,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Jamais mis à jour,40.3888,50.486,0.0,0.0,73.383,93.1044,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT,4.902,0.0,29.4118,100.0,50.3984,50.417,0.2104,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT-Mem,61.9133,63.7266,52.847,99.0,60.2914,50.4932,0.2278,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EWC,62.3005,64.1713,52.9465,97.3333,61.8676,50.6421,0.4346,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EEIL,82.5493,82.1822,84.3844,93.6667,64.2638,50.9771,0.3863,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,BiC,81.165,80.9206,82.3872,94.3333,64.7039,50.9864,0.3028,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Référence,87.9317,86.3965,95.6081,94.3333,72.3793,74.9395,1.0336,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Jamais mis à jour,29.9348,35.9218,0.0,0.0,68.8275,51.5168,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT,1.5646,0.0,10.9519,100.0,50.0263,49.9624,0.0706,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT-Mem,73.188,77.6033,46.696,99.0654,62.8827,75.0961,0.1266,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EWC,73.4233,77.9851,46.0526,98.1308,63.6447,72.474,0.2828,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EEIL,80.9813,83.9267,63.3094,82.243,63.2689,74.2221,0.244,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,BiC,79.936,82.7101,63.2911,93.4579,63.7137,74.2221,0.2146,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Référence,81.9784,86.9058,52.4138,35.514,75.3418,92.2249,1.252,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Jamais mis à jour,24.7803,28.9104,0.0,0.0,69.567,79.5186,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT,3.065,0.0,24.5198,100.0,50.0009,50.0051,0.2248,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT-Mem,65.7739,67.9416,50.6003,98.3333,63.2064,56.7979,0.2735,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EWC,66.4883,68.6289,51.5044,97.0,60.028,50.2507,0.4266,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EEIL,77.9103,77.6392,79.8077,83.0,61.2361,64.0983,0.4284,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,BiC,79.7232,79.551,80.9287,81.3333,64.5712,65.4662,0.3451,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Référence,83.4307,81.8491,94.5017,91.6667,76.1319,85.4364,1.1661,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Jamais mis à jour,19.0266,21.7447,0.0,0.0,68.3084,61.8184,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.1554,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT-Mem,75.6686,77.2036,63.388,96.6667,57.3923,49.9641,0.2154,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EWC,74.2341,75.4389,64.5949,97.0,55.1788,51.3121,0.5848,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EEIL,79.1196,79.0336,79.8077,83.0,59.854,52.8243,0.5621,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,BiC,78.1029,78.0413,78.5953,78.3333,62.9142,52.0985,0.4733,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Référence,83.8896,83.26,88.9262,88.3333,75.886,80.4485,1.7131,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Jamais mis à jour,15.2969,17.209,0.0,0.0,66.3093,54.0015,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT,13.8302,2.9724,46.4037,100.0,58.4201,53.8526,0.2018,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT-Mem,89.6584,91.0823,85.3868,99.3333,72.5841,66.4061,0.2348,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EWC,89.1831,90.7311,84.539,99.3333,72.4341,66.1548,0.4838,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EEIL,94.1737,94.5896,92.926,96.3333,79.8438,74.3579,0.3599,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,BiC,94.4135,94.8028,93.2455,94.3333,78.8132,74.5999,0.3586,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Référence,95.2155,95.1711,95.3488,95.6667,81.7017,85.697,0.6646,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Jamais mis à jour,59.2709,79.0279,0.0,0.0,74.2011,57.2818,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT,6.456,0.0,32.2798,100.0,53.5649,49.9988,0.1316,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT-Mem,87.5343,89.9597,77.8325,98.75,71.3736,54.1457,0.1764,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EWC,87.6601,90.2124,77.451,98.75,68.2326,54.5761,0.3965,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EEIL,91.3176,92.3994,86.9903,93.3333,73.141,55.2275,0.2964,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,BiC,89.9007,91.6969,82.716,83.75,73.6996,55.4253,0.2839,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Référence,94.1029,94.3367,93.1677,93.75,71.5137,58.2519,0.8111,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Jamais mis à jour,42.46,53.075,0.0,0.0,69.2688,54.739,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT,5.4142,0.0,32.4851,100.0,50.0717,50.1596,0.1995,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT-Mem,63.591,65.0173,56.4593,98.3333,75.3076,74.2788,0.2515,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EWC,61.4022,62.3576,56.6254,99.0,72.6871,76.7634,0.5968,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EEIL,83.5272,85.2503,74.9117,70.6667,72.5606,74.3253,0.466,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,BiC,85.5938,86.2225,82.4503,83.0,74.0986,74.6045,0.3745,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Référence,88.3832,89.6845,81.877,84.3333,74.5677,78.3268,1.1832,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Jamais mis à jour,29.3385,35.2062,0.0,0.0,70.1136,72.7806,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT,3.9923,0.0,27.946,100.0,50.0318,50.0667,0.2511,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT-Mem,68.5939,70.3352,58.1463,99.3333,75.6359,86.7858,0.3361,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EWC,66.8137,68.3616,57.5264,100.0,74.7868,88.754,0.6043,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EEIL,75.4851,75.1357,77.5811,87.6667,72.6141,89.2983,0.5827,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,BiC,75.9377,76.0336,75.3623,86.6667,76.522,89.4007,0.4735,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Référence,79.6515,79.7092,79.3054,91.3333,75.7604,94.1094,1.2535,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Jamais mis à jour,22.1271,25.8149,0.0,0.0,73.8918,89.5961,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT,3.065,0.0,24.5198,100.0,50.0,50.0,0.1814,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT-Mem,74.2556,75.2847,67.052,96.6667,68.6364,52.8848,0.276,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EWC,71.9804,72.7396,66.6667,97.0,66.6012,51.7169,0.5046,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EEIL,76.9709,76.6215,79.4165,81.6667,68.8208,52.2241,0.6308,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,BiC,73.5255,73.0697,76.7164,85.6667,72.0501,53.927,0.4182,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Référence,80.9079,79.057,93.864,94.3333,72.1204,54.5226,1.7205,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Jamais mis à jour,17.155,19.6057,0.0,0.0,71.3322,58.1333,0.0,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2467,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT-Mem,72.552,74.2014,59.3561,98.3333,69.6439,74.1113,0.318,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EWC,71.5774,73.179,58.7649,98.3333,67.2312,71.5429,0.7153,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EEIL,79.1469,78.6622,83.0247,89.6667,65.6663,56.1744,0.5436,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,BiC,75.6783,74.8775,82.0847,84.0,70.22,64.0936,0.5594,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Référence,81.8936,80.8208,90.4762,88.6667,73.314,84.4361,1.7083,50
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Jamais mis à jour,13.7916,15.5155,0.0,0.0,69.5659,58.6916,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT,26.5016,20.7002,43.906,99.6667,63.9013,51.7774,0.231,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT-Mem,92.4876,93.8525,88.3929,99.0,76.4052,65.0056,0.2529,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EWC,92.4969,93.9087,88.2615,99.0,76.0004,61.6555,0.4971,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EEIL,93.4768,94.6411,89.9841,94.3333,81.6924,76.5122,0.433,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,BiC,92.6092,94.0801,88.1967,89.6667,82.9875,73.1668,0.353,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Référence,95.9145,95.7831,96.3087,95.6667,87.5551,88.7772,0.7889,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Jamais mis à jour,62.4875,83.3166,0.0,0.0,81.9095,62.5442,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT,9.1202,2.9781,33.6889,100.0,61.2205,58.7754,0.2208,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT-Mem,81.1727,84.3576,68.4332,99.0,73.304,77.1543,0.3159,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EWC,81.0656,84.2268,68.4211,99.6667,72.2106,75.9073,0.4611,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EEIL,87.2738,90.0937,75.9945,92.3333,79.0364,78.2151,0.3583,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,BiC,82.4335,88.1166,59.7015,53.3333,79.6343,77.8243,0.4324,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Référence,91.9387,93.4718,85.8065,88.6667,80.0158,72.7154,1.0275,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Jamais mis à jour,43.7679,54.7099,0.0,0.0,80.7161,77.1357,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT,4.7619,0.0,28.5714,100.0,51.3617,51.4585,0.259,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT-Mem,81.5986,83.4617,72.2833,98.6667,68.15,50.2699,0.3271,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EWC,80.3675,81.8418,72.9963,98.6667,71.931,53.4943,0.5607,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EEIL,85.4094,85.6298,84.3077,91.3333,72.8801,51.7588,0.5141,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,BiC,85.8486,85.9941,85.1211,82.0,73.9587,51.5913,0.421,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Référence,93.6363,92.935,97.1429,96.3333,79.8325,73.6274,1.5144,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Jamais mis à jour,32.3864,38.8637,0.0,0.0,76.0283,57.2771,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT,3.0075,0.0,21.0526,100.0,50.0073,50.0002,0.1583,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT-Mem,85.4786,87.4333,73.75,98.3333,66.2649,55.6114,0.2481,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EWC,82.0055,83.3622,73.8654,98.3333,65.6849,51.5634,0.5242,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EEIL,84.5345,86.1021,75.1286,91.25,68.5994,54.1283,0.4373,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,BiC,83.5789,84.5554,77.7202,93.75,70.2407,57.3679,0.3655,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Référence,89.8296,90.9345,83.2,86.6667,81.366,71.1288,1.6913,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Jamais mis à jour,25.373,29.6018,0.0,0.0,73.3357,56.5071,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT,1.1868,0.0,9.4942,100.0,49.998,49.9348,0.0959,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT-Mem,80.2646,84.2745,52.1951,100.0,69.1722,79.9882,0.1664,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EWC,76.5581,79.8663,53.4005,99.0654,70.7794,79.349,0.3577,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EEIL,81.3056,83.929,62.9412,100.0,67.2814,78.8793,0.3679,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,BiC,80.3197,83.4537,58.3815,94.3925,70.0013,80.4578,0.2982,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Référence,90.5037,90.6296,89.6226,88.785,77.1114,90.6333,1.7126,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Jamais mis à jour,21.4325,24.4942,0.0,0.0,73.7045,79.7012,0.0,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT,2.4269,0.0,21.842,100.0,49.9967,49.9992,0.1681,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT-Mem,79.9503,81.687,66.0571,96.3333,64.1021,54.4435,0.2512,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EWC,77.4194,78.792,66.4384,97.0,68.515,73.5623,0.4834,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EEIL,83.1201,82.8477,85.2989,88.0,65.535,63.6237,0.4508,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,BiC,78.8234,78.7632,79.3054,91.3333,69.2356,78.8759,0.5224,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Référence,87.8687,87.3172,92.2813,89.6667,76.0895,83.3706,1.5866,50
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Jamais mis à jour,17.4064,19.5822,0.0,0.0,72.8199,67.3739,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT,14.4585,5.6911,40.7609,100.0,60.9936,54.3516,0.1631,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT-Mem,63.1432,64.2376,59.8599,99.6667,62.476,52.6056,0.1726,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EWC,69.4302,71.6132,62.8812,99.6667,71.211,61.9486,0.3572,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EEIL,85.4452,88.5802,76.0402,88.3333,85.2984,76.9775,0.2595,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,BiC,85.2121,88.555,75.1836,85.3333,85.4876,77.2008,0.3094,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Référence,88.4333,90.9423,80.9061,83.3333,78.5098,67.1785,0.6895,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Jamais mis à jour,63.3618,84.4824,0.0,0.0,85.0673,74.0089,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT,6.6667,0.0,33.3333,100.0,49.91,50.3815,0.1525,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT-Mem,76.831,78.1902,71.3942,99.0,71.9686,81.6025,0.2442,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EWC,76.0194,77.8583,68.6636,99.3333,74.3032,80.965,0.4013,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EEIL,83.1518,82.9187,84.0841,93.3333,83.0495,79.6622,0.2986,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,BiC,83.1836,83.2844,82.7804,87.3333,83.3089,79.6855,0.2846,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Référence,91.9807,91.8171,92.635,94.3333,85.5248,82.9983,0.7873,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Jamais mis à jour,43.9532,54.9415,0.0,0.0,83.7707,79.8809,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT,4.0404,0.0,24.2424,100.0,50.0745,50.0501,0.0926,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT-Mem,80.9193,83.3,69.0162,97.9167,67.7118,50.8189,0.1468,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EWC,77.5435,78.9836,70.3428,98.3333,72.4219,54.8088,0.3229,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EEIL,81.0526,82.2884,74.8735,92.5,75.7352,52.7848,0.2998,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,BiC,81.0087,82.2871,74.6167,91.25,78.2739,54.4249,0.2335,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Référence,86.306,86.793,83.871,92.0833,81.148,60.8459,0.8808,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Jamais mis à jour,33.2964,39.9556,0.0,0.0,79.3567,57.2864,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT,3.663,0.0,25.641,100.0,49.9897,49.9599,0.1504,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT-Mem,77.584,79.6823,64.9943,95.0,61.8896,50.1582,0.1998,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EWC,73.5161,74.8777,65.3465,99.0,60.9478,49.7487,0.4276,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EEIL,81.7629,81.5935,82.7795,91.3333,71.911,51.3307,0.3453,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,BiC,80.965,80.4428,84.0979,91.6667,72.5953,51.3168,0.2989,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Référence,86.1604,84.8275,94.1581,91.3333,77.9693,58.9801,1.0333,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Jamais mis à jour,25.8692,30.1807,0.0,0.0,74.5711,51.6006,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT,2.8409,0.0,22.7273,100.0,50.0,50.0,0.1553,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT-Mem,68.4341,70.1483,56.4347,98.6667,61.8723,51.3214,0.2039,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EWC,69.1483,70.8237,57.42,98.6667,63.368,52.0566,0.4521,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EEIL,78.5537,79.1141,74.6309,92.6667,67.2115,51.8612,0.3789,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,BiC,74.8634,75.4656,70.648,92.6667,68.6285,52.8941,0.3217,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Référence,87.1522,86.1352,94.2717,96.0,74.2531,55.6858,1.1886,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Jamais mis à jour,20.9405,23.932,0.0,0.0,71.564,54.1225,0.0,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT,0.931,0.0,8.379,100.0,50.0001,50.0001,0.0585,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT-Mem,72.0391,75.142,47.216,99.0654,54.9213,49.7487,0.1183,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EWC,68.3132,71.3771,43.8017,99.0654,58.3821,49.7879,0.2494,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EEIL,76.9526,81.1247,43.5754,36.4486,66.7859,77.1443,0.2458,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,BiC,77.656,76.5223,86.7257,91.5888,68.8358,80.3535,0.172,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Référence,86.912,86.8236,87.619,85.9813,74.0266,89.381,1.2284,50
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Jamais mis à jour,17.9881,20.2366,0.0,0.0,72.0683,81.6841,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT,26.5367,27.8338,22.6455,100.0,63.9029,58.5936,0.065,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT-Mem,85.2768,87.6684,78.1022,100.0,76.4302,51.5229,0.0782,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EWC,85.7853,87.8625,79.5539,100.0,76.2722,49.7487,0.1921,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EEIL,87.8494,89.0201,84.3373,98.1308,82.985,81.6841,0.1467,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,BiC,88.2518,88.3804,87.8661,98.1308,81.986,81.6841,0.133,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Référence,91.3708,90.4376,94.1704,98.1308,85.0699,96.7908,0.6215,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Jamais mis à jour,64.1952,85.5936,0.0,0.0,83.5576,81.6841,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT,8.8044,1.6129,37.5704,100.0,58.4616,58.9749,0.2145,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT-Mem,80.979,82.6754,74.1935,99.6667,71.1539,64.6752,0.2758,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EWC,81.874,83.5137,75.3149,99.6667,72.9254,59.1615,0.5061,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EEIL,83.4609,84.4679,79.4326,93.3333,75.11,74.5394,0.3403,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,BiC,77.9186,82.2819,60.4651,47.6667,78.9386,72.8643,0.3013,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Référence,91.6167,90.8632,94.6309,94.0,84.4389,88.7679,0.6946,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Jamais mis à jour,44.1862,55.2328,0.0,0.0,81.2452,75.7956,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT,4.4768,0.0,26.8607,100.0,51.4513,49.7836,0.1111,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT-Mem,83.4922,85.4243,73.8318,98.75,61.594,60.177,0.1594,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EWC,81.7597,83.527,72.9231,98.75,69.1051,58.1879,0.3178,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EEIL,82.937,84.2282,76.4805,94.1667,70.9677,55.9953,0.2593,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,BiC,81.5118,82.5389,76.3766,89.5833,70.5849,51.1097,0.2278,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Référence,91.8886,93.1569,85.5469,91.25,83.1376,73.9554,0.7848,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Jamais mis à jour,33.497,40.1964,0.0,0.0,79.3855,71.5824,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT,3.9923,0.0,27.946,100.0,50.0017,50.0017,0.2314,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT-Mem,69.9365,71.7061,59.3186,98.6667,62.7997,50.0093,0.3138,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EWC,67.7642,69.0074,60.3046,99.0,66.1626,52.2241,0.579,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EEIL,83.4392,83.0748,85.626,92.3333,67.3185,57.0026,0.4596,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,BiC,81.4696,80.5207,87.1632,91.6667,67.0135,69.4165,0.4114,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Référence,88.1828,87.2867,93.5593,92.0,77.5362,77.1915,1.2766,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Jamais mis à jour,25.986,30.317,0.0,0.0,76.1268,62.5814,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT,3.065,0.0,24.5198,100.0,50.0,50.0,0.2119,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT-Mem,74.9007,76.8557,61.2159,97.3333,52.7902,49.8281,0.2917,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EWC,74.0145,75.8337,61.2802,97.3333,57.8919,50.1582,0.5627,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EEIL,84.519,84.6922,83.3063,85.6667,63.2653,52.9592,0.39,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,BiC,77.8549,78.145,75.8242,92.0,64.4027,54.8995,0.3681,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Référence,89.8412,89.2159,94.2177,92.3333,75.2288,56.1046,1.232,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Jamais mis à jour,20.6388,23.5872,0.0,0.0,73.319,58.8405,0.0,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2095,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT-Mem,73.2665,74.6707,62.0332,99.6667,52.6416,49.8995,0.2919,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EWC,70.0793,71.1804,61.2705,99.6667,65.3835,74.3486,0.5791,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EEIL,78.7654,78.5402,80.5674,94.6667,62.0769,54.4575,0.4999,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,BiC,76.6223,76.1931,80.0558,95.6667,66.1819,56.6397,0.4453,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Référence,83.8598,84.0969,81.9625,94.6667,77.7916,97.292,1.6673,50
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Jamais mis à jour,16.9552,19.0746,0.0,0.0,76.7871,98.1388,0.0,50
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT,22.4349,15.1203,44.3787,100.0,53.1836,49.7487,0.2311,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,FT-Mem,88.6732,87.5332,92.093,99.0,58.1356,49.7487,0.3261,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EWC,90.0488,89.3197,92.236,99.0,58.6524,49.7487,0.6812,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,EEIL,87.7015,85.8172,93.3544,98.3333,63.5545,50.3908,0.5326,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,BiC,88.9559,87.5806,93.0818,98.6667,63.7107,51.1818,0.4753,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Référence,89.1029,86.882,95.7655,98.0,66.8714,55.416,0.8684,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,1,injection,Jamais mis à jour,57.6501,76.8668,0.0,0.0,66.3396,51.3307,0.0,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT,6.8966,0.0,34.4828,100.0,50.0225,49.7487,0.2374,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,FT-Mem,84.3017,85.459,79.6726,97.3333,55.5367,50.0838,0.3397,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EWC,84.0308,84.8168,80.8864,97.3333,57.1603,50.1303,0.6843,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,EEIL,87.6046,87.3629,88.5714,93.0,73.214,95.496,0.5591,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,BiC,87.577,87.109,89.4488,94.6667,72.0851,96.2591,0.5098,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Référence,87.2536,86.4632,90.4153,94.3333,75.0556,97.292,1.0904,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,2,scanning,Jamais mis à jour,40.3888,50.486,0.0,0.0,73.383,93.1044,0.0,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT,4.902,0.0,29.4118,100.0,49.8056,49.7487,0.2344,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,FT-Mem,77.8838,79.0033,72.2861,94.3333,58.9712,51.3773,0.371,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EWC,76.5402,77.7048,70.7169,97.0,58.7899,50.3629,0.7373,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,EEIL,84.8654,84.8431,84.9772,93.3333,67.5625,55.2764,0.64,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,BiC,83.698,83.967,82.3529,93.3333,68.4204,59.9618,0.5486,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Référence,88.122,86.56,95.9322,94.3333,73.0714,76.7541,1.3197,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,3,password,Jamais mis à jour,29.9348,35.9218,0.0,0.0,68.8275,51.5168,0.0,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT,1.5646,0.0,10.9519,100.0,50.0788,50.1212,0.0897,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,FT-Mem,76.9396,81.2471,51.0949,98.1308,56.4881,51.6273,0.2183,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EWC,79.1825,83.3429,54.2199,99.0654,56.4592,49.8792,0.4485,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,EEIL,81.2088,84.8845,59.1549,98.1308,65.9262,70.7259,0.469,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,BiC,79.7719,82.9094,60.9467,96.2617,71.0594,86.9284,0.3603,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Référence,87.2753,89.275,75.2768,95.3271,72.7991,87.5807,1.388,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,4,backdoor,Jamais mis à jour,24.7803,28.9104,0.0,0.0,69.567,79.5186,0.0,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT,3.065,0.0,24.5198,100.0,49.958,50.0026,0.242,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,FT-Mem,81.2077,81.1186,81.8312,95.3333,59.5878,52.7499,0.4347,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EWC,80.2308,80.9269,75.3585,96.3333,55.3609,54.4435,0.8265,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,EEIL,81.2842,80.7084,85.3147,81.3333,66.7387,66.1362,0.7853,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,BiC,79.3884,78.9336,82.5719,81.3333,69.7496,71.7895,0.6101,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Référence,85.1315,84.0018,93.039,91.3333,75.943,86.4973,1.6636,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,5,ddos,Jamais mis à jour,19.0266,21.7447,0.0,0.0,68.3084,61.8184,0.0,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.0,50.0,0.2364,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,FT-Mem,81.1182,81.5783,77.4373,92.6667,54.4162,49.7487,0.4536,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EWC,79.5028,79.9029,76.3021,97.6667,54.3596,49.8325,0.8776,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,EEIL,80.7761,80.3074,84.5258,84.6667,63.552,52.3358,0.8686,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,BiC,78.574,78.1984,81.5789,82.6667,65.7736,63.4469,0.654,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Référence,88.2737,88.178,89.0388,88.0,74.1033,80.7091,1.8666,100
+TON-IoT,0,dos > mitm > injection > scanning > password > backdoor > ddos > xss,6,xss,Jamais mis à jour,15.2969,17.209,0.0,0.0,66.3093,54.0015,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT,13.8302,2.9724,46.4037,100.0,58.4201,53.8526,0.2312,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,FT-Mem,92.2049,93.0757,89.5928,99.0,78.3986,70.831,0.3437,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EWC,92.2877,93.1306,89.759,99.3333,77.5832,71.0125,0.6811,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,EEIL,94.9128,95.0873,94.3894,95.3333,80.4598,75.2047,0.5367,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,BiC,94.1552,94.4292,93.3333,91.0,82.2091,75.0093,0.4685,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Référence,95.5491,95.2459,96.4587,95.3333,85.7077,87.4232,0.7596,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,1,ddos,Jamais mis à jour,59.2709,79.0279,0.0,0.0,74.2011,57.2818,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT,6.456,0.0,32.2798,100.0,53.9172,49.836,0.1479,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,FT-Mem,89.0562,91.2528,80.2698,99.1667,68.9032,54.4947,0.2706,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EWC,91.6273,93.1055,85.7143,98.75,67.9157,56.6525,0.5843,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,EEIL,92.1933,93.2297,88.0478,92.0833,73.1115,55.7742,0.4667,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,BiC,90.99,92.0776,86.6397,89.1667,73.4844,55.8208,0.3996,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Référence,94.103,94.3369,93.1677,93.75,73.3208,56.3093,0.921,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,2,mitm,Jamais mis à jour,42.46,53.075,0.0,0.0,69.2688,54.739,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT,5.4142,0.0,32.4851,100.0,50.0513,50.1097,0.2417,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,FT-Mem,84.8834,86.9448,74.5763,88.0,73.7695,72.9015,0.3752,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EWC,72.2768,73.9985,63.6678,92.0,68.2476,72.4456,0.7302,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,EEIL,86.8526,87.5955,83.1386,83.0,72.9636,74.3719,0.6252,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,BiC,85.208,86.1679,80.4089,78.6667,74.1076,75.0326,0.5543,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Référence,91.406,91.8326,89.2734,86.0,75.0199,78.2151,1.1925,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,3,dos,Jamais mis à jour,29.3385,35.2062,0.0,0.0,70.1136,72.7806,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT,3.9923,0.0,27.946,100.0,49.9539,50.061,0.242,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,FT-Mem,76.0485,76.9799,70.46,97.0,74.4837,86.9719,0.3954,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EWC,77.0747,77.8558,72.3881,97.0,69.6608,72.3013,0.7778,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,EEIL,81.7396,82.5273,77.0138,65.3333,75.1658,89.3076,0.7065,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,BiC,78.5781,80.42,67.5269,52.3333,76.5103,89.6706,0.5811,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Référence,87.5066,87.9336,84.9445,89.3333,75.3183,95.1703,1.4116,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,4,scanning,Jamais mis à jour,22.1271,25.8149,0.0,0.0,73.8918,89.5961,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT,3.065,0.0,24.5198,100.0,50.0,50.0,0.2359,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,FT-Mem,75.6851,76.0878,72.8662,95.3333,67.9162,51.247,0.4228,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EWC,80.3373,80.1406,81.7143,95.3333,66.5574,51.5634,0.8249,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,EEIL,81.4183,80.9513,84.6875,90.3333,69.1647,51.3773,0.7876,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,BiC,80.918,81.8363,74.4898,73.0,73.1498,56.7467,0.5966,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Référence,82.1578,80.5739,93.2455,94.3333,73.4589,56.8584,1.5962,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,5,injection,Jamais mis à jour,17.155,19.6057,0.0,0.0,71.3322,58.1333,0.0,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT,2.4269,0.0,21.842,100.0,50.002,50.0026,0.2374,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,FT-Mem,74.964,75.1617,73.3831,98.3333,67.2306,66.7272,0.4529,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EWC,75.903,76.5355,70.8434,98.0,62.2075,59.3802,0.8727,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,EEIL,84.948,84.8579,85.6688,89.6667,67.0407,64.8706,0.8558,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,BiC,74.926,73.8577,83.4725,83.3333,72.1516,68.593,0.6384,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Référence,83.2594,82.1609,92.0474,90.6667,71.0105,78.6618,1.8451,100
+TON-IoT,1,password > backdoor > ddos > mitm > dos > scanning > injection > xss,6,xss,Jamais mis à jour,13.7916,15.5155,0.0,0.0,69.5659,58.6916,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT,26.5016,20.7002,43.906,99.6667,63.9013,51.7774,0.2379,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,FT-Mem,93.254,94.2574,90.2439,98.6667,76.627,68.3324,0.3353,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EWC,93.7915,94.5084,91.6409,98.6667,78.3671,71.4591,0.6791,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,EEIL,95.1702,95.5275,94.0984,95.6667,82.4369,76.6425,0.5392,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,BiC,93.9927,94.7446,91.7369,90.6667,83.7738,73.7391,0.4715,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Référence,96.0806,95.8853,96.6667,96.6667,87.8001,89.1401,0.9317,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,1,xss,Jamais mis à jour,62.4875,83.3166,0.0,0.0,81.9095,62.5442,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT,9.7197,3.7037,33.7838,100.0,59.5081,61.0949,0.236,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,FT-Mem,84.4671,87.5889,71.9801,96.3333,72.7503,76.2237,0.3361,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EWC,84.2092,87.2396,72.0874,99.0,75.2792,75.0093,0.6907,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,EEIL,88.9938,91.407,79.3413,88.3333,78.9701,77.7871,0.5655,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,BiC,87.4304,90.7236,74.2574,75.0,79.725,78.1593,0.5121,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Référence,90.0665,92.1703,81.6514,89.0,80.8685,73.19,1.2081,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,2,dos,Jamais mis à jour,43.7679,54.7099,0.0,0.0,80.7161,77.1357,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT,4.7619,0.0,28.5714,100.0,50.1241,50.1236,0.2333,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,FT-Mem,85.3051,86.0226,81.7175,98.3333,70.0009,50.9911,0.354,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EWC,83.9662,85.1394,78.1003,98.6667,73.2124,51.582,0.7348,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,EEIL,88.5852,87.9415,91.8033,93.3333,73.3529,51.7309,0.629,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,BiC,84.8389,85.8365,79.8507,71.3333,74.3756,51.9542,0.5557,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Référence,92.6312,91.6926,97.3244,97.0,81.2349,73.7205,1.3928,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,3,injection,Jamais mis à jour,32.3864,38.8637,0.0,0.0,76.0283,57.2771,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT,3.0075,0.0,21.0526,100.0,50.0234,49.9825,0.1465,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,FT-Mem,87.4402,89.4198,75.5627,97.9167,68.3699,55.5358,0.297,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EWC,84.9821,86.321,76.9486,96.6667,71.1038,56.8793,0.636,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,EEIL,87.617,88.5977,81.7326,90.4167,70.8111,57.1934,0.5913,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,BiC,85.5553,86.287,81.165,87.0833,70.7493,57.4842,0.4675,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Référence,89.6919,90.6431,83.9844,89.5833,76.6457,60.7528,1.5332,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,4,mitm,Jamais mis à jour,25.373,29.6018,0.0,0.0,73.3357,56.5071,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT,1.1868,0.0,9.4942,100.0,49.9961,49.9383,0.0882,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,FT-Mem,84.8828,87.8035,64.4377,99.0654,66.1576,73.048,0.2409,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EWC,81.9095,85.2446,58.5635,99.0654,70.2227,77.5096,0.4927,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,EEIL,85.1787,86.9936,72.4739,97.1963,72.1748,80.3796,0.5548,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,BiC,81.6769,84.6269,61.0272,94.3925,71.4554,79.8838,0.4024,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Référence,85.1984,89.3696,56.0,39.2523,75.9279,87.0067,1.628,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,5,backdoor,Jamais mis à jour,21.4325,24.4942,0.0,0.0,73.7045,79.7012,0.0,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT,2.4269,0.0,21.842,100.0,50.002,50.0018,0.2367,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,FT-Mem,81.8333,82.4522,76.8817,95.3333,64.0445,63.7307,0.455,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EWC,84.2081,85.2559,75.8256,95.6667,67.5979,72.8504,0.8829,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,EEIL,85.3653,85.0776,87.6667,87.6667,69.6485,62.9257,0.8657,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,BiC,79.4014,79.2493,80.6175,78.3333,71.6366,70.1005,0.6385,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Référence,86.6851,86.1261,91.1565,89.3333,74.7723,83.8265,1.8678,100
+TON-IoT,2,scanning > password > xss > dos > injection > mitm > backdoor > ddos,6,ddos,Jamais mis à jour,17.4064,19.5822,0.0,0.0,72.8199,67.3739,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT,14.4585,5.6911,40.7609,100.0,60.9936,54.3516,0.2326,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,FT-Mem,82.9716,86.164,73.3945,93.3333,67.104,56.6536,0.3387,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EWC,82.8884,86.0299,73.4641,93.6667,71.0559,63.0839,0.6776,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,EEIL,86.1734,89.1722,77.1772,85.6667,86.1592,78.2245,0.5342,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,BiC,84.4566,88.1311,73.4328,82.0,85.7311,77.0612,0.4696,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Référence,89.2562,91.6197,82.1656,86.0,82.8122,70.7519,0.9294,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,1,dos,Jamais mis à jour,63.3618,84.4824,0.0,0.0,85.0673,74.0089,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT,6.6667,0.0,33.3333,100.0,59.5303,55.9371,0.2377,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,FT-Mem,79.5915,80.5548,75.7381,98.3333,76.7553,77.7824,0.3379,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EWC,79.4281,80.3835,75.6066,98.6667,77.2369,73.9671,0.6853,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,EEIL,84.1569,84.0451,84.6039,94.3333,85.5621,82.7098,0.5562,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,BiC,83.6618,83.5246,84.2105,85.3333,83.5927,80.6765,0.5273,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Référence,88.2637,86.9519,93.5108,93.6667,84.6803,83.7567,1.1959,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,2,ddos,Jamais mis à jour,43.9532,54.9415,0.0,0.0,83.7707,79.8809,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT,4.0404,0.0,24.2424,100.0,49.7835,49.7549,0.1524,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,FT-Mem,79.5068,80.4875,74.6032,97.9167,74.9219,56.8444,0.2823,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EWC,78.1613,78.7378,75.2791,98.3333,74.0136,55.3671,0.5952,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,EEIL,81.595,81.6428,81.3559,90.0,80.7457,58.9382,0.5131,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,BiC,80.9057,81.7413,76.7273,87.9167,79.3179,55.5881,0.4385,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Référence,85.7293,85.8867,84.9421,91.6667,82.0573,63.0909,1.337,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,3,mitm,Jamais mis à jour,33.2964,39.9556,0.0,0.0,79.3567,57.2864,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT,3.663,0.0,25.641,100.0,49.9983,50.0018,0.2409,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,FT-Mem,78.847,79.0793,77.4536,97.3333,67.5156,50.3164,0.3925,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EWC,79.3951,79.0044,81.7391,94.0,65.8413,50.4932,0.7816,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,EEIL,81.0677,80.4902,84.5329,92.0,73.9109,51.1539,0.7107,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,BiC,81.6165,81.1815,84.2266,91.6667,75.0862,52.8197,0.5774,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Référence,87.1558,86.0088,94.0375,92.0,77.3885,62.2743,1.5493,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,4,password,Jamais mis à jour,25.8692,30.1807,0.0,0.0,74.5711,51.6006,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT,2.8409,0.0,22.7273,100.0,50.0,50.0,0.2298,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,FT-Mem,71.663,73.1663,61.1399,98.3333,68.5328,52.0007,0.4177,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EWC,72.6914,74.3866,60.8247,98.3333,64.6756,51.5261,0.8235,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,EEIL,79.8545,79.5104,82.263,89.6667,70.9817,52.8197,0.7941,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,BiC,81.4997,80.9042,85.6683,88.6667,71.4668,53.8526,0.5974,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Référence,89.5081,88.7952,94.4984,97.3333,72.3495,53.5827,1.768,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,5,injection,Jamais mis à jour,20.9405,23.932,0.0,0.0,71.564,54.1225,0.0,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT,0.931,0.0,8.379,100.0,49.9966,50.0,0.0855,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,FT-Mem,77.4376,79.5821,60.2817,100.0,63.0358,50.8837,0.2719,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EWC,75.9369,79.1195,50.4762,99.0654,59.3475,50.4141,0.5516,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,EEIL,75.4989,79.6108,42.6036,33.6449,69.432,74.6396,0.6485,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,BiC,76.4305,81.4389,36.3636,24.2991,70.8838,80.4318,0.4087,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Référence,83.7113,88.8832,42.3358,27.1028,73.2828,87.9981,1.8678,100
+TON-IoT,3,scanning > xss > dos > ddos > mitm > password > injection > backdoor,6,backdoor,Jamais mis à jour,17.9881,20.2366,0.0,0.0,72.0683,81.6841,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT,26.5367,27.8338,22.6455,100.0,63.9029,58.5936,0.086,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,FT-Mem,87.8589,88.3818,86.2903,100.0,75.1547,49.7487,0.1501,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EWC,87.8208,88.2145,86.6397,100.0,74.5664,49.7487,0.3602,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,EEIL,89.0805,88.802,89.916,100.0,83.4944,90.242,0.3283,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,BiC,88.5276,88.345,89.0756,99.0654,82.9811,83.954,0.2787,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Référence,91.396,90.1576,95.1111,100.0,85.3858,97.8605,0.7815,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,1,backdoor,Jamais mis à jour,64.1952,85.5936,0.0,0.0,83.5576,81.6841,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT,7.4673,0.0,37.3367,100.0,60.3479,58.794,0.2395,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,FT-Mem,84.5545,85.7066,79.9462,99.0,70.8074,57.0305,0.3395,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EWC,84.5958,85.7312,80.0539,99.0,70.5066,65.5779,0.6994,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,EEIL,85.8709,86.062,85.1064,86.6667,79.0883,72.8271,0.557,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,BiC,85.9756,85.7808,86.755,87.3333,80.1612,75.5072,0.5172,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Référence,89.8606,88.4584,95.4693,98.3333,84.7161,89.0471,0.9996,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,2,xss,Jamais mis à jour,44.1862,55.2328,0.0,0.0,81.2452,75.7956,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT,4.4768,0.0,26.8607,100.0,51.9633,50.6196,0.1518,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,FT-Mem,84.1948,85.7551,76.3934,97.0833,73.2524,59.2755,0.2761,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EWC,85.092,86.5328,77.8878,98.3333,69.2652,56.5827,0.6077,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,EEIL,85.2422,86.6263,78.3217,93.3333,73.5703,58.9091,0.5229,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,BiC,83.9761,85.5769,75.9717,89.5833,75.0333,54.3551,0.4342,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Référence,89.0191,89.4949,86.6397,89.1667,82.2892,73.0481,1.1596,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,3,mitm,Jamais mis à jour,33.497,40.1964,0.0,0.0,79.3855,71.5824,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT,3.9923,0.0,27.946,100.0,50.0068,50.0072,0.2386,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,FT-Mem,83.0441,83.2485,81.8182,93.0,63.4133,49.8278,0.3982,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EWC,84.9691,86.2498,77.2853,93.0,64.0241,49.8418,0.7798,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,EEIL,85.1307,84.7556,87.3817,92.3333,67.5639,52.024,0.7085,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,BiC,86.1344,85.8341,87.9365,92.3333,72.1602,66.4247,0.5742,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Référence,90.4765,89.8026,94.5205,92.0,76.2387,71.6639,1.4302,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,4,password,Jamais mis à jour,25.986,30.317,0.0,0.0,76.1268,62.5814,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT,3.065,0.0,24.5198,100.0,50.0043,50.0043,0.2439,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,FT-Mem,77.8683,79.3796,67.2897,96.0,55.9816,50.571,0.4377,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EWC,80.7891,82.5132,68.7204,96.6667,54.8463,50.3655,0.8337,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,EEIL,85.6306,85.7703,84.6527,87.3333,63.9017,53.941,0.786,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,BiC,81.0139,82.147,73.0823,87.3333,70.7888,60.7389,0.6123,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Référence,89.5561,88.7535,95.1747,95.3333,75.3762,62.9537,1.6529,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,5,injection,Jamais mis à jour,20.6388,23.5872,0.0,0.0,73.319,58.8405,0.0,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT,2.4269,0.0,21.842,100.0,50.0066,50.0587,0.2439,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,FT-Mem,80.0829,80.419,77.3936,97.0,54.3749,50.5605,0.4647,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EWC,77.1897,77.5897,73.9899,97.6667,55.722,50.0349,0.8825,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,EEIL,81.0757,81.1402,80.5594,96.0,61.2928,54.1364,0.8673,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,BiC,78.0559,78.7611,72.4138,63.0,73.6014,92.9276,0.6634,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Référence,86.081,86.2596,84.6527,87.3333,79.1068,97.078,1.9505,100
+TON-IoT,4,ddos > dos > backdoor > xss > mitm > password > injection > scanning,6,scanning,Jamais mis à jour,16.9552,19.0746,0.0,0.0,76.7871,98.1388,0.0,100

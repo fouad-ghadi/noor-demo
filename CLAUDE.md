@@ -100,6 +100,12 @@ Pistes pour la suite (à valider avec Fouad) :
 3. Ajouter des tests automatisés (pytest pour les services, Playwright pour les parcours clés).
 4. Polir l'interface (mode sombre éventuel, tests visuels Playwright).
 
+## Projet scientifique (sans lien avec le CRM)
+
+- `rapport/` : rapport LaTeX du groupe 39 sur l'oubli en détection d'intrusions (version sans noms : dépôt public).
+- `simulation/` : les quatre méthodes du rapport (FT, EWC, EEIL, BiC) en Python, et `simulateur.html`,
+  page autonome générée par `page/construire.py` (ne pas la modifier à la main). Voir `simulation/README.md`.
+
 ## Travail sur l'interface : Impeccable
 
 Le plugin Claude Code **Impeccable** (design) est installé ; `PRODUCT.md` (fiche produit) est rempli,

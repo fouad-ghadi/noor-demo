@@ -1,0 +1,4 @@
+# Les jeux de données sont téléchargés par le script, jamais versionnés
+donnees/
+__pycache__/
+.venv/

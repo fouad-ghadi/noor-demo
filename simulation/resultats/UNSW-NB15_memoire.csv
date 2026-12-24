@@ -1,0 +1,1051 @@
+jeu,graine,ordre,etape,nouvelle,methode,f1,f1_anciennes,f1_nouvelle,rappel_nouvelle,pauc,pauc_nouvelle,duree,memoire
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT,10.0,0.0,40.0,100.0,59.1957,67.3041,0.2311,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT-Mem,30.8547,25.9189,45.6621,100.0,64.2859,74.4323,0.2319,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EWC,30.9275,26.0044,45.6969,100.0,63.999,72.5851,0.5228,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EEIL,39.1353,35.9466,48.7013,100.0,67.5119,77.145,0.3144,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,BiC,61.7074,65.6099,50.0,68.6667,68.8179,78.8852,0.377,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Référence,75.6588,77.8015,69.2308,66.0,74.4773,85.2782,0.9351,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Jamais mis à jour,57.6931,76.9242,0.0,0.0,71.6794,80.6533,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT,6.6667,0.0,33.3333,100.0,50.7165,49.8046,0.2296,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT-Mem,31.9892,29.7755,40.8441,100.0,61.7835,72.5247,0.2329,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EWC,35.1672,33.3433,42.4628,100.0,56.0383,62.158,0.5429,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EEIL,34.742,33.0612,41.4651,100.0,62.8804,62.7117,0.3129,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,BiC,58.7881,58.4796,60.0219,91.3333,67.4902,65.8943,0.3881,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Référence,74.6515,72.8144,82.0,82.0,74.6929,81.4163,1.1776,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Jamais mis à jour,41.5018,51.8772,0.0,0.0,70.2401,65.9222,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT,4.7619,0.0,28.5714,100.0,50.043,50.1539,0.2289,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT-Mem,27.0994,25.6465,34.3643,100.0,61.9859,84.4779,0.2564,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EWC,26.5928,25.0543,34.2857,100.0,61.8975,80.9045,0.5701,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EEIL,35.7212,35.313,37.7622,99.0,67.5172,84.8223,0.3473,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,BiC,58.8721,57.6762,64.8515,87.3333,65.496,56.1977,0.3915,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Référence,75.4409,72.5728,89.781,82.0,79.9228,96.8733,1.3924,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Jamais mis à jour,31.4908,37.789,0.0,0.0,67.5098,56.5885,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT,3.5714,0.0,25.0,100.0,50.0027,50.0124,0.2357,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT-Mem,52.2357,53.5616,44.2804,100.0,60.5121,77.2869,0.2524,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EWC,52.6013,53.8831,44.9102,100.0,57.9875,71.0404,0.5433,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EEIL,48.7095,49.0892,46.4314,98.6667,62.0549,77.2008,0.3227,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,BiC,62.8892,62.5085,65.1736,97.0,69.2498,82.896,0.3988,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Référence,71.8578,71.637,73.183,97.3333,79.4505,81.6769,1.653,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Jamais mis à jour,24.9865,29.1509,0.0,0.0,69.3964,78.8293,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT,2.7778,0.0,22.2222,100.0,50.0003,50.0003,0.2361,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT-Mem,36.6877,37.4622,31.2663,100.0,56.9684,59.6594,0.2417,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EWC,34.3338,34.8339,30.8325,100.0,61.5305,70.71,0.5302,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EEIL,34.7269,35.3654,30.2572,100.0,61.1779,73.311,0.3232,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,BiC,53.3768,60.7492,1.7699,1.0,70.8616,86.1809,0.3912,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Référence,66.0416,67.8933,53.0795,79.0,77.4893,83.5753,1.8701,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Jamais mis à jour,20.8835,23.8668,0.0,0.0,71.5947,84.785,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,49.9999,50.0,0.173,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT-Mem,39.2668,39.9145,34.0852,100.0,54.973,62.3855,0.182,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EWC,37.925,38.689,31.8129,100.0,56.8734,65.7078,0.4733,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EEIL,42.236,42.2807,41.8784,100.0,67.0818,68.634,0.3008,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,BiC,49.3206,48.1292,58.8517,90.4412,69.0767,57.7031,0.3726,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Référence,66.9814,65.1454,81.6697,82.7206,80.5661,72.914,2.3483,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Jamais mis à jour,17.6823,19.8926,0.0,0.0,70.3549,60.7823,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT,10.0,0.0,40.0,100.0,67.3956,52.8848,0.2756,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT-Mem,59.9593,60.1044,59.5238,100.0,94.6088,93.7372,0.2774,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EWC,59.5443,59.6685,59.1716,100.0,94.5406,93.7651,0.6219,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EEIL,60.1928,60.3367,59.761,100.0,91.3115,90.0707,0.3711,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,BiC,72.0901,86.3311,29.3671,19.3333,92.1955,88.6842,0.4456,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Référence,78.5547,84.1559,61.7512,67.0,94.2087,92.9555,1.0571,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Jamais mis à jour,63.6566,84.8754,0.0,0.0,91.2215,87.3162,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT,6.6667,0.0,33.3333,100.0,50.9339,50.3934,0.2796,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT-Mem,44.075,43.824,45.0789,100.0,69.7853,52.2753,0.2809,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EWC,45.3408,45.3124,45.4545,100.0,71.7662,52.1962,0.613,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EEIL,45.0387,44.8829,45.6621,100.0,79.8064,54.4854,0.3664,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,BiC,61.5389,60.6175,65.2246,65.3333,81.1441,53.2198,0.467,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Référence,76.9371,74.9254,84.984,88.6667,83.3473,53.713,1.3208,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Jamais mis à jour,44.1608,55.201,0.0,0.0,81.7095,53.1733,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT,4.7619,0.0,28.5714,100.0,49.9661,49.9199,0.275,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT-Mem,34.0265,33.6159,36.0794,100.0,63.6702,56.8677,0.31,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EWC,34.5164,34.1513,36.3416,100.0,69.7432,58.9289,0.6641,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EEIL,34.872,34.5537,36.4634,99.6667,76.4275,69.1606,0.3949,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,BiC,51.3471,56.7517,24.3243,18.0,79.0862,70.6309,0.4506,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Référence,72.9577,74.4926,65.283,57.6667,81.6788,82.5237,1.6383,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Jamais mis à jour,32.51,39.012,0.0,0.0,80.4113,75.2187,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT,3.5714,0.0,25.0,100.0,49.9404,49.9422,0.28,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT-Mem,29.4376,29.0724,31.6289,100.0,70.6371,69.5328,0.3108,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EWC,29.826,29.5886,31.25,100.0,62.7055,51.7588,0.6575,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EEIL,32.8042,32.8603,32.4675,100.0,75.9345,70.2401,0.4214,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,BiC,39.9332,46.5887,0.0,0.0,75.3133,59.9386,0.4539,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Référence,72.9323,70.7018,86.3158,82.0,83.5706,84.0313,1.8729,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Jamais mis à jour,24.9757,29.1384,0.0,0.0,77.2272,61.3065,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT,2.7778,0.0,22.2222,100.0,50.0,50.0,0.2785,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT-Mem,23.8105,23.4542,26.3043,100.0,59.0665,56.4954,0.3157,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EWC,24.6635,24.3841,26.6193,100.0,60.3295,54.5408,0.5885,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EEIL,25.6708,25.4847,26.9734,99.6667,73.632,63.3538,0.2865,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,BiC,34.7756,35.2657,31.3445,65.6667,73.7417,61.8556,0.31,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Référence,66.745,67.1624,63.8231,67.3333,80.963,84.7199,1.9727,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Jamais mis à jour,19.9383,22.7867,0.0,0.0,76.5441,72.4456,0.0,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.2082,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT-Mem,39.0235,38.9988,39.2213,100.0,61.4683,49.8822,0.2118,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EWC,41.7739,42.0823,39.3064,100.0,55.403,49.8634,0.5224,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EEIL,39.5687,39.5621,39.6213,100.0,68.5618,67.3357,0.3024,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,BiC,38.232,36.1198,55.1295,97.7941,71.4989,51.1857,0.3775,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Référence,68.0393,66.3715,81.382,77.9412,82.4034,79.7189,2.3792,5
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Jamais mis à jour,16.5054,18.5686,0.0,0.0,73.9046,53.5258,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT,15.1624,7.3195,38.6913,100.0,68.3096,53.7208,0.1992,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT-Mem,71.3914,73.98,63.6257,100.0,73.4657,54.6035,0.2009,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EWC,70.8369,73.4129,63.109,100.0,79.872,66.1759,0.5036,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EEIL,75.5713,78.3195,67.3267,100.0,81.9834,66.3093,0.2729,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,BiC,85.118,87.6314,77.5777,87.1324,82.5196,64.9801,0.359,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Référence,91.641,92.2687,89.7579,88.6029,90.2033,83.0751,1.0135,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Jamais mis à jour,61.7867,82.3823,0.0,0.0,84.3477,66.725,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT,6.772,0.0,33.86,100.0,51.8229,51.7781,0.2779,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT-Mem,42.3428,41.7344,44.7761,100.0,74.3074,76.689,0.2744,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EWC,42.8165,42.2679,45.0113,100.0,66.3419,56.9793,0.608,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EEIL,44.586,44.2471,45.9418,100.0,74.9697,73.0551,0.3747,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,BiC,54.7074,59.4762,35.6322,51.6667,80.01,71.273,0.451,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Référence,83.605,85.6882,75.2722,80.6667,88.0922,81.2302,1.2783,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Jamais mis à jour,43.6095,54.5118,0.0,0.0,82.3325,76.475,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT,4.8263,0.0,28.9575,100.0,50.2948,50.2171,0.2784,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT-Mem,38.6373,38.8252,37.6977,99.3333,66.2744,57.0119,0.3124,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EWC,34.7862,34.3315,37.0599,100.0,63.9312,62.9862,0.6497,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EEIL,40.5873,41.043,38.3088,99.6667,68.6821,65.9129,0.4013,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,BiC,47.4594,48.8123,40.6948,54.6667,75.8473,60.4876,0.448,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Référence,77.7086,81.1501,60.501,52.3333,85.571,83.0914,1.569,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Jamais mis à jour,32.4632,38.9558,0.0,0.0,79.8509,70.1563,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT,3.6136,0.0,25.2951,100.0,50.078,49.9849,0.2799,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT-Mem,39.0119,39.5473,35.7995,100.0,59.8018,52.8429,0.3051,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EWC,34.1199,34.1918,33.6889,100.0,56.7557,51.0609,0.6559,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EEIL,42.8957,43.4314,39.6815,99.6667,59.387,52.1438,0.4246,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,BiC,42.2929,43.433,35.4521,66.0,72.3977,56.3,0.4541,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Référence,74.7011,75.3078,71.0611,73.6667,82.6808,57.2306,1.8813,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Jamais mis à jour,24.4404,28.5138,0.0,0.0,75.9063,56.5513,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT,2.8069,0.0,22.4551,100.0,50.0016,50.0035,0.2787,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT-Mem,48.9799,49.8721,42.735,100.0,64.0059,67.4158,0.2809,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EWC,49.0824,50.058,42.2535,100.0,60.1605,56.2209,0.6076,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EEIL,50.4935,51.3388,44.5765,100.0,55.9392,60.8878,0.3833,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,BiC,41.1686,38.9693,56.5637,97.6667,73.4596,84.357,0.4549,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Référence,72.1025,72.5321,69.0955,91.6667,82.6392,85.2596,2.1035,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Jamais mis à jour,19.5553,22.349,0.0,0.0,76.8995,82.7657,0.0,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2708,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT-Mem,34.054,34.7699,28.3262,99.0,61.7776,67.1266,0.2657,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EWC,28.5786,28.8896,26.0908,99.6667,60.3219,61.6695,0.6133,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EEIL,40.0409,41.1626,31.0669,99.0,58.4876,64.0704,0.3728,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,BiC,36.6295,40.1929,8.1218,8.0,75.3863,92.895,0.4601,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Référence,65.7938,68.4227,44.7619,47.0,84.1241,95.1238,2.3492,5
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Jamais mis à jour,16.324,18.3645,0.0,0.0,79.022,93.6814,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT,10.5352,0.4415,40.8163,100.0,54.7527,54.6994,0.2761,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT-Mem,23.7361,17.0389,43.8276,100.0,58.0919,55.8068,0.278,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EWC,23.8362,17.1617,43.8596,100.0,57.314,57.3423,0.6058,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EEIL,29.2366,23.6916,45.8716,100.0,64.2149,73.0458,0.3765,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,BiC,63.5661,76.0591,26.087,21.0,76.6064,68.8908,0.4479,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Référence,85.9089,87.4952,81.1502,84.6667,64.3878,70.7473,1.0033,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Jamais mis à jour,60.7387,80.9849,0.0,0.0,77.9863,69.7097,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT,6.772,0.0,33.86,100.0,50.1081,50.0003,0.276,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT-Mem,33.4835,31.5522,41.2088,100.0,60.163,60.9296,0.2785,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EWC,30.1336,27.4421,40.8998,100.0,67.2924,78.727,0.6174,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EEIL,36.3152,35.1411,41.0116,100.0,67.1066,85.0223,0.3707,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,BiC,46.0684,57.5856,0.0,0.0,81.4726,89.5403,0.4486,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Référence,81.1807,82.1102,77.4629,95.6667,80.5912,90.2475,1.2455,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Jamais mis à jour,44.1709,55.2137,0.0,0.0,81.0367,89.9032,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9662,49.9557,0.2782,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT-Mem,17.4155,14.668,31.1526,100.0,54.4105,52.9081,0.315,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EWC,14.4602,11.2172,30.6748,100.0,54.7708,53.7595,0.6467,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EEIL,21.0409,18.9131,31.68,99.0,58.6417,52.7499,0.4015,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,BiC,36.427,37.1185,32.9694,50.3333,76.513,56.8398,0.457,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Référence,76.7413,77.0812,75.0413,75.6667,75.6064,54.9972,1.5214,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Jamais mis à jour,32.3325,38.799,0.0,0.0,76.0673,56.6536,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9736,50.023,0.2715,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT-Mem,18.7573,17.1329,28.5033,99.6667,58.6179,51.8425,0.3114,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EWC,20.1054,18.7035,28.5171,100.0,58.0145,50.4374,0.6522,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EEIL,26.6531,25.9684,30.7613,99.6667,61.2297,80.402,0.4005,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,BiC,41.5973,38.344,61.1174,89.3333,72.2874,53.8061,0.4508,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Référence,77.656,75.7125,89.317,85.0,80.7871,95.4216,1.7881,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Jamais mis à jour,25.3421,29.5658,0.0,0.0,72.2339,53.4245,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT,2.8069,0.0,22.4551,100.0,49.9999,49.9992,0.2749,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT-Mem,25.2604,25.0139,26.9856,99.6667,51.8786,52.859,0.301,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EWC,25.0939,24.8212,27.0027,100.0,53.3729,53.9016,0.6518,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EEIL,26.6455,26.6029,26.9439,99.3333,53.9071,54.4646,0.4069,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,BiC,40.6804,41.3331,36.1111,47.6667,69.4721,57.8541,0.4963,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Référence,72.8924,74.1627,64.0,61.3333,73.5351,77.2613,2.0676,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Jamais mis à jour,20.5052,23.4345,0.0,0.0,70.2327,58.4124,0.0,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2687,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT-Mem,39.2327,39.7789,34.8635,100.0,51.9336,51.6764,0.2735,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EWC,39.1287,39.7536,34.1297,100.0,55.4687,51.8462,0.622,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EEIL,36.9854,37.2658,34.7423,100.0,57.099,63.7208,0.3806,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,BiC,44.6339,43.807,51.2488,92.3333,71.2635,82.1515,0.4681,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Référence,66.6122,68.2582,53.4442,75.0,71.8725,68.1184,2.3541,5
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Jamais mis à jour,17.2059,19.3567,0.0,0.0,71.9532,83.8358,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT,10.0,0.0,40.0,100.0,51.5417,50.3071,0.272,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT-Mem,35.2169,31.2203,47.2069,100.0,76.2935,77.4474,0.2719,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EWC,37.3743,33.7939,48.1155,100.0,78.6851,79.946,0.6054,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EEIL,38.9793,35.8059,48.4996,99.6667,83.6963,84.1848,0.3661,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,BiC,64.7201,75.0114,33.8462,25.6667,85.2084,83.3147,0.4423,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Référence,69.8038,72.694,61.1331,77.3333,87.4977,85.4644,1.049,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Jamais mis à jour,55.5209,74.0279,0.0,0.0,84.3818,82.198,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT,6.2385,0.0,31.1927,100.0,51.8917,54.0294,0.2079,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT-Mem,48.3241,46.0743,57.3235,100.0,72.3196,58.8783,0.2066,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EWC,48.9536,45.7022,61.959,100.0,75.19,73.3194,0.5027,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EEIL,54.3288,50.8684,68.1704,100.0,79.2359,77.1221,0.2765,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,BiC,52.6637,50.4276,61.6082,100.0,58.642,75.9315,0.3588,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Référence,71.9605,67.2312,90.8778,97.0588,84.8193,82.3156,1.2558,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Jamais mis à jour,39.665,49.5812,0.0,0.0,80.1863,66.3042,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,50.0428,49.9889,0.2781,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT-Mem,22.0543,19.8645,33.0033,100.0,62.0081,52.7824,0.307,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EWC,23.4869,21.4803,33.5196,100.0,62.4424,52.8988,0.6416,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EEIL,28.3583,26.9739,35.2802,99.6667,71.123,53.8666,0.3975,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,BiC,33.8023,39.4989,5.3191,6.6667,56.1885,51.2889,0.4569,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Référence,71.8998,70.2798,80.0,83.3333,78.5271,54.6157,1.4831,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Jamais mis à jour,28.6246,34.3496,0.0,0.0,74.8573,54.0387,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9935,50.0031,0.279,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT-Mem,18.8182,17.1119,29.0557,100.0,71.2681,85.5528,0.3212,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EWC,17.4525,15.5834,28.6673,99.6667,66.2502,59.2825,0.6523,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EEIL,34.7005,34.5495,35.6065,98.3333,62.7124,69.8737,0.4006,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,BiC,37.8241,32.9337,67.1664,74.6667,55.5764,50.9189,0.4544,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Référence,73.243,70.5885,89.1697,82.3333,81.2566,95.4029,1.7627,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Jamais mis à jour,21.9763,25.6391,0.0,0.0,71.5801,55.4997,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.2673,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT-Mem,26.4485,26.3537,27.1125,100.0,60.204,66.4824,0.2966,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EWC,26.0203,25.8236,27.3973,100.0,64.6843,62.0882,0.644,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EEIL,31.0354,31.3814,28.6129,98.6667,56.6243,58.7437,0.4099,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,BiC,31.8702,35.9174,3.5398,2.0,55.1921,54.4249,0.4843,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Référence,70.3033,71.0233,65.2632,62.0,79.8845,81.3419,2.0392,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Jamais mis à jour,17.6658,20.1895,0.0,0.0,72.5407,78.2151,0.0,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2748,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT-Mem,30.9024,31.4146,26.8041,99.6667,58.0322,62.1999,0.3053,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EWC,28.4021,28.5469,27.2437,99.6667,64.3365,74.6138,0.6484,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EEIL,33.2635,33.5543,30.9364,99.6667,57.9322,62.593,0.4132,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,BiC,28.5406,29.9115,17.5739,37.6667,55.6357,64.0634,0.466,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Référence,68.1968,67.4707,74.0061,80.6667,80.4267,87.5582,1.7692,5
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Jamais mis à jour,14.4262,16.2295,0.0,0.0,72.6134,73.1156,0.0,5
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT,10.0,0.0,40.0,100.0,59.1957,67.3041,0.2006,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT-Mem,39.3314,36.1565,48.8562,99.6667,65.4523,73.3808,0.221,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EWC,45.2832,43.0571,51.9616,99.3333,69.7376,78.4106,0.4622,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EEIL,48.941,47.2284,54.0788,98.3333,68.6488,79.1736,0.3,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,BiC,63.8089,66.4833,55.7856,76.3333,69.7779,79.3412,0.3197,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Référence,76.2537,78.4981,69.5205,67.6667,74.7131,86.2833,0.8225,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Jamais mis à jour,57.6931,76.9242,0.0,0.0,71.6794,80.6533,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT,6.6667,0.0,33.3333,100.0,50.3546,49.8046,0.2077,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT-Mem,47.3671,46.7917,49.6689,100.0,61.1739,76.3028,0.2194,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EWC,47.6948,47.3033,49.2611,100.0,55.3601,57.4772,0.4741,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EEIL,49.8065,49.1576,52.4017,100.0,67.5496,67.4344,0.3066,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,BiC,58.6445,57.5308,63.0992,94.3333,69.5794,69.5701,0.3384,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Référence,74.2424,72.5009,81.2081,80.6667,74.2323,78.1872,0.8967,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Jamais mis à jour,41.5018,51.8772,0.0,0.0,70.2401,65.9222,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT,4.7619,0.0,28.5714,100.0,49.911,49.8469,0.1829,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT-Mem,42.0487,42.4529,40.0274,97.3333,65.6067,86.3903,0.1874,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EWC,40.7677,41.0441,39.3858,98.3333,65.1359,86.1344,0.4737,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EEIL,47.4991,47.8761,45.614,95.3333,61.8965,60.3946,0.3244,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,BiC,58.5726,58.233,60.2709,89.0,67.8187,59.5012,0.2883,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Référence,75.4415,72.6216,89.5413,81.3333,79.3914,96.9384,1.2288,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Jamais mis à jour,31.4908,37.789,0.0,0.0,67.5098,56.5885,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT,3.5714,0.0,25.0,100.0,50.0009,50.0044,0.1928,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT-Mem,57.1783,58.1234,51.5073,99.6667,60.5008,74.893,0.2169,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EWC,58.512,59.4066,53.1444,100.0,57.0864,61.4275,0.4299,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EEIL,57.9266,58.1892,56.3515,98.3333,59.1714,69.6848,0.2922,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,BiC,62.6777,62.3652,64.5527,95.0,68.289,82.7936,0.3252,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Référence,72.7748,72.9056,71.9899,94.6667,79.1566,77.4055,1.3104,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Jamais mis à jour,24.9865,29.1509,0.0,0.0,69.3964,78.8293,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT,2.7778,0.0,22.2222,100.0,50.0001,50.0001,0.1792,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT-Mem,39.4514,40.4267,32.6241,99.6667,53.4661,53.3537,0.1953,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EWC,40.3793,41.5573,32.1333,99.6667,53.2849,52.4381,0.4111,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EEIL,41.5428,42.5922,34.1969,99.0,59.3835,67.8392,0.2912,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,BiC,54.644,55.8221,46.3972,88.0,71.9962,90.5918,0.3166,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Référence,67.108,70.4756,43.5352,44.3333,81.7567,90.3313,1.4889,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Jamais mis à jour,20.8835,23.8668,0.0,0.0,71.5947,84.785,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.159,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT-Mem,44.1551,44.1007,44.5902,100.0,53.0446,59.0125,0.1869,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EWC,46.8726,47.0307,45.6081,99.2647,53.8362,62.3751,0.3803,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EEIL,47.4556,46.889,51.9884,98.5294,59.4869,53.9851,0.2377,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,BiC,50.7156,49.5397,60.1227,90.0735,69.275,54.5009,0.2642,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Référence,67.0674,65.5812,78.9572,77.9412,81.7248,77.9638,1.628,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Jamais mis à jour,17.6823,19.8926,0.0,0.0,70.3549,60.7823,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT,10.0,0.0,40.0,100.0,67.3956,52.8848,0.2025,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT-Mem,66.0787,67.4224,62.0476,100.0,93.9016,90.9641,0.2032,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EWC,64.1018,65.0817,61.1621,100.0,93.717,90.536,0.4089,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EEIL,71.5259,73.8228,64.6355,99.0,92.0249,89.7543,0.2438,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,BiC,72.0187,85.9653,30.179,19.6667,91.1657,87.065,0.2639,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Référence,76.7739,87.346,45.0575,32.6667,94.432,94.1094,0.6221,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Jamais mis à jour,63.6566,84.8754,0.0,0.0,91.2215,87.3162,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT,6.6667,0.0,33.3333,100.0,56.2186,50.335,0.2108,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT-Mem,50.0103,50.704,47.2354,99.6667,72.8887,52.0426,0.2124,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EWC,52.9271,54.0143,48.5784,99.6667,70.6612,52.7731,0.4919,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EEIL,53.9996,55.1451,49.4176,99.0,79.3144,54.5784,0.3077,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,BiC,61.0271,60.6783,62.422,83.3333,80.0577,52.8848,0.3025,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Référence,76.4222,74.2007,85.3081,90.0,82.5958,53.6758,1.0249,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Jamais mis à jour,44.1608,55.201,0.0,0.0,81.7095,53.1733,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT,4.7619,0.0,28.5714,100.0,49.8841,49.8505,0.2165,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT-Mem,35.4075,35.1426,36.7322,99.6667,70.4774,64.5775,0.2434,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EWC,35.4194,35.1367,36.8324,100.0,67.9416,57.7192,0.5058,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EEIL,40.486,40.9038,38.3969,99.0,77.6075,70.7752,0.3288,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,BiC,53.9533,57.362,36.9099,57.3333,78.794,71.2823,0.3579,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Référence,71.4673,73.2259,62.6747,52.3333,83.0597,83.9103,0.9583,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Jamais mis à jour,32.51,39.012,0.0,0.0,80.4113,75.2187,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT,3.5714,0.0,25.0,100.0,50.0,50.0,0.1714,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT-Mem,39.4001,40.1562,34.8635,100.0,68.382,60.4411,0.1779,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EWC,39.3975,40.078,35.3149,100.0,59.8416,50.8654,0.5373,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EEIL,42.4269,43.5101,35.9281,100.0,69.8407,58.8824,0.2613,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,BiC,44.668,51.1681,5.668,4.6667,74.2757,58.5706,0.2871,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Référence,72.3564,70.0802,86.014,82.0,80.005,79.7785,1.0878,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Jamais mis à jour,24.9757,29.1384,0.0,0.0,77.2272,61.3065,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT,2.7778,0.0,22.2222,100.0,50.0,50.0,0.1554,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT-Mem,27.8652,27.8978,27.637,100.0,64.4512,58.2054,0.1739,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EWC,27.4447,27.4418,27.4654,99.3333,54.3054,51.7323,0.3684,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EEIL,33.5773,34.1172,29.798,98.3333,63.5908,55.9918,0.355,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,BiC,37.7657,42.8144,2.4242,2.0,71.9111,58.7288,0.2812,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Référence,68.1801,69.0862,61.8375,58.3333,82.4652,86.8323,1.2757,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Jamais mis à jour,19.9383,22.7867,0.0,0.0,76.5441,72.4456,0.0,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.1297,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT-Mem,45.7514,45.9687,44.0129,100.0,55.8977,49.8675,0.1529,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EWC,41.1769,41.0892,41.8784,100.0,53.1396,51.1833,0.386,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EEIL,44.4523,44.0907,47.3455,100.0,59.5846,57.2567,0.2176,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,BiC,46.8137,44.8393,62.6087,92.6471,71.2982,56.4202,0.2621,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Référence,67.1065,65.3113,81.4685,85.6618,82.7917,78.8362,1.4861,10
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Jamais mis à jour,16.5054,18.5686,0.0,0.0,73.9046,53.5258,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT,15.1624,7.3195,38.6913,100.0,68.3096,53.7208,0.1373,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT-Mem,74.0258,76.6411,66.18,100.0,83.8963,68.244,0.1588,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EWC,74.0441,76.7189,66.0194,100.0,83.5489,67.2228,0.4169,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EEIL,81.444,84.0258,73.6986,98.8971,83.9619,67.7924,0.2585,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,BiC,82.4772,87.9369,66.0981,56.9853,84.0372,66.3965,0.2402,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Référence,92.2501,92.7747,90.6764,91.1765,89.0043,84.1887,0.5999,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Jamais mis à jour,61.7867,82.3823,0.0,0.0,84.3477,66.725,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT,6.772,0.0,33.86,100.0,51.8466,51.6542,0.2115,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT-Mem,44.1186,43.6835,45.8589,99.6667,76.0868,76.9542,0.1883,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EWC,45.161,44.8413,46.4396,100.0,76.094,75.684,0.3905,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EEIL,51.1783,51.8872,48.3428,99.6667,78.2985,75.5304,0.3256,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,BiC,56.5667,61.3633,37.3806,45.6667,82.0967,76.4657,0.364,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Référence,84.4401,86.6776,75.4902,77.0,88.147,84.1243,0.7738,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Jamais mis à jour,43.6095,54.5118,0.0,0.0,82.3325,76.475,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT,4.8263,0.0,28.9575,100.0,50.5948,50.596,0.1633,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT-Mem,52.1944,53.8132,44.1003,99.6667,67.1772,54.3039,0.1793,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EWC,50.9672,52.5128,43.2393,99.6667,69.7878,58.7242,0.3824,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EEIL,53.5633,55.093,45.9144,98.3333,75.8672,73.8228,0.2729,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,BiC,46.1835,52.9521,12.3404,9.6667,77.2602,64.9544,0.2819,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Référence,77.9534,81.6156,59.6421,50.0,88.2489,85.4364,0.9402,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Jamais mis à jour,32.4632,38.9558,0.0,0.0,79.8509,70.1563,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT,3.6136,0.0,25.2951,100.0,50.1238,50.119,0.1666,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT-Mem,42.3879,43.3288,36.7422,100.0,59.6636,52.4335,0.1828,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EWC,43.0611,44.1292,36.6524,100.0,56.7903,51.3354,0.3934,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EEIL,50.2061,51.1607,44.4781,98.0,70.1992,55.3974,0.2966,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,BiC,41.6906,42.9585,34.0828,48.0,73.4281,56.5885,0.3029,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Référence,74.9137,75.3594,72.2397,76.3333,82.7864,56.6629,1.208,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Jamais mis à jour,24.4404,28.5138,0.0,0.0,75.9063,56.5513,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT,2.8069,0.0,22.4551,100.0,50.0041,50.0191,0.1714,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT-Mem,55.596,55.9996,52.7704,100.0,56.7335,63.0047,0.189,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EWC,58.5123,58.9858,55.1978,100.0,57.7496,64.3043,0.4087,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EEIL,57.4449,57.7148,55.5556,100.0,65.823,77.6021,0.2698,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,BiC,44.78,42.2286,62.6404,74.3333,74.9754,86.3019,0.2979,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Référence,71.54,71.8618,69.2875,94.0,81.9359,87.1394,1.2894,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Jamais mis à jour,19.5553,22.349,0.0,0.0,76.8995,82.7657,0.0,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.1783,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT-Mem,41.5686,42.8076,31.657,99.6667,60.4022,66.2688,0.1763,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EWC,43.3086,44.7497,31.7797,100.0,60.4737,66.2688,0.3741,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EEIL,48.5566,50.2601,34.9282,97.3333,58.7918,64.3396,0.3606,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,BiC,47.6859,47.748,47.1885,71.3333,77.1094,95.3378,0.5075,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Référence,67.1668,69.2879,50.1982,63.3333,84.1029,94.1932,2.3646,10
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Jamais mis à jour,16.324,18.3645,0.0,0.0,79.022,93.6814,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT,10.5352,0.4415,40.8163,100.0,54.7527,54.6994,0.2796,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT-Mem,28.6901,23.088,45.4962,99.3333,61.4247,58.5846,0.3115,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EWC,28.7693,23.1821,45.5309,99.3333,60.2962,57.8634,0.6478,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EEIL,45.0846,43.3476,50.2954,99.3333,67.8086,74.0648,0.3912,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,BiC,69.4497,76.3618,48.7136,47.3333,74.9256,71.3103,0.4775,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Référence,84.9634,87.1584,78.3784,77.3333,72.3644,73.5623,1.0037,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Jamais mis à jour,60.7387,80.9849,0.0,0.0,77.9863,69.7097,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT,6.772,0.0,33.86,100.0,50.0751,49.8612,0.2735,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT-Mem,38.8967,37.4352,44.7427,100.0,61.4064,61.0227,0.2727,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EWC,39.168,37.7408,44.8766,100.0,67.1733,74.223,0.6087,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EEIL,45.8464,45.8142,45.9752,99.0,74.1312,90.1917,0.3695,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,BiC,61.252,63.7463,51.2748,60.3333,77.5696,88.4701,0.4471,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Référence,80.4155,81.2187,77.2028,92.0,75.4294,84.8409,1.2683,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Jamais mis à jour,44.1709,55.2137,0.0,0.0,81.0367,89.9032,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9491,49.9548,0.2789,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT-Mem,31.5552,30.8976,34.8432,100.0,55.299,52.8801,0.3123,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EWC,26.9933,25.6466,33.7268,100.0,54.0757,52.2985,0.6561,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EEIL,39.3308,39.8266,36.852,98.3333,66.8396,56.6211,0.4194,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,BiC,52.9838,56.1485,37.1601,41.0,73.5269,56.3372,0.4849,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Référence,77.3047,77.559,76.0331,76.6667,71.7488,53.7502,1.5594,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Jamais mis à jour,32.3325,38.799,0.0,0.0,76.0673,56.6536,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9645,50.0152,0.2789,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT-Mem,30.1797,29.7428,32.8013,99.3333,58.0932,50.2699,0.3085,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EWC,35.6964,35.8546,34.7468,98.3333,54.5697,50.67,0.6619,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EEIL,38.5307,38.7263,37.3571,98.0,67.8974,84.1988,0.4178,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,BiC,56.1319,53.9646,69.1358,84.0,74.3576,78.6758,0.4928,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Référence,77.8616,76.0564,88.6926,83.6667,74.7011,94.2397,1.8454,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Jamais mis à jour,25.3421,29.5658,0.0,0.0,72.2339,53.4245,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT,2.8069,0.0,22.4551,100.0,49.9984,49.9959,0.2802,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT-Mem,33.5511,34.1521,29.344,97.6667,55.8604,53.4099,0.3133,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EWC,36.8076,37.6876,30.6477,97.0,54.8256,52.708,0.6676,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EEIL,35.4848,36.1279,30.9829,96.6667,55.6418,53.1789,0.4259,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,BiC,51.4392,52.8281,41.7163,58.3333,71.5181,58.4078,0.4979,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Référence,72.5254,73.8906,62.969,64.3333,70.9785,74.0741,2.1204,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Jamais mis à jour,20.5052,23.4345,0.0,0.0,70.2327,58.4124,0.0,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2701,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT-Mem,47.8445,48.4666,42.8674,99.6667,55.2738,56.1809,0.3009,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EWC,45.4022,46.2209,38.8527,99.3333,55.5005,52.3032,0.6638,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EEIL,45.9236,45.8084,46.8454,99.0,59.408,62.3102,0.4151,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,BiC,49.6395,50.1522,45.5378,66.3333,71.5565,81.9002,0.4959,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Référence,66.9409,68.3256,55.8635,87.3333,72.2062,70.3518,2.3502,10
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Jamais mis à jour,17.2059,19.3567,0.0,0.0,71.9532,83.8358,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT,10.0,0.0,40.0,100.0,51.5417,50.3071,0.2758,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT-Mem,47.6347,46.316,51.5907,100.0,72.6007,72.8318,0.279,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EWC,45.4365,43.5897,50.9771,100.0,73.6057,73.7763,0.5971,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EEIL,53.8729,53.4651,55.0964,100.0,83.7723,83.8545,0.3549,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,BiC,64.4661,67.8038,54.4529,71.3333,81.7777,80.0065,0.4438,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Référence,69.2159,71.9296,61.0747,77.6667,87.0432,86.3577,1.0568,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Jamais mis à jour,55.5209,74.0279,0.0,0.0,84.3818,82.198,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT,6.2385,0.0,31.1927,100.0,50.1546,50.2612,0.203,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT-Mem,56.5359,53.0533,70.4663,100.0,65.4904,62.5887,0.2057,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EWC,56.9014,53.9983,68.5139,100.0,73.0974,54.2135,0.5049,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EEIL,58.8834,54.8456,75.0345,100.0,77.9841,74.1662,0.2903,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,BiC,66.8499,63.3715,80.7631,93.3824,78.9048,73.5965,0.3678,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Référence,72.2188,67.491,91.1304,96.3235,82.5862,79.0414,1.2621,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Jamais mis à jour,39.665,49.5812,0.0,0.0,80.1863,66.3042,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,50.0243,50.0228,0.2747,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT-Mem,31.1313,30.2232,35.6718,100.0,56.0216,50.9631,0.3095,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EWC,30.2079,29.2348,35.0733,99.6667,60.9479,52.936,0.6479,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EEIL,33.8645,33.1279,37.5474,99.0,69.5265,53.7898,0.4174,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,BiC,59.2178,61.616,47.2272,44.0,73.745,54.2341,0.4832,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Référence,72.3316,70.8349,79.8151,86.3333,78.1839,54.4016,1.5139,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Jamais mis à jour,28.6246,34.3496,0.0,0.0,74.8573,54.0387,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9877,49.9899,0.2666,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT-Mem,31.9889,31.9159,32.4266,99.3333,62.494,77.4924,0.2956,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EWC,30.3258,30.0625,31.9058,99.3333,64.6362,61.6136,0.6525,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EEIL,46.582,47.2519,42.5626,96.3333,69.2135,75.288,0.4034,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,BiC,54.2852,54.0774,55.5319,87.0,72.7853,72.9527,0.4844,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Référence,71.7776,68.9458,88.7681,81.6667,81.6804,94.7143,1.7827,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Jamais mis à jour,21.9763,25.6391,0.0,0.0,71.5801,55.4997,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.2637,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT-Mem,33.4498,34.0602,29.1769,98.6667,70.4725,64.0948,0.3125,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EWC,33.7128,34.3776,29.059,99.3333,66.4665,70.4425,0.6575,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EEIL,39.766,40.9316,31.6073,97.6667,59.6165,60.9925,0.4142,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,BiC,47.8675,51.9223,19.4842,22.6667,72.09,68.0067,0.4965,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Référence,69.6648,69.821,68.5714,72.0,80.5468,81.8816,2.0538,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Jamais mis à jour,17.6658,20.1895,0.0,0.0,72.5407,78.2151,0.0,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2841,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT-Mem,34.5039,35.1415,29.4031,99.3333,61.9514,67.428,0.3152,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EWC,30.7811,31.0471,28.6536,99.6667,58.5126,61.2706,0.6549,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EEIL,39.624,40.3985,33.4278,98.3333,62.9348,70.1402,0.4154,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,BiC,45.8496,46.4531,41.0208,72.3333,70.1989,73.0784,0.4985,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Référence,69.0438,68.3478,74.6114,72.0,81.6301,86.5811,2.3347,10
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Jamais mis à jour,14.4262,16.2295,0.0,0.0,72.6134,73.1156,0.0,10
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT,10.0,0.0,40.0,100.0,59.1957,67.3041,0.174,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT-Mem,47.0067,45.0128,52.9884,99.0,65.0444,73.7949,0.2105,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EWC,49.0755,47.3581,54.2279,98.3333,70.7054,80.3322,0.4596,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EEIL,54.4338,53.3805,57.5937,97.3333,71.1955,82.9658,0.2777,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,BiC,68.9933,73.8377,54.4601,58.0,72.185,82.7843,0.289,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Référence,75.3554,77.5121,68.8852,69.0,75.0388,86.7951,0.8003,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Jamais mis à jour,57.6931,76.9242,0.0,0.0,71.6794,80.6533,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT,6.6667,0.0,33.3333,100.0,51.2071,49.8798,0.2223,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT-Mem,56.9597,57.3905,55.2363,99.3333,60.9378,74.5905,0.2493,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EWC,54.1099,54.1776,53.8392,99.3333,62.2441,74.8139,0.619,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EEIL,58.3245,57.3232,62.3295,99.0,69.9237,78.7409,0.4106,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,BiC,62.7114,61.7035,66.7429,97.3333,70.9578,79.2807,0.464,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Référence,73.932,72.0202,81.5789,82.6667,74.672,82.3469,1.2857,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Jamais mis à jour,41.5018,51.8772,0.0,0.0,70.2401,65.9222,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT,4.7619,0.0,28.5714,100.0,50.2028,50.2948,0.2221,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT-Mem,49.7245,50.6211,45.2418,96.6667,63.3426,70.0261,0.2626,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EWC,49.9855,50.7493,46.1661,96.3333,65.9585,72.7992,0.5182,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EEIL,61.5429,59.5658,71.4286,86.6667,65.4197,55.8813,0.3922,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,BiC,66.3028,62.8001,83.816,82.0,68.0067,57.2678,0.4491,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Référence,76.3814,73.8005,89.2857,83.3333,77.2083,94.0164,1.3939,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Jamais mis à jour,31.4908,37.789,0.0,0.0,67.5098,56.5885,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT,3.5714,0.0,25.0,100.0,50.0135,50.0291,0.2344,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT-Mem,63.4436,63.5263,62.9474,99.6667,57.6284,54.6669,0.2675,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EWC,63.8051,63.9701,62.8151,99.6667,59.4225,70.4146,0.5328,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EEIL,65.0236,64.1424,70.3106,94.3333,66.6263,76.475,0.4084,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,BiC,66.3582,66.3325,66.5122,95.6667,70.5968,80.7882,0.4101,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Référence,73.1281,73.2861,72.1805,96.0,77.8739,78.1965,1.6238,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Jamais mis à jour,24.9865,29.1509,0.0,0.0,69.3964,78.8293,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT,2.7778,0.0,22.2222,100.0,50.0009,50.001,0.2249,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT-Mem,51.5689,53.4449,38.4365,98.3333,56.7611,53.2114,0.2651,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EWC,48.1463,49.4531,38.9987,98.6667,61.0692,68.3836,0.5262,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EEIL,58.0679,59.6059,47.3022,87.6667,66.4167,75.6514,0.4059,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,BiC,57.7085,63.7068,15.7205,12.0,72.3259,86.6508,0.4145,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Référence,65.8703,70.2773,35.0211,27.6667,78.1819,82.1515,1.8264,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Jamais mis à jour,20.8835,23.8668,0.0,0.0,71.5947,84.785,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.1716,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT-Mem,50.1994,49.8306,53.1496,99.2647,54.0636,58.0624,0.2255,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EWC,52.1304,51.7335,55.3061,99.6324,56.8884,68.2714,0.4783,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EEIL,56.6686,55.5403,65.6954,91.1765,65.4652,74.2021,0.3636,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,BiC,57.6663,56.5764,66.3854,86.7647,70.1318,60.1613,0.3428,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Référence,67.3415,65.6666,80.7407,80.1471,79.5716,75.521,1.9909,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Jamais mis à jour,17.6823,19.8926,0.0,0.0,70.3549,60.7823,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT,10.0,0.0,40.0,100.0,67.3956,52.8848,0.2434,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT-Mem,73.6125,75.7786,67.1141,100.0,84.4764,77.4335,0.2413,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EWC,72.7857,74.9237,66.3717,100.0,75.5646,63.7121,0.4929,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EEIL,74.1659,76.5139,67.1217,98.3333,93.0796,89.9777,0.3189,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,BiC,75.8191,79.5952,64.4909,82.3333,92.4034,88.6749,0.3463,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Référence,78.1229,86.4794,53.0534,46.3333,94.2304,94.5654,0.8956,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Jamais mis à jour,63.6566,84.8754,0.0,0.0,91.2215,87.3162,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT,6.6667,0.0,33.3333,100.0,50.5484,49.9482,0.2247,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT-Mem,55.6134,57.0588,49.8316,98.6667,72.7817,52.1403,0.2581,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EWC,53.6659,54.8104,49.0879,98.6667,66.4852,51.6192,0.5264,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EEIL,67.0767,67.6912,64.6189,94.6667,80.644,54.0666,0.3621,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,BiC,70.5407,70.0098,72.6644,70.0,82.155,53.1733,0.3975,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Référence,76.2372,73.9123,85.5365,91.6667,83.3729,53.8247,1.1206,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Jamais mis à jour,44.1608,55.201,0.0,0.0,81.7095,53.1733,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT,4.7619,0.0,28.5714,100.0,49.8777,49.8834,0.224,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT-Mem,36.4436,35.9962,38.6805,99.6667,66.9282,61.032,0.2578,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EWC,41.1945,41.4119,40.1073,99.6667,62.4791,59.464,0.4769,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EEIL,56.3601,58.4495,45.913,88.0,73.8861,66.1083,0.324,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,BiC,58.0398,60.5979,45.2489,66.6667,80.2829,73.2179,0.3095,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Référence,71.152,72.7796,63.0137,53.6667,82.2185,83.9847,0.9833,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Jamais mis à jour,32.51,39.012,0.0,0.0,80.4113,75.2187,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT,3.5714,0.0,25.0,100.0,49.9992,50.0,0.1689,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT-Mem,46.5868,47.6846,40.0,100.0,60.3271,55.1182,0.1858,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EWC,45.9564,47.0197,39.5764,99.6667,65.8501,58.9708,0.4159,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EEIL,56.5098,57.7696,48.951,93.3333,68.1246,56.1279,0.3159,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,BiC,59.3911,58.7351,63.3274,59.0,75.836,60.6924,0.2957,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Référence,73.1202,71.1115,85.1724,82.3333,84.3663,91.327,1.1524,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Jamais mis à jour,24.9757,29.1384,0.0,0.0,77.2272,61.3065,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT,2.7778,0.0,22.2222,100.0,49.9983,49.9966,0.1616,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT-Mem,32.6728,33.0359,30.1314,99.3333,55.118,55.1551,0.2046,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EWC,32.6739,33.0485,30.0513,97.6667,57.7751,56.7066,0.4414,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EEIL,54.1826,55.2361,46.8085,84.3333,66.3742,56.0208,0.3224,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,BiC,53.8063,53.7064,54.5055,82.6667,73.6899,67.346,0.296,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Référence,67.5249,68.2315,62.5786,66.3333,83.4018,86.9347,1.2853,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Jamais mis à jour,19.9383,22.7867,0.0,0.0,76.5441,72.4456,0.0,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.1246,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT-Mem,50.4789,50.2618,52.2158,99.6324,53.8605,51.6645,0.1596,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EWC,50.6987,50.7155,50.5639,98.8971,56.2208,51.1343,0.3861,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EEIL,55.4711,54.5461,62.8713,93.3824,64.3412,53.7259,0.2704,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,BiC,50.8463,49.2624,63.5171,88.9706,67.5208,54.4393,0.2587,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Référence,68.0014,66.1552,82.7715,81.25,82.5258,82.1719,1.6432,25
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Jamais mis à jour,16.5054,18.5686,0.0,0.0,73.9046,53.5258,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT,15.1624,7.3195,38.6913,100.0,68.3096,53.7208,0.209,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT-Mem,75.1719,77.3336,68.6869,100.0,78.5609,55.9326,0.2412,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EWC,74.7014,76.7926,68.4277,100.0,79.1196,57.5646,0.5758,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EEIL,83.75,86.0405,76.8786,97.7941,81.3111,61.2698,0.3415,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,BiC,86.0374,88.1753,79.6238,93.3824,84.9816,68.2132,0.4076,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Référence,92.5102,92.9419,91.215,89.7059,90.5011,86.0208,0.9862,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Jamais mis à jour,61.7867,82.3823,0.0,0.0,84.3477,66.725,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT,6.772,0.0,33.86,100.0,51.2468,51.2055,0.2728,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT-Mem,55.0229,56.2043,50.2974,98.6667,74.9196,70.1936,0.3193,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EWC,54.7881,55.9429,50.1689,99.0,73.8763,65.8338,0.6607,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EEIL,73.767,75.7944,65.6577,94.0,76.1142,75.8189,0.4209,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,BiC,78.7594,81.6285,67.2828,60.6667,82.2825,76.7634,0.3346,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Référence,86.1732,88.3319,77.5385,84.0,89.0069,84.236,0.7267,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Jamais mis à jour,43.6095,54.5118,0.0,0.0,82.3325,76.475,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT,4.8263,0.0,28.9575,100.0,50.9908,50.7413,0.1528,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT-Mem,55.4602,57.0752,47.3851,99.6667,74.0693,63.191,0.1786,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EWC,55.1475,56.7448,47.1609,99.6667,66.2744,56.5932,0.3822,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EEIL,66.3532,68.4621,55.8089,85.6667,72.9162,67.695,0.2732,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,BiC,68.835,70.7007,59.5065,68.3333,78.7851,67.9416,0.2722,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Référence,76.4145,79.4318,61.3281,52.3333,85.0646,76.4284,0.9892,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Jamais mis à jour,32.4632,38.9558,0.0,0.0,79.8509,70.1563,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT,3.6136,0.0,25.2951,100.0,49.9835,49.9268,0.1588,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT-Mem,54.8802,56.5413,44.9133,99.3333,59.3623,51.9821,0.2053,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EWC,56.6154,58.2682,46.6981,99.0,64.8796,52.3916,0.3825,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EEIL,61.5787,62.8461,53.9745,91.6667,72.5876,54.3551,0.2968,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,BiC,59.9463,61.0698,53.2057,92.6667,71.0405,56.1418,0.29,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Référence,75.2473,75.6122,73.0579,73.6667,82.7265,55.8813,1.129,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Jamais mis à jour,24.4404,28.5138,0.0,0.0,75.9063,56.5513,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT,2.8069,0.0,22.4551,100.0,50.002,50.0096,0.1833,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT-Mem,61.3674,61.5713,59.9401,100.0,68.7854,82.637,0.2289,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EWC,60.9698,61.3982,57.971,100.0,66.7174,76.0422,0.3991,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EEIL,63.0092,62.7075,65.1217,93.6667,64.5913,71.5491,0.355,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,BiC,61.4217,60.7387,66.2031,79.3333,73.874,85.1247,0.3689,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Référence,71.0525,71.2976,69.3367,92.3333,84.1698,87.7071,1.3286,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Jamais mis à jour,19.5553,22.349,0.0,0.0,76.8995,82.7657,0.0,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.1572,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT-Mem,51.9095,53.7256,37.3808,98.0,67.4884,68.7837,0.2103,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EWC,50.9758,52.7841,36.5089,99.0,63.549,66.7112,0.379,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EEIL,57.2475,58.1595,49.952,86.6667,62.5331,66.4678,0.2806,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,BiC,57.5711,59.76,40.0602,44.3333,76.0572,93.1416,0.2638,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Référence,67.0614,69.3313,48.9019,55.6667,84.3053,94.9004,1.5867,25
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Jamais mis à jour,16.324,18.3645,0.0,0.0,79.022,93.6814,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT,10.5352,0.4415,40.8163,100.0,54.7527,54.6994,0.1838,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT-Mem,45.1355,43.185,50.9871,99.0,62.2283,57.2585,0.1742,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EWC,35.0757,30.6812,48.2591,99.3333,65.6892,58.6916,0.412,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EEIL,64.5881,66.5455,58.7156,96.0,76.536,73.5343,0.2699,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,BiC,66.1261,80.3808,23.3618,13.6667,78.364,69.3002,0.5135,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Référence,86.3503,88.252,80.6452,83.3333,73.4577,76.6564,1.1583,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Jamais mis à jour,60.7387,80.9849,0.0,0.0,77.9863,69.7097,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT,6.772,0.0,33.86,100.0,50.2916,49.9567,0.2259,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT-Mem,57.512,58.1353,55.0186,98.6667,63.8313,56.6211,0.2529,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EWC,56.6245,57.0525,54.9128,99.6667,63.524,55.7231,0.5233,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EEIL,62.4425,63.5935,57.8384,99.0,75.5521,91.0525,0.3495,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,BiC,61.7735,60.5048,66.8486,81.6667,81.5536,91.1316,0.345,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Référence,81.8523,82.8168,77.9944,93.3333,71.1441,78.2431,1.0599,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Jamais mis à jour,44.1709,55.2137,0.0,0.0,81.0367,89.9032,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,50.0041,49.9662,0.1555,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT-Mem,48.4317,49.8141,41.5201,98.3333,57.5806,51.4005,0.1742,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EWC,45.4872,46.5085,40.3807,99.0,57.8442,52.1473,0.3697,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EEIL,65.107,66.2766,59.2593,80.0,69.4521,56.1232,0.3114,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,BiC,59.0846,63.1595,38.7097,30.0,77.0649,56.8584,0.2872,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Référence,77.516,77.6794,76.699,79.0,68.7257,52.5312,0.9378,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Jamais mis à jour,32.3325,38.799,0.0,0.0,76.0673,56.6536,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9647,50.0102,0.1498,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT-Mem,47.1839,48.0441,42.0228,98.3333,60.744,59.8579,0.1748,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EWC,44.7147,45.3809,40.7177,98.3333,58.7883,51.2392,0.376,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EEIL,65.5269,64.3932,72.3288,88.0,63.8878,51.4284,0.3423,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,BiC,61.9294,58.4935,82.5449,84.3333,72.1693,52.8383,0.4176,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Référence,78.0462,76.159,89.3694,82.6667,72.1433,94.128,1.3647,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Jamais mis à jour,25.3421,29.5658,0.0,0.0,72.2339,53.4245,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0035,50.0065,0.2146,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT-Mem,45.6714,47.3091,34.2074,95.6667,54.9295,53.828,0.293,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EWC,48.1033,49.8624,35.7895,96.3333,54.8499,53.4897,0.5227,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EEIL,60.0586,61.6055,49.2308,85.3333,60.9352,54.1504,0.4163,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,BiC,58.3832,59.1451,53.0496,62.3333,69.6998,58.003,0.3712,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Référence,72.7354,74.3886,61.1632,54.3333,69.2815,70.8357,1.5815,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Jamais mis à jour,20.5052,23.4345,0.0,0.0,70.2327,58.4124,0.0,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT,2.2432,0.0,20.1884,100.0,50.0,50.0003,0.2386,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT-Mem,53.7536,54.7761,45.5735,98.6667,55.6658,52.3116,0.2766,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EWC,53.364,54.2458,46.3092,99.3333,55.3438,50.8924,0.5978,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EEIL,55.9597,56.2419,53.7019,90.6667,62.0267,65.75,0.417,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,BiC,52.5655,52.5597,52.6112,90.6667,70.9551,83.324,0.4113,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Référence,68.9271,71.5539,47.9129,44.0,70.8186,68.3975,1.9008,25
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Jamais mis à jour,17.2059,19.3567,0.0,0.0,71.9532,83.8358,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT,10.0,0.0,40.0,100.0,51.5417,50.3071,0.212,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT-Mem,54.3216,53.7022,56.1798,100.0,74.603,73.7158,0.2405,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EWC,55.3518,54.9522,56.5504,100.0,71.1459,70.4262,0.5383,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EEIL,60.3819,60.6107,59.6954,98.0,84.4935,83.7195,0.3255,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,BiC,68.4808,73.8524,52.3659,55.3333,85.179,82.9518,0.39,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Référence,70.2505,72.8722,62.3853,79.3333,87.4899,86.8881,0.8521,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Jamais mis à jour,55.5209,74.0279,0.0,0.0,84.3818,82.198,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT,6.2385,0.0,31.1927,100.0,50.5874,51.0078,0.1646,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT-Mem,64.915,61.7706,77.4929,100.0,77.9865,64.7441,0.1918,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EWC,63.3875,59.8611,77.4929,100.0,75.2615,61.5828,0.4601,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EEIL,62.1306,57.4996,80.6548,99.6324,80.8914,70.1992,0.2736,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,BiC,66.503,62.5405,82.3529,90.0735,80.122,68.829,0.3213,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Référence,72.4816,67.8117,91.1612,96.6912,84.605,83.0854,1.0195,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Jamais mis à jour,39.665,49.5812,0.0,0.0,80.1863,66.3042,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9606,49.8784,0.228,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT-Mem,36.5907,36.3788,37.65,99.3333,68.4526,54.6064,0.2597,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EWC,41.4271,41.9731,38.6971,99.0,59.6801,52.601,0.5622,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EEIL,62.0741,62.5552,59.6685,90.0,75.3163,54.5784,0.3802,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,BiC,64.8913,64.2801,67.9468,76.6667,75.9507,54.3179,0.407,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Référence,71.6112,69.8343,80.4954,86.6667,78.2521,54.5319,1.2417,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Jamais mis à jour,28.6246,34.3496,0.0,0.0,74.8573,54.0387,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9992,50.0034,0.2276,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT-Mem,43.7471,44.5916,38.6799,97.6667,66.0336,63.7167,0.2585,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EWC,45.7518,46.5796,40.7849,97.0,63.3025,60.5062,0.562,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EEIL,60.8153,59.4539,68.984,86.0,73.8802,66.0944,0.3797,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,BiC,66.4164,63.7201,82.5939,80.6667,77.3707,80.7277,0.3064,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Référence,73.6064,71.1201,88.5246,81.0,81.4094,94.491,1.2105,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Jamais mis à jour,21.9763,25.6391,0.0,0.0,71.5801,55.4997,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.1538,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT-Mem,43.5169,44.9553,33.4479,97.3333,64.6721,68.0532,0.1736,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EWC,42.1822,43.5873,32.3465,98.3333,65.7716,61.8556,0.4766,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EEIL,57.1859,58.1629,50.3469,84.6667,72.9052,75.0884,0.4117,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,BiC,60.2598,63.0888,40.4568,41.3333,77.3656,78.2151,0.4172,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Référence,69.1736,69.2436,68.6838,75.6667,80.1709,82.0119,1.7255,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Jamais mis à jour,17.6658,20.1895,0.0,0.0,72.5407,78.2151,0.0,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2232,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT-Mem,46.2095,47.6288,34.8548,98.0,65.2916,68.928,0.2809,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EWC,44.9611,46.3303,34.0081,98.0,64.1804,72.0361,0.6061,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EEIL,53.2117,54.3174,44.3662,84.0,69.0355,76.9868,0.4224,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,BiC,56.3041,57.7,45.1372,60.3333,76.7769,79.5505,0.443,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Référence,67.8949,67.0166,74.9206,78.6667,80.0106,86.3949,1.4434,25
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Jamais mis à jour,14.4262,16.2295,0.0,0.0,72.6134,73.1156,0.0,25
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT,10.0,0.0,40.0,100.0,59.1957,67.3041,0.1707,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT-Mem,52.0526,50.7723,55.8935,98.0,68.5961,76.6425,0.2227,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EWC,53.5324,52.3567,57.0594,97.6667,70.5565,79.2853,0.5027,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EEIL,64.2804,65.0631,61.9325,88.6667,72.6518,83.2403,0.3511,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,BiC,69.4404,76.5501,48.1113,40.3333,70.0974,79.6296,0.2806,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Référence,74.69,77.9015,65.0558,58.3333,73.6398,86.0878,0.5873,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Jamais mis à jour,57.6931,76.9242,0.0,0.0,71.6794,80.6533,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT,6.6667,0.0,33.3333,100.0,52.3274,52.0233,0.1402,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT-Mem,61.2092,61.2223,61.157,98.6667,62.3814,70.5425,0.1951,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EWC,59.9879,59.7963,60.7543,99.3333,60.7912,64.6752,0.3908,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EEIL,67.2317,66.2531,71.1462,90.0,70.6798,73.2366,0.298,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,BiC,67.0009,66.2314,70.0787,89.0,66.7993,67.0761,0.3419,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Référence,74.0581,72.1661,81.626,83.6667,75.4816,85.8552,0.7941,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Jamais mis à jour,41.5018,51.8772,0.0,0.0,70.2401,65.9222,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT,4.7619,0.0,28.5714,100.0,50.3867,50.3371,0.1454,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT-Mem,60.0078,60.768,56.2066,94.3333,58.164,61.0413,0.2042,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EWC,58.5042,59.1221,55.4146,94.6667,59.7841,67.9043,0.4169,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EEIL,70.0551,67.1922,84.3697,83.6667,65.6756,61.7858,0.3386,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,BiC,70.9346,67.4956,88.1295,81.6667,67.1552,67.0808,0.357,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Référence,76.1236,73.5706,88.8889,81.3333,79.4156,96.6034,1.0421,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Jamais mis à jour,31.4908,37.789,0.0,0.0,67.5098,56.5885,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT,3.5714,0.0,25.0,100.0,50.0123,50.0568,0.1591,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT-Mem,66.0766,66.2795,64.859,99.6667,61.6353,83.1612,0.2027,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EWC,65.4661,65.7274,63.8978,100.0,63.5167,80.9324,0.4088,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EEIL,67.0371,66.7838,68.5567,88.6667,68.6015,80.3136,0.3424,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,BiC,69.4376,69.4773,69.1995,85.0,69.325,75.0605,0.3086,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Référence,72.8634,72.8939,72.6804,94.0,82.0321,82.2353,1.1364,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Jamais mis à jour,24.9865,29.1509,0.0,0.0,69.3964,78.8293,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT,2.7778,0.0,22.2222,100.0,49.9893,49.9825,0.1753,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT-Mem,56.4855,58.2846,43.8914,97.0,59.2174,69.2397,0.2149,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EWC,53.6636,55.596,40.137,97.6667,69.4617,79.1969,0.7571,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EEIL,59.7918,62.3595,41.8182,53.6667,70.6462,84.6966,0.8407,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,BiC,62.2353,63.8485,50.9434,81.0,70.3345,81.863,0.8872,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Référence,66.1641,70.4265,36.3273,30.3333,80.6426,91.2898,2.2394,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Jamais mis à jour,20.8835,23.8668,0.0,0.0,71.5947,84.785,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.1235,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT-Mem,54.8178,54.2338,59.4895,98.5294,61.3159,52.6688,0.1876,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EWC,53.8302,53.1947,58.9147,97.7941,55.8836,62.3475,0.3868,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EEIL,59.0602,57.6985,69.9538,83.4559,69.1873,58.0213,0.3829,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,BiC,62.0893,60.9245,71.4074,88.6029,69.0996,65.2265,0.2906,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Référence,68.4078,66.594,82.9181,85.6618,78.8748,74.2996,1.3693,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Jamais mis à jour,17.6823,19.8926,0.0,0.0,70.3549,60.7823,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT,10.0,0.0,40.0,100.0,67.3956,52.8848,0.1572,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT-Mem,74.4432,76.6075,67.9502,100.0,83.2294,74.9767,0.1756,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EWC,74.7479,76.8848,68.3371,100.0,84.4066,76.8844,0.3988,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EEIL,76.0237,78.5194,68.5366,93.6667,93.0207,89.7916,0.2807,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,BiC,76.3359,84.8989,50.647,45.6667,91.7241,87.065,0.2766,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Référence,78.3875,86.1803,55.0091,50.3333,93.6938,91.6806,0.5892,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Jamais mis à jour,63.6566,84.8754,0.0,0.0,91.2215,87.3162,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT,6.6667,0.0,33.3333,100.0,50.1701,50.1761,0.1552,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT-Mem,61.1209,62.4164,55.9387,97.3333,80.559,53.3594,0.1889,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EWC,57.9892,59.5804,51.6242,98.0,79.1539,52.7638,0.3942,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EEIL,75.39,73.3037,83.7349,92.6667,82.5214,54.0573,0.3115,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,BiC,73.5766,72.0331,79.7508,85.3333,81.2977,53.3222,0.31,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Référence,77.5625,75.6509,85.209,88.3333,82.8401,53.5083,0.719,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Jamais mis à jour,44.1608,55.201,0.0,0.0,81.7095,53.1733,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT,4.7619,0.0,28.5714,100.0,49.8884,49.8745,0.1694,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT-Mem,50.9278,52.5461,42.8363,97.6667,76.4964,69.1374,0.19,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EWC,51.3284,52.9494,43.2234,98.3333,71.6164,66.3317,0.3923,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EEIL,63.3637,66.4862,47.7516,74.3333,79.116,71.273,0.3369,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,BiC,63.6077,67.0881,46.2057,45.6667,79.3467,72.2222,0.3193,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Référence,71.9551,73.3796,64.833,55.0,82.1366,82.9146,0.9134,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Jamais mis à jour,32.51,39.012,0.0,0.0,80.4113,75.2187,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT,3.5714,0.0,25.0,100.0,49.9923,49.9976,0.1544,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT-Mem,51.5767,53.1466,42.1576,99.0,71.781,66.2339,0.2095,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EWC,51.9132,53.4243,42.8468,98.3333,60.5807,55.9976,0.4263,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EEIL,64.588,64.4444,65.4498,83.6667,74.4347,65.1591,0.3569,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,BiC,66.1113,64.6943,74.613,80.3333,76.3191,65.201,0.3129,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Référence,71.4515,69.1401,85.3195,82.3333,83.8203,86.0599,1.0064,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Jamais mis à jour,24.9757,29.1384,0.0,0.0,77.2272,61.3065,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT,2.7778,0.0,22.2222,100.0,49.9993,50.0,0.1549,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT-Mem,45.7579,47.3575,34.5606,97.0,68.793,62.3348,0.2126,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EWC,46.0325,47.5593,35.3448,95.6667,62.0264,62.8234,0.4253,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EEIL,61.5069,61.9312,58.5366,68.0,73.2598,63.4143,0.3822,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,BiC,58.1556,58.6415,54.7537,79.6667,75.4181,71.515,0.3387,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Référence,68.1138,69.0804,61.3475,57.6667,82.1462,82.8029,1.1887,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Jamais mis à jour,19.9383,22.7867,0.0,0.0,76.5441,72.4456,0.0,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,49.9998,50.0,0.1168,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT-Mem,53.5337,53.2995,55.4068,98.8971,60.4174,52.2668,0.1816,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EWC,52.3363,51.988,55.123,98.8971,55.3214,51.9405,0.3679,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EEIL,58.9859,57.4965,70.901,88.2353,72.125,59.3299,0.3408,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,BiC,55.0692,53.8894,64.5081,95.2206,71.4265,56.2252,0.285,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Référence,66.3241,64.9006,77.712,72.4265,83.0895,78.8567,1.3678,50
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Jamais mis à jour,16.5054,18.5686,0.0,0.0,73.9046,53.5258,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT,15.1624,7.3195,38.6913,100.0,68.3096,53.7208,0.1194,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT-Mem,78.1245,80.369,71.3911,100.0,83.0879,65.0366,0.1358,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EWC,80.6135,82.8469,73.913,100.0,83.2048,65.3086,0.3055,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EEIL,87.4846,89.3096,82.0097,93.0147,85.9773,71.1178,0.2312,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,BiC,85.8843,88.1966,78.9474,93.75,85.9965,70.4199,0.2233,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Référence,91.8947,92.6503,89.6282,84.1912,90.6291,83.1059,0.581,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Jamais mis à jour,61.7867,82.3823,0.0,0.0,84.3477,66.725,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT,6.772,0.0,33.86,100.0,55.1209,54.094,0.1547,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT-Mem,65.5212,67.5741,57.3099,98.0,76.5299,71.3987,0.1903,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EWC,66.3732,68.4102,58.2253,97.3333,77.279,70.5751,0.471,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EEIL,82.1003,83.7283,75.5882,85.6667,83.8987,77.5358,0.3116,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,BiC,81.7657,83.6313,74.3034,80.0,83.645,76.9961,0.3065,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Référence,84.4081,86.1149,77.5811,87.6667,87.0799,81.3419,0.7874,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Jamais mis à jour,43.6095,54.5118,0.0,0.0,82.3325,76.475,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT,4.8263,0.0,28.9575,100.0,51.1019,50.4502,0.1694,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT-Mem,59.7445,61.1199,52.8674,98.3333,76.9056,68.6535,0.2011,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EWC,60.1158,61.8003,51.6934,96.6667,73.6188,62.1487,0.3899,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EEIL,72.0173,73.7919,63.1443,81.6667,80.6342,70.6868,0.3352,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,BiC,67.5073,76.2355,23.8663,16.6667,80.1364,68.4208,0.3025,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Référence,75.7369,77.2453,68.1948,79.3333,87.3708,82.2259,0.8405,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Jamais mis à jour,32.4632,38.9558,0.0,0.0,79.8509,70.1563,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT,3.6136,0.0,25.2951,100.0,49.9989,49.976,0.1535,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT-Mem,59.8327,61.1496,51.9317,96.3333,77.158,54.7646,0.2066,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EWC,59.7185,61.0524,51.715,98.0,72.0811,55.2299,0.4575,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EEIL,69.3156,69.8489,66.1157,80.0,78.223,56.2163,0.4301,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,BiC,64.7668,65.1794,62.2912,87.0,76.1883,57.0073,0.3182,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Référence,75.5591,76.3226,70.9779,75.0,82.8289,56.3093,1.0508,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Jamais mis à jour,24.4404,28.5138,0.0,0.0,75.9063,56.5513,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT,2.8069,0.0,22.4551,100.0,50.0013,50.0014,0.1616,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT-Mem,63.1756,63.0724,63.8978,100.0,76.9507,86.1251,0.2184,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EWC,64.5412,64.6344,63.8889,99.6667,73.8841,86.8695,0.427,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EEIL,66.4917,65.9887,70.0129,90.6667,79.1826,85.7435,0.3978,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,BiC,67.0207,66.6602,69.5438,94.0,75.9886,84.1057,0.3399,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Référence,72.9462,73.5061,69.0265,91.0,82.1986,87.8001,1.1911,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Jamais mis à jour,19.5553,22.349,0.0,0.0,76.8995,82.7657,0.0,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.152,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT-Mem,53.0431,54.6768,39.9729,98.3333,74.6919,83.1891,0.2182,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EWC,57.4499,59.1891,43.5364,97.6667,77.4107,91.1688,0.443,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EEIL,61.9491,63.8499,46.7422,55.0,79.9335,94.0396,0.3976,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,BiC,61.4472,62.5653,52.5026,85.6667,77.9562,94.0908,0.3409,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Référence,66.7894,69.1614,47.8134,54.6667,84.8032,95.3378,1.3434,50
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Jamais mis à jour,16.324,18.3645,0.0,0.0,79.022,93.6814,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT,10.5352,0.4415,40.8163,100.0,54.7527,54.6994,0.157,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT-Mem,64.0461,64.8603,61.6034,97.3333,71.8873,64.7962,0.1777,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EWC,59.0134,59.2786,58.2178,98.0,72.2331,62.8234,0.3681,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EEIL,81.5952,83.3871,76.2195,83.3333,77.8806,74.0043,0.2814,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,BiC,79.0262,83.2731,66.2857,58.0,78.4665,72.52,0.2821,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Référence,85.4178,87.5834,78.9207,78.0,75.71,75.7026,0.5534,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Jamais mis à jour,60.7387,80.9849,0.0,0.0,77.9863,69.7097,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT,6.772,0.0,33.86,100.0,50.3741,50.0087,0.1821,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT-Mem,62.9581,63.9362,59.0457,99.0,69.1051,65.8803,0.197,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EWC,63.8093,65.0353,58.9055,98.6667,71.5169,66.7737,0.3723,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EEIL,74.968,76.107,70.412,94.0,79.9695,90.3034,0.2853,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,BiC,75.5553,76.5456,71.5942,82.3333,80.7461,90.9734,0.2799,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Référence,81.9282,82.8269,78.3333,94.0,70.8702,80.3741,0.7152,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Jamais mis à jour,44.1709,55.2137,0.0,0.0,81.0367,89.9032,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9306,49.8688,0.1556,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT-Mem,54.9022,56.7728,45.5493,94.6667,62.1048,52.024,0.2017,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EWC,54.4882,56.2513,45.6731,95.0,60.2453,51.7914,0.4186,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EEIL,70.6723,71.7579,65.2439,71.3333,76.1375,56.9049,0.3417,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,BiC,68.4293,70.8544,56.304,54.3333,76.2039,56.4303,0.3109,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Référence,77.964,78.4163,75.7025,76.3333,75.6747,54.7832,0.8632,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Jamais mis à jour,32.3325,38.799,0.0,0.0,76.0673,56.6536,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9964,50.0156,0.1608,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT-Mem,53.9452,54.9812,47.7291,96.3333,61.6711,50.5444,0.2125,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EWC,55.5915,56.4804,50.2582,97.3333,62.8244,51.1865,0.4377,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EEIL,72.1364,69.6158,87.26,83.3333,72.3457,63.2096,0.3668,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,BiC,72.7268,70.1886,87.9562,80.3333,72.7396,58.3938,0.3138,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Référence,77.9198,76.2302,88.057,82.3333,73.7369,94.6957,0.9883,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Jamais mis à jour,25.3421,29.5658,0.0,0.0,72.2339,53.4245,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.1585,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT-Mem,50.5402,52.4817,36.9494,93.6667,58.5787,56.5513,0.2226,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EWC,53.0168,55.0803,38.5724,93.6667,56.6476,54.182,0.4355,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EEIL,64.5475,66.2264,52.7958,67.6667,69.041,61.4089,0.3913,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,BiC,64.1784,65.2778,56.4827,73.3333,69.241,60.6644,0.3369,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Référence,73.1027,74.2356,65.1724,63.0,76.828,75.1629,1.1797,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Jamais mis à jour,20.5052,23.4345,0.0,0.0,70.2327,58.4124,0.0,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.1558,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT-Mem,54.572,55.0412,50.8183,98.3333,56.2738,55.6951,0.2157,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EWC,55.8448,56.6487,49.4137,98.3333,56.7328,58.6823,0.4343,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EEIL,60.9985,62.0443,52.6316,71.6667,67.2913,76.6099,0.4007,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,BiC,58.9564,59.8956,51.4429,68.3333,70.8692,84.3197,0.3417,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Référence,68.2637,70.3006,51.9685,66.0,72.3245,66.6387,1.3924,50
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Jamais mis à jour,17.2059,19.3567,0.0,0.0,71.9532,83.8358,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT,10.0,0.0,40.0,100.0,51.5417,50.3071,0.1709,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT-Mem,59.5332,59.324,60.161,99.6667,74.0322,73.2226,0.1745,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EWC,59.3739,59.1452,60.0601,100.0,75.8685,75.7817,0.3624,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EEIL,65.8943,67.6,60.7774,86.0,84.3663,83.5334,0.2792,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,BiC,67.9399,69.3385,63.7441,89.6667,85.362,83.5985,0.2736,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Référence,68.4414,71.5318,59.17,73.6667,86.9316,86.1437,0.5997,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Jamais mis à jour,55.5209,74.0279,0.0,0.0,84.3818,82.198,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT,6.2385,0.0,31.1927,100.0,50.4847,50.7567,0.1688,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT-Mem,67.0093,63.6135,80.5926,100.0,79.486,66.222,0.2151,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EWC,66.546,62.9284,81.0164,99.6324,77.1671,54.2443,0.3332,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EEIL,68.606,64.2832,85.8974,98.5294,81.2916,70.8972,0.2633,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,BiC,68.1777,63.9721,85.0,93.75,79.0739,63.2456,0.2267,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Référence,72.3066,67.6324,91.0035,96.6912,85.2957,82.644,0.6989,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Jamais mis à jour,39.665,49.5812,0.0,0.0,80.1863,66.3042,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9385,49.8483,0.1589,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT-Mem,50.0169,51.2311,43.9462,98.0,74.7226,54.6343,0.1923,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EWC,50.4613,51.7578,43.9791,98.0,72.1926,54.3225,0.4005,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EEIL,66.7116,65.2457,74.0413,83.6667,76.8971,54.8669,0.3412,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,BiC,65.2639,64.9364,66.9014,63.3333,75.2584,54.1736,0.3116,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Référence,72.9478,71.488,80.2469,86.6667,78.1497,54.1039,0.8608,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Jamais mis à jour,28.6246,34.3496,0.0,0.0,74.8573,54.0387,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT,3.6136,0.0,25.2951,100.0,50.0018,50.0064,0.1802,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT-Mem,55.9758,56.0945,55.2632,91.0,77.9332,88.4189,0.2217,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EWC,54.0698,54.9997,48.4901,93.6667,75.7236,83.7009,0.4678,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EEIL,66.3243,64.045,80.0,82.0,76.7712,80.5044,0.4989,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,BiC,68.247,65.2589,86.1759,80.0,73.6746,61.3531,0.3383,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Référence,72.4204,69.6692,88.9279,84.3333,81.6268,94.9749,1.0235,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Jamais mis à jour,21.9763,25.6391,0.0,0.0,71.5801,55.4997,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.155,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT-Mem,52.1167,53.6434,41.4296,94.6667,74.0289,69.9981,0.2181,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EWC,50.5521,52.3217,38.1649,95.6667,70.486,75.1489,0.4926,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EEIL,61.0079,61.483,57.6819,71.3333,76.0964,73.2598,0.3927,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,BiC,62.7937,65.0753,46.8227,46.6667,73.911,79.5226,0.3379,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Référence,67.7719,67.7566,67.8788,74.6667,80.5852,81.6164,1.5044,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Jamais mis à jour,17.6658,20.1895,0.0,0.0,72.5407,78.2151,0.0,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2474,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT-Mem,49.2803,50.6359,38.4361,96.6667,75.6912,79.2109,0.3548,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EWC,51.4652,53.0298,38.9488,96.3333,69.235,68.6628,0.6678,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EEIL,58.9416,58.8879,59.3707,72.3333,76.6422,78.0476,0.586,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,BiC,59.7412,60.4048,54.432,72.6667,74.0852,78.9643,0.5271,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Référence,69.0749,68.5315,73.4219,73.6667,80.2872,85.0177,1.9769,50
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Jamais mis à jour,14.4262,16.2295,0.0,0.0,72.6134,73.1156,0.0,50
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT,10.0,0.0,40.0,100.0,59.1957,67.3041,0.158,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,FT-Mem,58.599,58.0339,60.2941,95.6667,67.6438,77.5265,0.2158,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EWC,57.7275,56.9631,60.0208,96.3333,67.7399,77.0054,0.437,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,EEIL,72.262,73.8493,67.5,81.0,70.0043,79.4807,0.3809,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,BiC,72.3899,74.6945,65.4762,73.3333,71.5538,82.3748,0.3118,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Référence,75.778,78.9352,66.3063,61.3333,75.076,86.4787,0.6245,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,1,Exploits,Jamais mis à jour,57.6931,76.9242,0.0,0.0,71.6794,80.6533,0.0,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT,6.6667,0.0,33.3333,100.0,51.2099,50.978,0.1593,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,FT-Mem,64.1931,63.9804,65.0442,98.0,62.1545,69.2956,0.2196,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EWC,64.7521,64.3868,66.2132,97.3333,64.7427,69.4119,0.4444,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,EEIL,70.2906,69.033,75.321,88.0,67.0505,67.9695,0.4039,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,BiC,66.5639,65.525,70.7196,95.0,69.8876,76.5866,0.3456,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Référence,75.4304,73.6504,82.5503,82.0,74.2881,80.2066,0.7794,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,2,Reconnaissance,Jamais mis à jour,41.5018,51.8772,0.0,0.0,70.2401,65.9222,0.0,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT,4.7619,0.0,28.5714,100.0,50.0605,50.2319,0.1521,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,FT-Mem,63.9784,63.9086,64.3275,91.6667,61.6657,67.4809,0.2351,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EWC,64.5974,64.4537,65.3159,91.3333,60.9176,64.517,0.4716,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,EEIL,73.183,70.1852,88.172,82.0,62.7499,57.1003,0.4353,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,BiC,67.8418,64.8341,82.88,86.3333,73.6572,89.6799,0.3611,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Référence,75.7182,72.9309,89.6552,82.3333,77.2287,96.1939,0.8894,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,3,Generic,Jamais mis à jour,31.4908,37.789,0.0,0.0,67.5098,56.5885,0.0,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT,3.5714,0.0,25.0,100.0,49.9634,49.989,0.1583,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,FT-Mem,67.9843,68.0527,67.5737,99.3333,58.0309,64.4286,0.2598,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EWC,68.7329,68.7009,68.9252,98.3333,60.5822,71.0032,0.4982,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,EEIL,70.5581,70.6577,69.961,89.6667,64.814,73.6972,0.5029,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,BiC,69.0635,68.8715,70.2155,92.3333,74.489,79.0573,0.5129,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Référence,73.5398,73.776,72.1228,94.0,75.1838,73.5436,1.8228,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,4,Analysis,Jamais mis à jour,24.9865,29.1509,0.0,0.0,69.3964,78.8293,0.0,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT,2.7778,0.0,22.2222,100.0,50.0056,50.0099,0.2693,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,FT-Mem,61.8642,63.6512,49.3551,95.6667,56.9936,57.1259,0.4549,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EWC,61.7649,63.3707,50.5245,96.3333,60.029,58.3752,0.8425,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,EEIL,63.8861,66.4604,45.8667,57.3333,64.5456,74.0927,0.8127,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,BiC,61.5475,67.3623,20.8437,14.0,75.0233,82.7843,0.6748,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Référence,66.247,69.9125,40.5892,41.3333,81.3605,88.8517,2.066,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,5,Backdoor,Jamais mis à jour,20.8835,23.8668,0.0,0.0,71.5947,84.785,0.0,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,49.9749,49.9723,0.2014,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,FT-Mem,58.698,57.7336,66.4132,96.3235,63.4538,51.6219,0.4215,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EWC,59.1574,58.1648,67.0984,95.2206,61.6045,49.8719,0.795,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,EEIL,63.7007,62.1164,76.3754,86.7647,62.587,51.6783,0.8184,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,BiC,61.0705,59.5314,73.3835,89.7059,73.5468,62.5374,0.4362,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Référence,67.1455,65.2971,81.932,84.1912,82.1633,81.7613,1.3643,100
+UNSW-NB15,0,DoS > Fuzzers > Exploits > Reconnaissance > Generic > Analysis > Backdoor > Shellcode,6,Shellcode,Jamais mis à jour,17.6823,19.8926,0.0,0.0,70.3549,60.7823,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT,10.0,0.0,40.0,100.0,67.3956,52.8848,0.1535,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,FT-Mem,75.646,77.5784,69.8487,100.0,85.2224,78.485,0.1956,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EWC,75.5224,77.4677,69.6864,100.0,83.6187,75.777,0.3968,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,EEIL,77.7228,82.0483,64.7462,78.6667,93.7341,90.9734,0.3539,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,BiC,78.2539,82.9821,64.0693,74.0,93.3184,89.8846,0.3083,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Référence,77.1739,87.3674,46.5934,35.3333,94.0691,91.9133,0.5996,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,1,Backdoor,Jamais mis à jour,63.6566,84.8754,0.0,0.0,91.2215,87.3162,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT,6.6667,0.0,33.3333,100.0,60.7272,50.1722,0.1557,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,FT-Mem,67.1137,68.257,62.5407,96.0,82.1515,53.6758,0.2157,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EWC,66.9627,68.0716,62.5272,95.6667,80.445,53.1314,0.432,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,EEIL,75.9729,74.2344,82.9268,90.6667,83.6148,53.4431,0.3921,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,BiC,76.5113,74.7144,83.6991,89.0,83.3264,53.6572,0.3354,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Référence,76.3167,74.1026,85.1735,90.0,83.3264,53.7875,0.7735,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,2,Fuzzers,Jamais mis à jour,44.1608,55.201,0.0,0.0,81.7095,53.1733,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT,4.7619,0.0,28.5714,100.0,49.9615,49.9423,0.1643,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,FT-Mem,55.1549,57.1929,44.9649,96.0,78.7828,72.078,0.2314,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EWC,55.1737,57.1873,45.1057,96.0,77.3358,69.0257,0.4572,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,EEIL,70.2805,72.6202,58.5821,52.3333,81.568,76.0329,0.4314,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,BiC,68.6674,72.2254,50.8772,38.6667,82.265,76.6704,0.3502,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Référence,71.1523,72.2614,65.6064,55.0,82.935,82.8029,0.9004,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,3,DoS,Jamais mis à jour,32.51,39.012,0.0,0.0,80.4113,75.2187,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT,3.5714,0.0,25.0,100.0,49.999,49.9992,0.1535,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,FT-Mem,56.4061,58.062,46.4711,97.6667,68.1122,55.0251,0.2512,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EWC,57.3407,59.0623,47.0113,97.0,64.3968,53.727,0.4888,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,EEIL,69.215,67.8807,77.2213,79.6667,76.2268,59.2546,0.4955,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,BiC,69.1063,67.9232,76.2053,81.6667,80.7649,72.4083,0.3708,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Référence,71.6729,69.7706,83.087,84.3333,83.4,87.4837,1.0231,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,4,Reconnaissance,Jamais mis à jour,24.9757,29.1384,0.0,0.0,77.2272,61.3065,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT,2.7778,0.0,22.2222,100.0,49.9986,49.9958,0.1525,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,FT-Mem,53.3834,54.7758,43.6364,92.0,69.8353,63.0793,0.277,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EWC,55.0069,56.3487,45.614,91.0,67.808,58.096,0.5444,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,EEIL,63.2907,64.3395,55.9486,58.0,74.6617,65.0335,0.5737,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,BiC,62.1585,62.6907,58.4337,64.6667,79.9593,74.7627,0.4121,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Référence,68.1018,68.6369,64.3564,65.0,83.2336,86.7486,1.2647,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,5,Exploits,Jamais mis à jour,19.9383,22.7867,0.0,0.0,76.5441,72.4456,0.0,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT,2.0531,0.0,18.4783,100.0,50.0,50.0,0.1222,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,FT-Mem,57.559,57.1253,61.0286,98.1618,67.4348,51.4269,0.2443,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EWC,56.8664,56.5851,59.1166,95.9559,66.2167,50.77,0.4787,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,EEIL,62.5285,61.0666,74.2236,87.8676,71.2017,52.443,0.5651,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,BiC,60.9407,60.0242,68.272,88.6029,78.1816,68.9009,0.3718,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Référence,68.4245,66.5646,83.3034,85.2941,79.9912,76.3216,1.3326,100
+UNSW-NB15,1,Generic > Analysis > Backdoor > Fuzzers > DoS > Reconnaissance > Exploits > Shellcode,6,Shellcode,Jamais mis à jour,16.5054,18.5686,0.0,0.0,73.9046,53.5258,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT,15.1624,7.3195,38.6913,100.0,68.3096,53.7208,0.1177,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,FT-Mem,83.9115,85.9985,77.6504,99.6324,87.9206,75.2439,0.1593,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EWC,85.2783,87.2762,79.2846,97.7941,87.6069,74.0943,0.3332,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,EEIL,89.0424,90.4611,84.7863,91.1765,88.0295,74.9565,0.3034,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,BiC,88.5004,90.3524,82.9443,84.9265,86.1662,70.4199,0.2624,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Référence,91.927,92.1622,91.2214,87.8676,89.9728,85.7026,0.5665,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,1,Shellcode,Jamais mis à jour,61.7867,82.3823,0.0,0.0,84.3477,66.725,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT,6.772,0.0,33.86,100.0,54.2317,53.5269,0.1565,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,FT-Mem,74.5592,76.7397,65.8371,97.0,85.0885,78.0104,0.2254,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EWC,75.9603,78.2837,66.6667,96.3333,84.2715,77.6475,0.4477,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,EEIL,83.9243,86.0095,75.5832,81.0,86.5582,77.9453,0.4099,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,BiC,81.0849,84.0037,69.4097,64.6667,84.5132,76.8007,0.3431,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Référence,85.183,87.2361,76.9706,83.0,87.7349,83.3706,0.7275,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,2,DoS,Jamais mis à jour,43.6095,54.5118,0.0,0.0,82.3325,76.475,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT,4.8263,0.0,28.9575,100.0,51.8728,51.1658,0.1571,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,FT-Mem,64.3233,66.1495,55.1923,95.6667,80.6769,71.3987,0.2556,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EWC,65.7052,67.5572,56.4453,96.3333,79.3569,69.8539,0.4721,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,EEIL,74.3283,76.7458,62.2407,75.0,83.3738,71.7755,0.4766,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,BiC,71.7877,73.5377,63.0372,73.3333,82.5592,72.762,0.4088,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Référence,77.5012,80.0246,64.8841,60.6667,88.5979,84.6454,0.885,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,3,Exploits,Jamais mis à jour,32.4632,38.9558,0.0,0.0,79.8509,70.1563,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT,3.6136,0.0,25.2951,100.0,50.0136,50.0021,0.1567,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,FT-Mem,63.419,64.5461,56.6567,94.3333,79.5449,55.6719,0.2573,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EWC,63.3421,64.5776,55.9289,94.3333,78.5058,55.5974,0.5171,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,EEIL,71.6495,72.3351,67.5362,77.6667,80.1112,56.542,0.5293,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,BiC,70.7737,70.9197,69.8972,79.3333,78.2538,56.8211,0.3913,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Référence,74.1371,74.4827,72.0635,75.6667,83.0905,56.7467,1.0572,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,4,Fuzzers,Jamais mis à jour,24.4404,28.5138,0.0,0.0,75.9063,56.5513,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT,2.8069,0.0,22.4551,100.0,50.0015,50.0018,0.1541,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,FT-Mem,66.5963,66.5326,67.0429,99.0,81.0487,87.6419,0.2821,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EWC,66.7902,66.8185,66.5922,99.3333,79.5955,81.2209,0.53,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,EEIL,67.761,67.4941,69.6296,94.0,80.4471,85.7808,0.5609,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,BiC,67.6691,67.5381,68.5857,91.3333,78.3809,85.5946,0.4306,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Référence,72.3246,72.761,69.2695,91.6667,81.8719,88.8889,1.2059,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,5,Analysis,Jamais mis à jour,19.5553,22.349,0.0,0.0,76.8995,82.7657,0.0,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.1525,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,FT-Mem,60.6172,61.8894,50.4394,95.6667,78.7466,87.2045,0.2848,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EWC,60.339,61.4965,51.0791,94.6667,74.4995,75.777,0.522,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,EEIL,62.9442,64.8564,47.6471,54.0,82.125,95.2215,0.5905,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,BiC,59.8889,64.8814,19.9488,13.0,79.6669,94.0536,0.4074,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Référence,67.0681,69.9524,43.9932,43.3333,84.2629,94.3514,1.5188,100
+UNSW-NB15,2,Reconnaissance > Generic > Shellcode > DoS > Exploits > Fuzzers > Analysis > Backdoor,6,Backdoor,Jamais mis à jour,16.324,18.3645,0.0,0.0,79.022,93.6814,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT,10.5352,0.4415,40.8163,100.0,54.7527,54.6994,0.1567,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,FT-Mem,76.1449,77.8134,71.1392,93.6667,74.8167,68.6348,0.2193,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EWC,75.8761,77.2098,71.875,92.0,74.9576,67.3367,0.4422,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,EEIL,83.233,85.353,76.873,78.6667,76.4735,74.7999,0.3879,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,BiC,83.3299,84.9502,78.4689,82.0,74.8648,75.7491,0.3207,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Référence,86.2898,88.4957,79.6721,81.0,70.714,75.9213,0.5459,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,1,DoS,Jamais mis à jour,60.7387,80.9849,0.0,0.0,77.9863,69.7097,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT,6.772,0.0,33.86,100.0,50.7985,50.3286,0.1488,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,FT-Mem,75.4165,77.273,67.9907,97.0,67.7581,56.4117,0.2129,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EWC,75.1707,76.7648,68.7943,97.0,72.5793,65.5918,0.4235,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,EEIL,77.6354,78.8561,72.7528,86.3333,79.9362,87.6373,0.4027,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,BiC,77.1052,77.6315,75.0,91.0,76.6537,88.6004,0.3485,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Référence,81.2345,81.9598,78.3333,94.0,73.7596,81.6118,0.741,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,2,Backdoor,Jamais mis à jour,44.1709,55.2137,0.0,0.0,81.0367,89.9032,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,50.0696,50.0465,0.1685,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,FT-Mem,65.5306,67.6716,54.8255,89.0,63.7757,51.9868,0.2519,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EWC,64.6412,66.7082,54.306,89.3333,68.4526,53.4757,0.4791,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,EEIL,72.8665,73.6573,68.9127,75.0,75.7629,55.8906,0.4676,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,BiC,73.3561,73.9454,70.4097,77.3333,74.1404,55.965,0.3771,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Référence,77.7984,78.1541,76.0196,77.6667,73.9033,54.8204,0.9002,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,3,Fuzzers,Jamais mis à jour,32.3325,38.799,0.0,0.0,76.0673,56.6536,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9201,49.9745,0.1668,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,FT-Mem,66.2556,66.4936,64.8276,94.0,68.6182,86.8509,0.2607,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EWC,67.3775,67.0408,69.3982,90.3333,65.3254,58.11,0.5206,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,EEIL,72.7801,70.4225,86.9258,82.0,69.4303,56.1232,0.5171,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,BiC,74.9981,72.7565,88.4477,81.6667,74.3994,84.357,0.3954,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Référence,78.067,76.1909,89.3238,83.6667,75.4053,94.5003,1.0598,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,4,Generic,Jamais mis à jour,25.3421,29.5658,0.0,0.0,72.2339,53.4245,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0,50.0,0.165,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,FT-Mem,58.8112,60.8003,44.8878,90.0,65.3593,56.7513,0.291,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EWC,62.615,64.2452,51.2031,88.6667,64.9268,57.4051,0.552,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,EEIL,65.8668,67.2328,56.305,64.0,66.6817,59.7385,0.5795,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,BiC,65.8517,66.9103,58.4416,75.0,69.9909,68.3417,0.4265,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Référence,72.6323,74.3801,60.3978,55.6667,78.4341,76.4564,1.2182,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,5,Exploits,Jamais mis à jour,20.5052,23.4345,0.0,0.0,70.2327,58.4124,0.0,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.1584,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,FT-Mem,59.768,60.735,52.0325,96.0,64.3189,56.6118,0.2893,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EWC,59.5393,60.4844,51.9784,96.3333,63.9536,65.3006,0.5374,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,EEIL,59.2672,60.2367,51.5115,71.0,66.2985,76.5541,0.5974,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,BiC,61.0513,62.3142,50.9485,62.6667,69.5286,84.1941,0.4317,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Référence,67.9581,69.7209,53.8556,73.3333,73.2266,71.4871,1.3609,100
+UNSW-NB15,3,Reconnaissance > Shellcode > DoS > Backdoor > Fuzzers > Generic > Exploits > Analysis,6,Analysis,Jamais mis à jour,17.2059,19.3567,0.0,0.0,71.9532,83.8358,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT,10.0,0.0,40.0,100.0,51.5417,50.3071,0.1533,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,FT-Mem,63.288,63.4094,62.9237,99.0,79.3985,79.3086,0.1961,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EWC,61.6024,61.5115,61.875,99.0,80.7913,80.5509,0.4063,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,EEIL,67.2501,69.7406,59.7786,81.0,84.4113,82.6261,0.3518,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,BiC,66.5669,69.5267,57.6874,75.6667,84.8905,82.4819,0.306,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Référence,68.0832,69.5366,63.7232,89.0,87.4031,86.1065,0.6772,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,1,Analysis,Jamais mis à jour,55.5209,74.0279,0.0,0.0,84.3818,82.198,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT,6.2385,0.0,31.1927,100.0,50.7252,51.1276,0.1359,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,FT-Mem,65.3185,61.1314,82.0669,99.2647,79.5253,66.4324,0.2199,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EWC,68.2483,64.1715,84.5554,99.6324,79.2764,66.181,0.4548,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,EEIL,69.7765,65.2995,87.6847,98.1618,81.5417,71.6772,0.3619,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,BiC,69.178,64.4927,87.9195,96.3235,80.5091,71.2307,0.3414,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Référence,71.0957,66.2587,90.4437,97.4265,84.412,81.2789,0.917,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,2,Shellcode,Jamais mis à jour,39.665,49.5812,0.0,0.0,80.1863,66.3042,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT,4.8263,0.0,28.9575,100.0,49.9091,49.8247,0.2071,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,FT-Mem,59.9173,61.2167,53.4208,95.0,75.4282,55.2345,0.3296,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EWC,59.5543,61.0368,52.1415,93.3333,75.0783,55.402,0.6074,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,EEIL,67.8803,66.48,74.8815,79.0,77.0649,55.1461,0.5618,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,BiC,66.5427,65.7991,70.2609,67.3333,75.8113,54.4668,0.467,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Référence,72.2483,70.8128,79.4258,83.0,78.3489,54.5691,1.1668,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,3,Fuzzers,Jamais mis à jour,28.6246,34.3496,0.0,0.0,74.8573,54.0387,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT,3.6136,0.0,25.2951,100.0,49.9989,50.0043,0.2107,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,FT-Mem,64.6201,63.438,71.7131,90.0,79.032,91.3317,0.3834,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EWC,66.0547,65.2573,70.8389,88.6667,78.3436,88.3166,0.7353,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,EEIL,69.2376,66.4254,86.1111,82.6667,77.8268,86.2228,0.6622,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,BiC,67.5527,64.5258,85.7143,80.0,76.4506,81.3372,0.4855,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Référence,73.7603,71.1652,89.3309,82.3333,80.9738,93.7698,1.3622,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,4,Generic,Jamais mis à jour,21.9763,25.6391,0.0,0.0,71.5801,55.4997,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT,2.8069,0.0,22.4551,100.0,50.0002,50.0018,0.2105,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,FT-Mem,59.7932,60.7868,52.8376,90.0,79.7768,77.6754,0.3818,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EWC,58.9555,59.9508,51.9884,89.3333,78.6187,72.8131,0.7173,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,EEIL,65.3169,65.6732,62.8225,69.0,76.6798,72.9295,0.7063,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,BiC,63.5208,64.1146,59.364,56.0,76.531,79.4156,0.5264,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Référence,70.2119,70.6375,67.2326,66.0,80.2227,81.6211,1.5495,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,5,Exploits,Jamais mis à jour,17.6658,20.1895,0.0,0.0,72.5407,78.2151,0.0,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT,2.2432,0.0,20.1884,100.0,50.0,50.0,0.2039,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,FT-Mem,56.1893,57.6661,44.3755,95.3333,77.9221,84.2779,0.3922,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EWC,56.405,58.0183,43.4981,95.3333,76.3026,80.1833,0.7239,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,EEIL,61.6635,62.1335,57.9035,58.0,77.0564,80.1508,0.7879,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,BiC,61.0787,61.3684,58.7611,55.3333,76.9923,78.8061,0.6194,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Référence,66.347,65.307,74.6667,74.6667,80.8109,87.037,1.9369,100
+UNSW-NB15,4,Backdoor > DoS > Analysis > Shellcode > Fuzzers > Generic > Exploits > Reconnaissance,6,Reconnaissance,Jamais mis à jour,14.4262,16.2295,0.0,0.0,72.6134,73.1156,0.0,100
