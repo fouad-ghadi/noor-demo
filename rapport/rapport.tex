@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 \usepackage{lmodern,microtype}
-\usepackage[margin=2.4cm]{geometry}
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,booktabs,tabularx,array,xcolor,enumitem,caption}
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.17}
@@ -12,6 +12,8 @@
 
 \definecolor{bleu}{HTML}{1F4E79}
 \definecolor{clair}{HTML}{8DB4D9}
+\definecolor{gris1}{HTML}{6B6B6B}
+\definecolor{gris2}{HTML}{BDBDBD}
 \definecolor{ocre}{HTML}{D9902F}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -32,254 +34,243 @@
 
 \section{Introduction}
 
-Un détecteur d'intrusions surveille le trafic d'un réseau et signale les attaques. Le problème, c'est que les attaques changent : un modèle entraîné cette année ne connaît pas celles de l'année prochaine. On peut tout ré-entraîner à chaque fois, mais c'est long, et il faut garder toutes les anciennes données.
+Un système de détection d'intrusions (NIDS) analyse le trafic d'un réseau pour y repérer des attaques. Or les attaques évoluent : un modèle entraîné à une date donnée ne connaît pas celles qui apparaissent ensuite. Le ré-entraîner entièrement à chaque nouveauté est coûteux et impose de conserver toutes les données passées. L'\emph{apprentissage incrémental} consiste au contraire à mettre à jour le modèle existant. Il se heurte à l'\emph{oubli catastrophique} : en s'adaptant aux nouvelles données, le réseau modifie des poids utiles aux anciennes et perd une partie de ses connaissances.
 
-L'autre solution est de mettre le modèle à jour au fur et à mesure. C'est ce que nous appelons ici l'\emph{apprentissage en ligne}. Elle a un défaut connu : en apprenant une nouvelle attaque, le réseau modifie ses poids et perd une partie de ce qu'il savait. On parle d'\emph{oubli catastrophique}. D'où notre question :
+Ce phénomène est une manifestation du \textbf{dilemme stabilité--plasticité}~\cite{dilemme}. Un système qui apprend doit être assez \emph{plastique} pour intégrer du nouveau, et assez \emph{stable} pour conserver l'acquis. Trop de plasticité provoque l'oubli ; trop de stabilité empêche d'apprendre. Notre problématique est donc la suivante :
 
 \begin{quote}
-\emph{Comment un détecteur d'intrusions peut-il apprendre de nouvelles attaques au fil du temps, sans oublier celles qu'il connaît déjà ?}
+\emph{Comment un détecteur d'intrusions peut-il apprendre de nouvelles attaques sans perdre celles qu'il connaît, et à quel prix ?}
 \end{quote}
 
-Nous commençons par la synthèse et la critique de l'article 1. Ses limites nous servent ensuite à choisir l'article 2, que nous analysons à son tour. Nous terminons par une comparaison des deux et par ce qu'on pourrait construire à partir d'eux.
+Ce dilemme sert de fil conducteur au rapport. Nous étudions comment l'article 1 le traite par l'\emph{architecture} du réseau, puis comment l'article 2 évalue des réponses fondées sur l'\emph{entraînement}. Nous examinons enfin si les deux approches peuvent être combinées, et sous quelles conditions.
 
-\section{L'article 1 : un détecteur qui grandit}
+\section{Article 1 : une réponse par l'architecture}
 
-\subsection{La question et les hypothèses}
+\subsection{Hypothèses et méthode}
 
-L'article de Mia et al.~\cite{mia}, présenté à la conférence ICONS en 2025, cherche à construire un détecteur qui apprend toute sa vie, avec peu d'étiquettes et peu d'énergie. Il repose sur trois hypothèses :
+Mia et al.~\cite{mia} proposent un détecteur capable d'apprendre en continu avec peu d'étiquettes et peu d'énergie. Ils utilisent un réseau de neurones à impulsions (SNN), dont les neurones ne communiquent que par des signaux brefs et rares. Le système comporte deux phases.
 
-\begin{itemize}[leftmargin=*]
-\item les attaques sont rares, donc un petit filtre peut écarter l'essentiel du trafic normal ;
-\item un réseau qui ajoute des neurones pour les nouvelles attaques n'a pas besoin d'écraser les anciens ;
-\item les réseaux de neurones à impulsions (SNN), où les neurones ne communiquent que par de brefs signaux, consomment peu.
-\end{itemize}
+\textbf{Phase 1, détection.} Un SNN de taille fixe (100 neurones) sépare le trafic normal des attaques. Il apprend par la règle STDP, qui ajuste une connexion selon l'ordre d'activation des deux neurones qu'elle relie.
 
-\subsection{La méthode}
+\textbf{Phase 2, identification.} Un second SNN ne reçoit que le trafic suspect et en détermine le type. Le dilemme y est traité par deux mécanismes. La \emph{croissance} ajoute un neurone lorsqu'aucun neurone existant ne répond bien à une entrée : la plasticité est placée dans de nouvelles unités. La règle \emph{Ad-STDP} multiplie chaque modification de poids par un facteur $f_i$, propre au neurone, qui décroît à mesure qu'il se spécialise : la stabilité est ainsi réglée neurone par neurone. Le réseau atteint environ 90 neurones.
 
-\textbf{Phase 1 : filtrer.} Un SNN léger de 100 neurones, de taille fixe, classe le trafic en normal ou attaque. Il apprend avec la règle STDP classique, qui modifie une connexion selon l'ordre dans lequel deux neurones s'activent.
+L'apprentissage est non supervisé. Quelques exemples étiquetés servent ensuite à associer chaque neurone à une classe : l'approche est donc semi-supervisée.
 
-\textbf{Phase 2 : identifier.} Un second SNN reçoit seulement le trafic suspect et cherche le type d'attaque. Il ajoute un neurone quand aucun neurone existant ne réagit bien à une entrée, et supprime ceux qui ne servent pas. Il passe ainsi d'une dizaine à environ 90 neurones. Sa règle d'apprentissage, Ad-STDP, donne à chaque neurone un facteur qui baisse à mesure qu'il se spécialise : un neurone expérimenté change donc de moins en moins.
+\subsection{Résultats}
 
-Presque tout l'apprentissage se fait sans étiquettes. Quelques exemples étiquetés servent seulement, à la fin, à dire quelle attaque chaque neurone représente.
-
-\subsection{Les résultats}
-
-Le modèle est testé sur UNSW-NB15, avec six types d'attaques appris l'un après l'autre, sans revoir les données passées.
+Le modèle est évalué sur UNSW-NB15, avec six types d'attaques présentés successivement, sans accès aux données passées.
 
 \begin{table}[!htb]
 \centering\small
 \begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Bonnes réponses} & \textbf{SNN statique} & \textbf{Article 1}\\
+\textbf{Exactitude} & \textbf{SNN statique} & \textbf{Article 1}\\
 \midrule
-Phase 1 (normal ou attaque) & non précisé & 94,3\,\%\\
+Phase 1 (normal ou attaque) & non précisée & 94,3\,\%\\
 Phase 2 (type d'attaque) & 46,6\,\% & 66,3\,\%\\
-Ensemble (estimation) & 80,0\,\% & 85,3\,\%\\
+Ensemble (estimation des auteurs) & 80,0\,\% & 85,3\,\%\\
 \bottomrule
 \end{tabular}
-\caption{Résultats de l'article 1 sur UNSW-NB15.}
+\caption{Résultats de l'article 1 sur UNSW-NB15. Aucun écart-type n'est fourni.}
 \end{table}
 
-\subsection{Notre analyse critique}
+\subsection{Analyse critique}
 
-\textbf{Les points forts.} Séparer la détection et l'identification est une bonne idée, que l'article 2 viendra appuyer. Le réseau est très petit, ne garde aucune ancienne donnée et demande peu d'étiquettes. Le gain de la phase 2, près de 20 points, est net.
+\textbf{Apports.} La séparation entre détection et identification est pertinente, et l'article 2 viendra l'appuyer. Le réseau est compact, ne conserve aucune donnée et nécessite peu d'étiquettes. Le gain de 20 points en phase 2 montre l'intérêt d'un réseau dynamique.
 
-\textbf{Les limites.} Elles touchent surtout à la façon dont le modèle est évalué.
+\textbf{Limites.}
 \begin{enumerate}[leftmargin=*]
-\item \textbf{L'oubli n'est pas mesuré.} L'article annonce qu'il le réduit, mais ne donne pas les performances sur chaque attaque avant et après l'apprentissage des suivantes. C'est pourtant sa promesse principale.
-\item \textbf{La comparaison est trop courte.} Le seul adversaire est un SNN statique. Aucune méthode connue contre l'oubli n'est testée.
-\item \textbf{Le score global cache des faiblesses.} Les 85,3\,\% sont une estimation, calculée à partir des deux phases, et le trafic normal y pèse plus de 70\,\%. En phase 2, une attaque sur trois est mal identifiée, et pour la classe 3 le rappel est d'environ 0,2, moins bien que le modèle statique.
-\item \textbf{Il manque des mesures utiles en pratique.} Le taux de fausses alertes n'est pas donné, et l'économie d'énergie est déduite de l'activité des neurones en simulation, pas mesurée.
-\item \textbf{Un seul jeu de données}, qui date de 2015, et dont trois types d'attaques sur neuf ont été retirés faute d'exemples.
+\item \textbf{La réduction de l'oubli est affirmée, mais non mesurée.} L'article ne donne pas les performances sur chaque attaque avant et après l'apprentissage des suivantes. Un meilleur score final peut provenir d'une plus grande capacité, et non d'une meilleure rétention.
+\item \textbf{Le protocole de comparaison est insuffisant.} Le seul modèle de référence est un SNN statique ; aucune méthode établie contre l'oubli n'est évaluée.
+\item \textbf{Le score global est peu informatif.} Il est dominé par le trafic normal, alors qu'une attaque sur trois est mal identifiée en phase 2. De plus, les proportions annoncées (72,5\,\% de trafic normal et 28,5\,\% d'attaques) totalisent 101\,\%. D'après notre calcul, les 85,3\,\% se retrouvent avec 71,5\,\% de trafic normal.
+\item \textbf{Des mesures opérationnelles manquent.} Le taux de fausses alertes n'est pas indiqué, et le gain énergétique est déduit de l'activité simulée des neurones, sans mesure sur puce.
+\item \textbf{La généralisation reste à établir} : un seul jeu de données, datant de 2015, dont trois types d'attaques sur neuf ont été écartés faute d'exemples.
 \end{enumerate}
 
-Les auteurs prévoient eux-mêmes de tester des données plus complexes et d'apprendre directement sur une puce. Pour notre part, la première limite nous semble la plus importante. C'est elle qui a guidé la suite.
+La première limite est la plus importante, car elle porte sur la promesse centrale de l'article. Elle oriente le choix du second.
 
-\section{Le choix de l'article 2}
+\section{Choix de l'article 2}
+
+\subsection{Deux orientations possibles}
+
+L'article 1 pouvait être prolongé dans deux directions : approfondir les \emph{architectures neuromorphiques}, ou approfondir l'\emph{oubli catastrophique}. Nous avons retenu la seconde pour trois raisons.
+\begin{itemize}[leftmargin=*]
+\item \textbf{L'oubli est le problème, le SNN est un moyen.} Un détecteur peu gourmand qui perd ses connaissances ne répond pas au besoin. La question de la rétention précède donc celle de l'énergie.
+\item \textbf{C'est la principale lacune de l'article 1.} Un second article neuromorphique qui ne mesure pas l'oubli l'aurait laissée ouverte.
+\item \textbf{Les résultats sont en partie transposables.} Rejeu ou correction du biais sont des principes d'entraînement, que les auteurs de l'article 2 présentent comme indépendants de l'architecture.
+\end{itemize}
+Ce choix a un coût : les deux articles n'emploient pas le même type de réseau. Leurs chiffres ne sont pas comparables, et le transfert d'une méthode du CNN vers le SNN doit être démontré. La section~\ref{sec:hybride} y est consacrée.
 
 \subsection{Les trois candidats}
 
-Nos recherches nous ont menés à trois articles.
-
 \begin{itemize}[leftmargin=*]
-\item \textbf{SPIDER}~\cite{spider}, présenté à la conférence IEEE INFOCOM en 2024. Le modèle apprend avec peu d'étiquettes. Pour ne pas oublier, il interdit aux mises à jour d'aller dans les directions qui comptaient pour les tâches passées.
-\item \textbf{SCNN--OeSNN--ELM}~\cite{li}, paru dans la revue \emph{Scientific Reports} en 2026. C'est un modèle hybride à impulsions qui détecte les anomalies dans un flux de données, sans étiquettes.
-\item \textbf{Cerasuolo et al.}~\cite{cerasuolo}, paru dans la revue \emph{Computer Networks} en 2025. Les auteurs ne proposent pas un modèle de plus : ils comparent huit méthodes d'apprentissage incrémental sur le même problème.
+\item \textbf{SPIDER}~\cite{spider} apprend de façon semi-supervisée. Il limite l'oubli en interdisant aux mises à jour les directions importantes pour les tâches passées.
+\item \textbf{SCNN--OeSNN--ELM}~\cite{li} est un modèle hybride à impulsions qui détecte des anomalies dans un flux, sans étiquettes.
+\item \textbf{Cerasuolo et al.}~\cite{cerasuolo} ne proposent pas de nouveau modèle : ils comparent huit méthodes incrémentales sur un même réseau.
 \end{itemize}
 
-Avant de juger, nous avons décrit chaque article de la même façon, avec trois questions : quel type de neurones, quelle architecture, et quels anciens exemples le modèle revoit-il ?
-
 \begin{table}[!htb]
-\centering\small
-\begin{tabularx}{\textwidth}{@{}P{2.5cm}P{1.7cm}LL@{}}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}LLL@{}}
 \toprule
-\textbf{Article} & \textbf{Neurones} & \textbf{Architecture} & \textbf{Anciens exemples}\\
+ & \textbf{SPIDER} & \textbf{SCNN--OeSNN--ELM} & \textbf{Cerasuolo et al.}\\
 \midrule
-Article 1 & SNN & Deux réseaux à la suite, dont un qui grandit & Aucun\\
-SPIDER & ANN & Réseau dense de 4 à 6 couches & Tirés au hasard dans la tâche précédente, sans étiquettes\\
-SCNN--OeSNN--ELM & SNN & Codage gaussien, deux couches convolutives, réservoir évolutif, puis sortie ELM & Aucun : 50 neurones au plus, le plus ancien est supprimé\\
-Cerasuolo et al. & CNN & Un seul CNN, le même pour toutes les méthodes & 25 par classe, les plus représentatifs (\emph{herding})\\
+Réseau & ANN dense, 4 à 6 couches & SNN : convolutions, réservoir évolutif, sortie ELM & CNN unique pour toutes les méthodes\\
+Anciens exemples & Tâche précédente, tirés au hasard, sans étiquettes & Aucun & 25 par classe, les plus représentatifs (\emph{herding})\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Critères nécessaires pour répondre à la problématique}}\\
+1. Apprend à \emph{nommer} de nouvelles attaques & \non{} : normal ou attaque & \non{} : normal ou anomalie & \oui{} : une classe par attaque\\
+2. Quantifie la perte sur l'ancien et le nouveau & \partiel{} : performances finales seulement & \non & \oui{} : écart à un ré-entraînement complet\\
+3. Compare des méthodes contre l'oubli & \oui{} : plusieurs, dont EWC et A-GEM & \non{} : deux autres SNN & \oui{} : huit méthodes\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Critères complémentaires}}\\
+4. Évolution naturelle du trafic & \oui{} : AnoShift, dix ans de trafic réel & \partiel{} : flux, surtout hors réseau & \non{} : jeux courts\\
+5. Trafic IoT récent & \non{} : six jeux réseau, 1999 à 2018 & \non & \oui{} : quatre jeux, 2018 à 2022\\
+6. Peu d'étiquettes & \oui{} : 20\,\% au plus & \oui{} : aucune & \partiel{} : une cinquantaine par attaque\\
+7. Proximité neuromorphique, énergie & \non & \oui & \non\\
 \bottomrule
 \end{tabularx}
-\caption{L'article 1 et les trois candidats, décrits de la même façon.}
-\label{tab:archi}
-\end{table}
-
-\subsection{La comparaison}
-
-Nous avons tiré nos critères de la problématique et des limites de l'article 1. Les quatre premiers sont indispensables pour répondre à notre question. Les trois derniers sont un plus. Le tableau~\ref{tab:choix} donne le résultat, avec la raison à chaque fois.
-
-\begin{table}[!htb]
-\centering\small
-\begin{tabularx}{\textwidth}{@{}P{3.5cm}LLL@{}}
-\toprule
-\textbf{Critère} & \textbf{SPIDER} & \textbf{SCNN--OeSNN--ELM} & \textbf{Cerasuolo et al.}\\
-\midrule
-1. Apprend de nouveaux types d'attaques & \partiel{} : dit seulement normal ou attaque & \non{} : dit seulement normal ou anomalie & \oui{} : ajoute chaque nouvelle attaque\\
-2. Mesure l'oubli & \partiel{} : le traite, mais ne chiffre pas la perte & \non{} : n'en parle pas & \oui{} : perte chiffrée\\
-3. Compare des méthodes contre l'oubli & \oui{} : plusieurs, dont EWC & \non{} : deux autres SNN & \oui{} : huit méthodes\\
-4. Teste sur du trafic réseau récent & \partiel{} : six jeux, de 1999 à 2018 & \partiel{} : surtout des séries générales & \oui{} : quatre jeux, de 2018 à 2022\\
-\midrule
-5. Paru dans une revue & \non{} : conférence & \oui & \oui\\
-6. Demande peu d'étiquettes & \oui{} : 20\,\% au maximum & \oui{} : aucune & \partiel{} : étiquettes requises, mais quelques dizaines par attaque peuvent suffire\\
-7. S'intéresse à l'énergie & \non & \oui & \non\\
-\midrule
-\textbf{Décision} & Non retenu & Non retenu & \textbf{Retenu}\\
-\bottomrule
-\end{tabularx}
-\caption{Les trois candidats face à nos critères.}
+\caption{Les trois candidats face à nos critères. Les critères 1 à 3 découlent des limites 1 et 2 de l'article 1 et du rôle de sa phase 2 ; les critères 4 à 7, de ses autres limites et de ses points forts.}
 \label{tab:choix}
 \end{table}
 
-\textbf{SPIDER} est l'article qui nous a fait le plus hésiter. Il traite vraiment l'oubli, se contente de 20\,\% de données étiquetées au maximum et annonce un temps d'entraînement divisé par deux. Trois raisons nous ont arrêtés :
-\begin{itemize}[leftmargin=*]
-\item Il répond seulement par \og normal \fg{} ou \og attaque \fg{}. Quand une nouvelle attaque arrive, il n'apprend pas à la nommer, alors que c'est le rôle de la phase 2 de l'article 1.
-\item Il donne les performances finales, sans mesurer ce qui a été perdu à chaque étape. On retrouve donc la principale limite de l'article 1.
-\item C'est un article de conférence. L'article 1 en est déjà un, de quatre pages seulement. Nous voulions varier et travailler cette fois sur un article de revue, un format qui laisse plus de place pour détailler les expériences.
-\end{itemize}
+\subsection{Discussion}
 
-\textbf{SCNN--OeSNN--ELM} est proche de l'article 1 par ses neurones à impulsions, et il travaille réellement sur un flux. Mais son architecture est très lourde, sans répondre pour autant à toute notre problématique :
-\begin{itemize}[leftmargin=*]
-\item Il empile quatre blocs, sans expérience qui en retire un pour montrer ce qu'il apporte.
-\item L'oubli n'y est pas étudié, et les types d'attaques ne sont pas appris un par un.
-\item Le test principal porte sur NAB, un ensemble de séries temporelles générales (serveurs, trafic, réseaux sociaux). Le rappel du modèle y reste entre 0,19 et 0,28 : la plupart des anomalies ne sont pas détectées. Le vrai trafic réseau, avec CIC-IDS2017, ne sert que de vérification.
-\end{itemize}
+\textbf{SPIDER est un candidat solide, et supérieur à l'article retenu sur deux points.} D'abord, il est évalué sur \textbf{AnoShift}~\cite{anoshift}, un benchmark construit sur dix ans de trafic réel (2006 à 2015) pour mesurer l'effet du temps sur un détecteur. Sur le sous-ensemble utilisé, SPIDER atteint une ROC-AUC de 0,88, contre 0,65 sans protection et 0,92 pour A-GEM, qui est entièrement supervisée. Aucun des jeux de l'article 2 ne permet un tel test. Ensuite, il se contente de 20\,\% de données étiquetées au plus.
 
-\textbf{Cerasuolo et al.} est le seul candidat qui remplit nos quatre critères indispensables. Il chiffre la perte par rapport à un ré-entraînement complet, et sa comparaison est facile à interpréter : le réseau reste le même et seule la méthode change. Ce choix a un prix : il faut étiqueter les nouvelles attaques, l'énergie n'est pas étudiée, et l'apprentissage se fait par étapes, pas exemple par exemple. Nous l'acceptons, car sans mesure de l'oubli, on ne peut pas répondre à notre question. Dans la suite, nous l'appelons \og l'article 2 \fg{}.
+Il répond cependant à une autre question. Dans SPIDER, le trafic change mais les deux réponses restent \og normal \fg{} et \og attaque \fg{} ; dans notre problématique, l'\emph{ensemble des classes} s'agrandit. Il ne peut donc pas éclairer la phase 2 de l'article 1. Il ne sépare pas non plus la perte sur les anciennes connaissances de la difficulté à apprendre les nouvelles, c'est-à-dire les deux termes du dilemme. Nous le retenons comme référence pour la dérive temporelle (section~\ref{sec:proto}).
 
-\section{L'article 2 : mesurer l'oubli}
+\textbf{SCNN--OeSNN--ELM} est le plus proche de l'article 1 par son architecture. Mais il n'étudie pas l'oubli, n'apprend pas les attaques une par une, et empile plusieurs blocs sans étude d'ablation. Son évaluation principale porte sur des séries temporelles générales (NAB), avec un rappel compris entre 0,19 et 0,28.
 
-\subsection{Le protocole}
+\textbf{Cerasuolo et al.} est le seul à satisfaire les trois critères nécessaires (tableau~\ref{tab:choix}). En gardant le même réseau pour toutes les méthodes, il permet d'attribuer les écarts à la méthode elle-même. Nous acceptons ses faiblesses sur les critères 4, 6 et 7, et y revenons dans la critique. Il est désigné ci-après par \og l'article 2 \fg{}.
 
-Le modèle connaît toutes les attaques d'un jeu de données sauf une. Cette dernière joue le rôle de l'attaque inconnue : on met le modèle à jour pour l'ajouter, puis on mesure ce qu'il a perdu. On recommence en changeant à chaque fois l'attaque mise de côté, et on fait la moyenne.
+\section{Article 2 : une réponse par l'entraînement}
 
-\begin{table}[!htb]
-\centering\small
-\begin{tabular}{@{}lllcc@{}}
-\toprule
-\textbf{Jeu de données} & \textbf{Période} & \textbf{Appareils} & \textbf{Types d'attaques} & \textbf{F1 de la référence}\\
-\midrule
-IoT-23 & 2018 à 2019 & Réels & 6 & 89\,\%\\
-TON-IoT & 2019 à 2020 & Réels et simulés & 9 & 98\,\%\\
-IoT-NID & 2019 & Réels & 9 & 97\,\%\\
-Edge-IIoT & 2021 à 2022 & Réels et simulés & 14 & 79\,\%\\
-\bottomrule
-\end{tabular}
-\caption{Les quatre jeux de données de l'article 2. La référence est le modèle ré-entraîné avec toutes les données.}
-\end{table}
+\subsection{Protocole}
 
-Le modèle est un CNN d'environ 540\,000 paramètres. Il ne lit que les dix premiers paquets de chaque échange, avec quatre informations par paquet : taille, délai, fenêtre TCP et direction. Deux mesures nous intéressent :
-\begin{itemize}[leftmargin=*]
-\item \textbf{le F1}, pour l'identification : il baisse si le modèle rate une attaque ou s'il la confond avec une autre ;
-\item \textbf{la PAUC}, pour la détection : elle juge la séparation entre trafic normal et attaques quand on accepte au plus 1\,\% de fausses alertes.
-\end{itemize}
-Dans les deux cas, on regarde la \emph{perte} par rapport à la référence. Plus elle est petite, mieux c'est.
+Le modèle est entraîné sur toutes les attaques sauf une, puis mis à jour pour l'ajouter. L'expérience est répétée en changeant l'attaque mise de côté, et les résultats sont moyennés. Quatre jeux de données IoT sont utilisés : IoT-23 (6 attaques), TON-IoT (9), IoT-NID (9) et Edge-IIoT (14). Le modèle est un CNN d'environ 540\,000 paramètres, qui lit quatre informations (taille, délai, fenêtre TCP, direction) sur les dix premiers paquets de chaque échange.
 
-\subsection{Les quatre méthodes étudiées}
+Deux mesures sont retenues : le \textbf{F1}, moyenné sur les classes, pour l'identification ; et la \textbf{PAUC}, pour la détection, qui évalue la séparation entre trafic normal et attaques lorsque le taux de fausses alertes reste inférieur à 1\,\%.
 
-L'article compare huit méthodes, mais elles puisent toutes dans les mêmes idées :
-\begin{itemize}[leftmargin=*]
-\item le \textbf{rejeu} : remontrer quelques anciens exemples ;
-\item la \textbf{distillation} : demander au nouveau modèle d'imiter les réponses de l'ancien ;
-\item la \textbf{régularisation} : empêcher certains poids de trop changer ;
-\item la \textbf{correction du biais} : compenser la préférence du modèle pour ce qu'il vient d'apprendre.
-\end{itemize}
+\subsection{Ce que mesure réellement le F1 Drop}
+\label{sec:drop}
 
-Pour simplifier l'analyse, nous en avons gardé quatre, qui suffisent à voir l'effet de chaque idée (tableau~\ref{tab:idees}). Les autres en sont des variantes : FT-Mem est FT avec le rejeu, LwF et iCaRL+ reposent sur la distillation, déjà présente dans EEIL et BiC, et LUCIR mélange les quatre idées, ce qui rend leur effet difficile à séparer.
+Les auteurs expriment leurs résultats sous forme d'écart à une référence, le même modèle ré-entraîné avec toutes les données (\emph{Scratch}) :
+\[
+\text{F1 Drop} = \text{F1}_{\text{Scratch}} - \text{F1}_{\text{incrémental}} .
+\]
+Cette grandeur \textbf{n'est pas une mesure directe de l'oubli}. L'oubli compare un modèle \emph{à lui-même dans le temps}. Pour une attaque $j$, après $k$ étapes, Chaudhry et al.~\cite{chaudhry} le définissent par
+\[
+f_j^{\,k} = \max_{l<k}\, a_{l,j} - a_{k,j},
+\]
+où $a_{l,j}$ est la performance sur $j$ après l'étape $l$. Le F1 Drop compare au contraire \emph{deux modèles différents au même instant}. Sur les anciennes classes, les deux sont liés par
+\[
+\underbrace{\text{F1}_{\text{Scratch}}-\text{F1}_{\text{après}}}_{\text{F1 Drop (anciennes)}}
+=\underbrace{\text{F1}_{\text{Scratch}}-\text{F1}_{\text{avant}}}_{\text{écart initial à la référence}}
++\underbrace{\text{F1}_{\text{avant}}-\text{F1}_{\text{après}}}_{\text{oubli}} .
+\]
+Le F1 avant mise à jour n'étant pas publié, l'oubli en identification ne peut pas être isolé. Nous interprétons donc le F1 Drop des anciennes classes comme un \emph{indicateur} de perte de stabilité, et celui de la nouvelle classe comme un indicateur de manque de plasticité (l'\emph{intransigeance}). En détection, en revanche, l'article publie le score du modèle avant mise à jour, ce qui nous permettra de calculer l'oubli (section~\ref{sec:pauc}).
+
+\subsection{Les méthodes étudiées}
+
+Les huit méthodes combinent quatre principes : le \emph{rejeu} de quelques anciens exemples, la \emph{distillation} (imiter les réponses de l'ancien modèle), la \emph{régularisation} (limiter la modification de certains poids) et la \emph{correction du biais} en faveur des classes récentes. Nous en retenons quatre, plus une méthode de contrôle, de façon à former une progression où l'effet de chaque principe peut être isolé (tableau~\ref{tab:idees}).
 
 \begin{table}[!htb]
-\centering\small
-\begin{tabular}{@{}lccccl@{}}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lccccL@{}}
 \toprule
- & \textbf{Rejeu} & \textbf{Distillation} & \textbf{Régularisation} & \textbf{Corr. du biais} & \textbf{Ce qu'elle montre}\\
+ & \textbf{Rejeu} & \textbf{Distill.} & \textbf{Régul.} & \textbf{Biais} & \textbf{Rôle dans notre analyse}\\
 \midrule
-FT & -- & -- & -- & -- & L'oubli sans protection\\
-EWC & \oui & -- & \oui & -- & La protection des poids\\
-EEIL & \oui & \oui & -- & Partielle & L'imitation de l'ancien modèle\\
-BiC & \oui & \oui & -- & \oui & La correction du biais\\
+FT & -- & -- & -- & -- & Plasticité sans protection : borne basse\\
+FT-Mem (contrôle) & \oui & -- & -- & -- & FT-Mem $-$ FT : apport du rejeu seul\\
+EWC & \oui & -- & \oui & -- & EWC $-$ FT-Mem : apport de la régularisation\\
+EEIL & \oui & \oui & -- & Partielle & EEIL $-$ FT-Mem : apport de la distillation et du rééquilibrage\\
+BiC & \oui & \oui & -- & \oui & BiC $-$ EEIL : apport d'une correction explicite du biais\\
 \bottomrule
-\end{tabular}
-\caption{Les idées utilisées par chaque méthode, d'après l'article 2.}
+\end{tabularx}
+\caption{Principes mobilisés par chaque méthode et comparaison qu'elle rend possible.}
 \label{tab:idees}
 \end{table}
 
-On note $\mathcal{L}_{CE}$ l'entropie croisée, c'est-à-dire l'erreur de classification habituelle.
+\textbf{FT-Mem est indispensable à cette lecture.} EWC, EEIL et BiC utilisent toutes une mémoire dans l'article 2. Les comparer directement à FT attribuerait à leur mécanisme propre un gain qui peut venir du seul rejeu. Trois méthodes sont écartées : \textbf{LwF}, seule à distiller sans mémoire, échoue presque totalement sur la nouvelle attaque (79 à 98 points perdus) ; \textbf{iCaRL+} associe rejeu et distillation comme EEIL, sans rééquilibrage ; \textbf{LUCIR} réunit les quatre principes, dont les effets ne sont alors plus séparables.
 
-\paragraph{FT (\emph{Fine-Tuning}).} On continue l'entraînement avec la nouvelle attaque seulement : $\mathcal{L}_{FT}=\mathcal{L}_{CE}(\text{nouvelles données})$. Rien dans cette formule ne parle des anciennes attaques, donc le réseau peut écraser ce qu'il savait. FT n'est pas une solution : il montre à quel point l'oubli est grave quand on ne fait rien.
+\textbf{FT et FT-Mem.} L'entraînement se poursuit avec l'entropie croisée $\mathcal{L}_{CE}$, sur la nouvelle attaque seule (FT) ou complétée par 25 anciens exemples par classe (FT-Mem).
 
-\paragraph{EWC (\emph{Elastic Weight Consolidation})~\cite{ewc}.} Tous les poids ne comptent pas autant. On estime l'importance $F_i$ de chaque poids $\theta_i$ avec la matrice d'information de Fisher, puis on pénalise les changements des poids importants :
+\textbf{EWC}~\cite{ewc} estime l'importance $F_i$ de chaque poids $\theta_i$ par l'information de Fisher et pénalise son éloignement de la valeur antérieure $\theta_i^{*}$. Le coefficient $\lambda$ règle directement le compromis entre stabilité et plasticité :
 \[
-\mathcal{L}_{EWC}=\mathcal{L}_{CE}+\frac{\lambda}{2}\sum_i F_i\,(\theta_i-\theta_i^{*})^2 ,
+\mathcal{L}_{EWC}=\mathcal{L}_{CE}+\frac{\lambda}{2}\sum_i F_i\,(\theta_i-\theta_i^{*})^2 .
 \]
-où $\theta_i^{*}$ est la valeur avant la mise à jour. C'est comme un ressort attaché à chaque poids, plus raide quand le poids est important. Si $\lambda$ est trop petit, le modèle oublie ; s'il est trop grand, il n'apprend plus. La méthode d'origine ne garde aucun exemple, mais les auteurs lui ajoutent une mémoire, car elle marche mieux ainsi.
 
-\paragraph{EEIL (\emph{End-to-End Incremental Learning})~\cite{eeil}.} EEIL ajoute au rejeu un terme de distillation :
-\[
-\mathcal{L}_{EEIL}=\mathcal{L}_{CE}+\mathcal{L}_{D},\qquad
-\mathcal{L}_{D}=-\sum_{k\,\in\,\text{anciennes}} \hat p_k\,\log p_k ,
-\]
-où $\hat p_k$ est la probabilité donnée par l'ancien modèle et $p_k$ celle du nouveau. Comme la nouvelle attaque a beaucoup plus d'exemples que les anciennes, EEIL fait ensuite un second entraînement, plus doux, avec autant d'exemples pour chaque classe.
+\textbf{EEIL}~\cite{eeil} ajoute au rejeu une distillation, $\mathcal{L}_{D}=-\sum_{k\,\in\,\text{anciennes}} \hat p_k\log p_k$, où $\hat p_k$ et $p_k$ sont les probabilités de l'ancien et du nouveau modèle. Un second entraînement, sur un ensemble équilibré, réduit ensuite l'avantage de la classe récente.
 
-\paragraph{BiC (\emph{Bias Correction})~\cite{bic}.} BiC part aussi du rejeu et de la distillation, mais corrige directement les scores de sortie. Si $o_k$ est le score de la classe $k$ :
-\[
-q_k=
-\begin{cases}
-o_k & \text{si } k \text{ est une ancienne classe},\\
-\alpha\, o_k+\beta & \text{si } k \text{ est une nouvelle classe}.
-\end{cases}
-\]
-Le réseau est figé pendant qu'on apprend $\alpha$ et $\beta$ sur un petit ensemble équilibré. Prenons un exemple inventé : un ancien DDoS reçoit 4,0 pour \og DDoS \fg{} et 4,5 pour la nouvelle classe, donc le modèle se trompe. Avec $\alpha=0{,}8$ et $\beta=-0{,}1$, le second score descend à 3,5 et la bonne réponse repasse devant.
+\textbf{BiC}~\cite{bic} utilise le même principe de rejeu et de distillation, puis fige le réseau et corrige les scores de sortie $o_k$ :
+\begin{equation}
+q_k= o_k \ \text{ si } k \text{ est ancienne},\qquad q_k=\alpha\, o_k+\beta \ \text{ si } k \text{ est nouvelle.}
+\label{eq:bic}
+\end{equation}
+Les deux paramètres $\alpha$ et $\beta$ sont appris sur un petit ensemble équilibré, distinct des données d'entraînement.
 
-\subsection{Résultat 1 : identifier le type d'attaque}
+\subsection{Résultats en identification}
 
 \begin{figure}[!htb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar,width=.98\textwidth,height=6.3cm,bar width=18pt,ybar=1.5pt,ymin=0,ymax=105,
- symbolic x coords={IoT-23,TON-IoT,IoT-NID,Edge-IIoT},xtick=data,enlarge x limits=.16,
- ylabel={Points de F1 perdus},ymajorgrids,grid style={gray!20},axis line style={gray!60},
+\begin{axis}[width=\textwidth,height=6.2cm,ymin=0,ymax=108,xmin=-.5,xmax=3.5,
+ xtick={0,1,2,3},xticklabels={IoT-23,TON-IoT,IoT-NID,Edge-IIoT},ytick={0,20,...,100},
+ ylabel={F1 Drop (points)},ymajorgrids,grid style={gray!20},axis line style={gray!60},
  axis x line*=bottom,axis y line*=left,tick style={draw=none},
- nodes near coords,nodes near coords style={font=\scriptsize,text=black,/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=1},
- legend style={at={(.5,1.04)},anchor=south,legend columns=4,draw=none,font=\small,/tikz/every even column/.append style={column sep=8pt}},
+ legend style={at={(.5,1.03)},anchor=south,legend columns=5,draw=none,font=\small,/tikz/every even column/.append style={column sep=8pt}},
  legend image code/.code={\draw[#1,draw=none] (0cm,-.08cm) rectangle (.28cm,.14cm);}]
-\addplot[fill=gray!55,draw=none] coordinates {(IoT-23,81.30)(TON-IoT,91.12)(IoT-NID,90.17)(Edge-IIoT,73.67)};
-\addplot[fill=clair,draw=none] coordinates {(IoT-23,20.62)(TON-IoT,12.75)(IoT-NID,26.01)(Edge-IIoT,23.25)};
-\addplot[fill=bleu,draw=none] coordinates {(IoT-23,28.99)(TON-IoT,21.10)(IoT-NID,23.25)(Edge-IIoT,34.21)};
-\addplot[fill=ocre,draw=none] coordinates {(IoT-23,10.92)(TON-IoT,5.48)(IoT-NID,18.16)(Edge-IIoT,12.85)};
-\legend{FT,EWC,EEIL,BiC}
+\addplot[ybar,bar width=.15,fill=gris1,draw=none,error bars/.cd,y dir=both,y explicit,error bar style={black!75,line width=.5pt},error mark options={rotate=90,mark size=2pt,line width=.5pt}] coordinates {(-0.34,81.3) +- (0,3.9) (0.66,91.12) +- (0,3.74) (1.66,90.17) +- (0,4.53) (2.66,73.67) +- (0,7.46)};\addlegendentry{FT}
+\addplot[ybar,bar width=.15,fill=gris2,draw=none,error bars/.cd,y dir=both,y explicit,error bar style={black!75,line width=.5pt},error mark options={rotate=90,mark size=2pt,line width=.5pt}] coordinates {(-0.17,35.92) +- (0,14.26) (0.83,19.28) +- (0,6.46) (1.83,28.84) +- (0,25.38) (2.83,36.71) +- (0,15.53)};\addlegendentry{FT-Mem}
+\addplot[ybar,bar width=.15,fill=clair,draw=none,error bars/.cd,y dir=both,y explicit,error bar style={black!75,line width=.5pt},error mark options={rotate=90,mark size=2pt,line width=.5pt}] coordinates {(0.00,20.62) +- (0,6.94) (1.00,12.75) +- (0,5.22) (2.00,26.01) +- (0,13.93) (3.00,23.25) +- (0,15.79)};\addlegendentry{EWC}
+\addplot[ybar,bar width=.15,fill=bleu,draw=none,error bars/.cd,y dir=both,y explicit,error bar style={black!75,line width=.5pt},error mark options={rotate=90,mark size=2pt,line width=.5pt}] coordinates {(0.17,28.99) +- (0,16.08) (1.17,21.1) +- (0,7.85) (2.17,23.25) +- (0,11.79) (3.17,34.21) +- (0,15.29)};\addlegendentry{EEIL}
+\addplot[ybar,bar width=.15,fill=ocre,draw=none,error bars/.cd,y dir=both,y explicit,error bar style={black!75,line width=.5pt},error mark options={rotate=90,mark size=2pt,line width=.5pt}] coordinates {(0.34,10.92) +- (0,4.3) (1.34,5.48) +- (0,4.92) (2.34,18.16) +- (0,13.5) (3.34,12.85) +- (0,7.88)};\addlegendentry{BiC}
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:-0.34,85.20) {81,3};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:0.66,94.86) {91,1};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:1.66,94.70) {90,2};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:2.66,81.13) {73,7};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:-0.17,50.18) {35,9};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:0.83,25.74) {19,3};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:1.83,54.22) {28,8};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:2.83,52.24) {36,7};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:0.00,27.56) {20,6};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:1.00,17.97) {12,8};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:2.00,39.94) {26,0};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:3.00,39.04) {23,3};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:0.17,45.07) {29,0};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:1.17,28.95) {21,1};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:2.17,35.04) {23,3};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:3.17,49.50) {34,2};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:0.34,15.22) {10,9};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:1.34,10.40) {5,5};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:2.34,31.66) {18,2};
+\node[font=\scriptsize,anchor=south,inner sep=1.5pt] at (axis cs:3.34,20.73) {12,9};
 \end{axis}
 \end{tikzpicture}
-\caption{Points de F1 perdus par rapport au ré-entraînement complet, toutes attaques confondues (d'après le tableau 6 de l'article 2).}
+\caption{F1 Drop moyen sur l'ensemble des classes, avec les écarts-types (d'après le tableau 6 de l'article 2). Plus la valeur est faible, meilleure est la méthode. L'écart-type reflète la variation d'une attaque ajoutée à l'autre, et non l'incertitude sur la moyenne.}
 \label{fig:res}
 \end{figure}
 
-\begin{itemize}[leftmargin=*]
-\item \textbf{Sans protection, le modèle oublie presque tout.} FT perd entre 74 et 91 points.
-\item \textbf{BiC est la meilleure sur les quatre jeux de données.} Elle perd entre 5 et 18 points.
-\item \textbf{Une méthode plus riche n'est pas toujours meilleure.} EEIL utilise plus d'idées qu'EWC, mais EWC fait mieux sur trois jeux sur quatre. Sur TON-IoT, EEIL (21,1) est même derrière FT avec une simple mémoire (19,3).
-\end{itemize}
+\textbf{Le rejeu explique la plus grande partie du gain.} De FT à FT-Mem, l'écart à la référence diminue de 37 à 72 points selon le jeu. Cela représente, d'après notre calcul, 61 à 85\,\% de l'amélioration totale obtenue entre FT et BiC (tableau~\ref{tab:apport}). La figure~\ref{fig:res} montre donc que l'essentiel de la protection vient de quelques exemples conservés, et non de la sophistication de la méthode.
 
-Le détail entre anciennes et nouvelles attaques aide à comprendre pourquoi (tableau~\ref{tab:oldnew}).
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Principe ajouté} & \textbf{Comparaison} & \textbf{IoT-23} & \textbf{TON-IoT} & \textbf{IoT-NID} & \textbf{Edge-IIoT}\\
+\midrule
+Rejeu & FT $\rightarrow$ FT-Mem & 45,4 & 71,8 & 61,3 & 37,0\\
+Régularisation & FT-Mem $\rightarrow$ EWC & 15,3 & 6,5 & 2,8 & 13,5\\
+Distillation et rééquilibrage & FT-Mem $\rightarrow$ EEIL & 6,9 & $-$1,8 & 5,6 & 2,5\\
+Correction explicite du biais & EEIL $\rightarrow$ BiC & 18,1 & 15,6 & 5,1 & 21,4\\
+\bottomrule
+\end{tabular}
+\caption{Points de F1 regagnés par chaque principe (notre calcul, à partir des moyennes de l'article 2). L'attribution dépend de l'ordre d'ajout, et BiC remplace le rééquilibrage d'EEIL plus qu'il ne s'y ajoute.}
+\label{tab:apport}
+\end{table}
+
+\textbf{La distillation apporte peu ; la correction du biais apporte davantage.} EEIL ne gagne que 7 points au plus sur FT-Mem, et en perd près de 2 sur TON-IoT. BiC obtient la meilleure moyenne sur les quatre jeux. Ces écarts restent à nuancer : sur IoT-NID, les intervalles à un écart-type de toutes les méthodes avec mémoire se recouvrent largement, et l'article ne fournit aucun test statistique.
 
 \begin{table}[!htb]
 \centering\small
@@ -289,136 +280,169 @@ Le détail entre anciennes et nouvelles attaques aide à comprendre pourquoi (ta
  & anc. & nouv. & anc. & nouv. & anc. & nouv. & anc. & nouv.\\
 \midrule
 FT & 85,5 & 60,5 & 92,7 & 78,4 & 91,4 & 80,1 & 74,3 & 64,9\\
+FT-Mem & 36,5 & 33,2 & 16,7 & 40,1 & 26,0 & 51,9 & 36,8 & 35,5\\
 EWC & 19,8 & 24,6 & 10,2 & 33,1 & 23,7 & 44,5 & 23,3 & \textbf{23,1}\\
 EEIL & 27,9 & 34,4 & 18,9 & 39,1 & 20,3 & 46,8 & 33,2 & 47,4\\
 BiC & \textbf{9,1} & \textbf{20,1} & \textbf{3,6} & \textbf{20,8} & \textbf{15,7} & \textbf{37,5} & \textbf{11,8} & 26,1\\
 \bottomrule
 \end{tabular}
-\caption{Points de F1 perdus sur les anciennes et la nouvelle attaque. En gras, la meilleure des quatre méthodes.}
+\caption{F1 Drop sur les anciennes classes (stabilité) et sur la nouvelle (plasticité). En gras, la meilleure valeur.}
 \label{tab:oldnew}
 \end{table}
 
-\textbf{Le problème de FT est surtout un biais.} FT perd aussi beaucoup sur la nouvelle attaque, la seule qu'il vient d'apprendre, ce qui surprend. Pourtant, son rappel sur elle baisse bien moins : environ 21 points sur IoT-23 et TON-IoT, et il dépasse même un peu la référence sur les deux autres jeux. Nous l'expliquons ainsi : le modèle reconnaît souvent la nouvelle attaque, mais il la voit aussi là où elle n'est pas, et ces confusions font tomber le F1. C'est justement ce que BiC corrige, ce qui explique sans doute une partie de son avance.
+\textbf{Le dilemme se déplace plus qu'il ne disparaît.} Avec BiC, la perte est toujours plus forte sur la nouvelle attaque (20 à 38 points) que sur les anciennes (4 à 16) : la stabilité est en grande partie retrouvée, la plasticité devient le point faible (tableau~\ref{tab:oldnew}).
 
-\textbf{La nouvelle attaque reste le point difficile.} Même avec BiC, on y perd 20 à 38 points. Protéger les anciennes attaques et bien apprendre la nouvelle sont deux objectifs qui se gênent.
+\textbf{L'échec de FT tient en partie à un biais.} FT perd beaucoup de F1 sur la nouvelle attaque, pourtant la seule qu'il vient d'apprendre. Son rappel moyen y baisse bien moins (environ 21 points au plus, avec une forte dispersion). Notre interprétation est que le modèle attribue trop souvent la nouvelle étiquette à d'autres trafics, ce qui dégrade la précision. C'est ce défaut que BiC corrige.
 
-\textbf{Le réglage compte beaucoup.} Les auteurs ont ajusté la taille de la mémoire, le nombre de paquets et les informations lues. BiC ne perd alors plus que 1 à 6 points. Le temps d'entraînement baisse aussi : au moins 80\,\% de moins que la référence avec BiC, et jusqu'à 97\,\% avec EEIL, la plus rapide des trois méthodes qui protègent le modèle.
+\subsection{Résultats en détection}
+\label{sec:pauc}
 
-\subsection{Résultat 2 : détecter une attaque}
-
-Quand on demande seulement \og attaque ou non \fg{}, le résultat s'inverse. Un modèle jamais mis à jour fait mieux que les quatre méthodes.
+En détection, un modèle jamais mis à jour dépasse, toutes attaques confondues, les huit méthodes. Ce modèle est aussi l'état \og avant \fg{} de la section~\ref{sec:drop} : en soustrayant son PAUC Drop sur les anciennes attaques à celui de chaque méthode, la référence s'élimine et il reste l'\textbf{oubli au sens strict}, que l'article ne calcule pas (tableau~\ref{tab:oubli}).
 
 \begin{table}[!htb]
 \centering\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
- & \textbf{IoT-23} & \textbf{TON-IoT} & \textbf{IoT-NID} & \textbf{Edge-IIoT}\\
+\textbf{Oubli en détection (points de PAUC)} & \textbf{IoT-23} & \textbf{TON-IoT} & \textbf{IoT-NID} & \textbf{Edge-IIoT}\\
 \midrule
-FT & 31,6 & 37,6 & 39,8 & 47,4\\
-EWC & 28,9 & 16,8 & 32,5 & 21,4\\
-EEIL & 28,6 & 22,1 & 29,1 & 25,5\\
-BiC & 18,8 & 4,2 & 18,2 & 8,9\\
-\textbf{Jamais mis à jour} & \textbf{3,8} & \textbf{0,7} & \textbf{2,0} & \textbf{$-$0,1}\\
+FT & 31,0 & 39,0 & 41,0 & 48,0\\
+FT-Mem & 30,5 & 23,0 & 32,1 & 25,9\\
+EWC & 28,3 & 16,7 & 34,6 & 22,4\\
+EEIL & 29,4 & 23,1 & 32,0 & 27,5\\
+BiC & \textbf{16,8} & \textbf{4,0} & \textbf{17,9} & \textbf{9,3}\\
 \bottomrule
 \end{tabular}
-\caption{Points de PAUC perdus, toutes attaques confondues. Une valeur négative est un léger gain.}
-\label{tab:pauc}
+\caption{Oubli en détection après une mise à jour (notre calcul, à partir du tableau 5 de l'article 2). La légende de ce tableau annonce des écarts-types, mais ils n'y figurent pas.}
+\label{tab:oubli}
 \end{table}
 
-Il faut toutefois nuancer. Sur la nouvelle attaque seule, ce modèle figé perd 19 points sur IoT-23 et 27 sur IoT-NID, où EEIL fait mieux que lui (15). Un filtre fixe est donc très fiable pour ce qu'il connaît, mais il peut laisser passer une partie des attaques nouvelles.
+Deux conclusions en découlent. L'oubli est bien réel, y compris avec BiC (4 à 18 points). Et la mémoire seule protège peu la détection sur IoT-23, alors qu'elle suffisait à y réduire nettement le F1 Drop : détecter et identifier ne posent pas le même problème. Le modèle figé n'est pas une solution complète pour autant : sur la nouvelle attaque, il perd 19 points sur IoT-23 et 27 sur IoT-NID.
 
-\subsection{Notre analyse critique}
+\subsection{Analyse critique}
 
-\textbf{Les points forts.} L'oubli est mesuré, séparément pour les anciennes et les nouvelles attaques. Les méthodes sont comparées dans les mêmes conditions, sur quatre jeux de données. Les auteurs testent aussi des cas réalistes : avec peu d'exemples de la nouvelle attaque, les résultats s'améliorent nettement à partir d'une cinquantaine d'exemples, ce qui réduit le coût de l'étiquetage.
+\textbf{Apports.} Les méthodes sont comparées à réseau constant, sur quatre jeux de données, en distinguant anciennes et nouvelles classes. Les auteurs étudient aussi le manque d'étiquettes : les résultats s'améliorent nettement à partir d'une cinquantaine d'exemples de la nouvelle attaque.
 
-\textbf{Les limites.}
+\textbf{Limites.}
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Une seule mise à jour est testée.} On ajoute une attaque, puis on mesure. On ne sait pas ce qui se passe après cinq ou dix ajouts à la suite, alors que c'est le cas réel. L'article 1, lui, enchaîne les attaques.
-\item \textbf{Les résultats varient beaucoup.} Sur IoT-NID, la perte de BiC est de $18{,}2\pm13{,}5$ points et celle d'EEIL de $23{,}3\pm11{,}8$. L'écart entre les deux est donc fragile.
-\item \textbf{Le réglage est peut-être optimiste.} L'article parle d'un découpage 70/30 entre entraînement et test, sans mentionner de données de validation. Si les réglages ont été choisis sur le test, les 1 à 6 points obtenus sont un peu trop beaux.
-\item \textbf{Certaines attaques restent très mal reconnues.} Sur Edge-IIoT, l'attaque Backdoor obtient un F1 de 0\,\%. Le ré-entraînement complet ne fait guère mieux (environ 10\,\%) : le problème vient aussi des informations lues.
-\item \textbf{Le coût sur un objet connecté n'est pas étudié.} Les calculs sont faits sur un serveur, sans mesure d'énergie.
+\item \textbf{L'oubli est évalué indirectement}, par un écart à la référence (section~\ref{sec:drop}).
+\item \textbf{Une seule mise à jour est effectuée.} L'accumulation des pertes après plusieurs ajouts, qui est le cas réel, reste inconnue.
+\item \textbf{La dispersion est élevée} : $18{,}2\pm13{,}5$ pour BiC sur IoT-NID, contre $23{,}3\pm11{,}8$ pour EEIL. Le classement dépend donc de l'attaque ajoutée.
+\item \textbf{Le réglage peut être optimiste.} Après optimisation, BiC ne perd plus que 1 à 6 points de F1, mais l'article ne mentionne pas d'ensemble de validation distinct du test.
+\item \textbf{La dérive temporelle et le coût embarqué sont absents.} Aucun jeu ne couvre une longue durée, contrairement à AnoShift, et ni l'énergie ni l'exécution sur un objet connecté ne sont étudiées.
 \end{enumerate}
 
 \section{Comparaison des deux articles}
 
 \begin{table}[!htb]
-\centering\small
-\begin{tabularx}{\textwidth}{@{}P{3cm}LL@{}}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}LL@{}}
 \toprule
  & \textbf{Article 1 (Mia et al.)} & \textbf{Article 2 (Cerasuolo et al.)}\\
 \midrule
-Apport & Une nouvelle architecture & Une comparaison de méthodes\\
-Réponse à l'oubli & Ajouter des neurones, freiner les anciens & Rejeu, distillation, régularisation, correction du biais\\
-Réseau & SNN : 100 neurones, puis environ 90 & CNN d'environ 540\,000 paramètres\\
-Anciennes données & Aucune & 25 exemples par classe, jusqu'à 200\\
-Étiquettes & Peu, quantité non précisée & Nécessaires pour chaque attaque\\
-Mises à jour & Plusieurs à la suite & Une seule\\
-Données & 1 jeu, 2015 & 4 jeux, 2018 à 2022\\
-Mesure de l'oubli & Non & Oui\\
-Fausses alertes & Non données & Prises en compte (PAUC)\\
-Énergie & Activité des neurones simulée, pas de mesure & Pas étudiée\\
+Nature de l'apport & Une nouvelle architecture & Une évaluation comparative\\
+Source de stabilité & Facteur $f_i$ par neurone ; filtre de taille fixe & Rejeu, distillation, pénalité par poids\\
+Source de plasticité & Ajout de neurones & Modification des poids ; correction du biais\\
+Taille du réseau & Environ 190 neurones, soit de l'ordre de 17\,000 connexions (notre estimation) & Environ 540\,000 paramètres\\
+Données conservées & Aucune & 25 exemples par classe, jusqu'à 200\\
+Étiquettes & Peu, quantité non précisée & Requises pour chaque attaque\\
+Mises à jour & Plusieurs successives & Une seule\\
+Évaluation de l'oubli & Aucune & Indirecte (écart à la référence)\\
+Données de test & 1 jeu, 2015 & 4 jeux, 2018 à 2022\\
+Fausses alertes & Non indiquées & Prises en compte (PAUC)\\
+Énergie & Estimée par simulation & Non étudiée\\
 \bottomrule
 \end{tabularx}
-\caption{Les deux articles face à face.}
+\caption{Comparaison des deux articles.}
 \label{tab:face}
 \end{table}
 
-\textbf{Ce qui les rapproche.} Les deux partent du même constat : ré-entraîner à chaque nouvelle attaque n'est pas tenable. Leurs mécanismes se ressemblent aussi plus qu'il n'y paraît. Ad-STDP freine les neurones spécialisés, comme EWC freine les poids importants. Et les deux conduisent à séparer la détection de l'identification : l'article 1 le fait par construction, l'article 2 le justifie par ses mesures.
+\textbf{Comparer les tailles avec la bonne unité.} Un neurone n'est pas un paramètre : ce sont les connexions qui se comparent aux paramètres d'un CNN. En supposant des couches entièrement connectées, la phase 1 en compte $42\times100=4\,200$, et la phase 2, qui reçoit aussi l'activité de la première, $(42+100)\times90=12\,780$, soit environ 17\,000. Le réseau de l'article 1 est donc une trentaine de fois plus petit, et non plusieurs milliers de fois comme le suggérerait la comparaison de 190 à 540\,000. Les tâches diffèrent aussi : l'écart de taille ne dit rien de l'efficacité relative.
 
-\textbf{Ce qui les oppose.} L'article 1 change le réseau, l'article 2 change la façon de l'entraîner. Les auteurs du second écartent même les modèles qui grandissent, jugés trop gourmands pour des objets connectés. L'article 1 leur apporte un contre-exemple intéressant, puisque son réseau reste sous la centaine de neurones.
+\textbf{Une même idée à deux échelles.} Ad-STDP et EWC freinent tous deux ce qui est déjà appris. EWC protège un \emph{poids} selon son influence sur l'erreur, ce qui demande des gradients et des étiquettes. Ad-STDP protège un \emph{neurone} selon sa fréquence d'activation, une information locale et gratuite. Mais un neurone souvent actif n'est pas forcément utile à la classification : c'est une protection moins coûteuse, et sans doute moins ciblée.
 
-\textbf{Une limite de notre comparaison.} Les chiffres des deux articles ne se comparent pas directement : ni les données, ni les mesures, ni le nombre de mises à jour ne sont les mêmes. On ne peut donc pas dire lequel des deux détecteurs est le meilleur.
+\textbf{Une complémentarité réelle} (tableau~\ref{tab:face}). L'article 1 propose un mécanisme sans l'évaluer ; l'article 2 évalue des mécanismes sans se soucier de leur coût. L'article 1 enchaîne les mises à jour sans mesurer la perte ; l'article 2 mesure la perte sans enchaîner les mises à jour. Enfin, la séparation entre détection et identification, posée par le premier, est confortée par les mesures du second.
 
-\textbf{Ce qu'ils s'apportent.} Chacun est fort là où l'autre est faible (tableau~\ref{tab:face}). L'article 1 vise un détecteur léger, sans ancienne donnée, mais ne prouve pas qu'il oublie moins. L'article 2 donne les outils pour le vérifier.
+\section{Une proposition hybride et sa faisabilité}
+\label{sec:hybride}
 
-\section{Mise en perspective}
+\subsection{Principe}
 
-\subsection{Ce que nous proposons}
-
-En combinant les deux articles, on peut imaginer un détecteur pour une passerelle d'objets connectés (figure~\ref{fig:prop}). Un filtre stable traite tout le trafic. Seul le trafic suspect passe au second modèle, qui évolue. L'article 2 suggère d'y ajouter une petite mémoire et une correction du biais, deux idées que l'article 1 n'utilise pas.
+Nous proposons de conserver la structure de l'article 1 et d'ajouter à sa phase 2 les deux principes les plus efficaces de l'article 2, le rejeu et la correction du biais (figure~\ref{fig:prop}). Il s'agit d'une hypothèse de travail, dont nous examinons ici les conditions.
 
 \begin{figure}[!htb]
 \centering
-\begin{tikzpicture}[b/.style={draw=bleu,rounded corners=2pt,align=center,minimum height=1.25cm,font=\small},>={Stealth},every node/.style={font=\small}]
+\begin{tikzpicture}[b/.style={draw=bleu,rounded corners=2pt,align=center,minimum height=1.05cm,font=\small},>={Stealth},every node/.style={font=\small}]
 \node (t) {Trafic};
-\node[b,right=.7cm of t,text width=3cm] (f) {\textbf{Filtre stable}\\normal ou attaque ?};
-\node[b,right=1.7cm of f,text width=3.1cm] (i) {\textbf{Modèle évolutif}\\quelle attaque ?};
-\node[right=.7cm of i] (a) {Alerte};
-\node[b,draw=ocre,below=.7cm of i,text width=3.1cm,minimum height=1.1cm] (m) {Mémoire et\\correction du biais};
-\node[below=.7cm of f] (n) {Trafic normal};
-\draw[->] (t)--(f);\draw[->] (f)--node[above]{suspect}(i);\draw[->] (i)--(a);\draw[->] (f)--(n);\draw[<->,ocre] (m)--(i);
+\node[b,right=.45cm of t,text width=2.5cm] (f) {\textbf{Filtre SNN}\\normal / attaque};
+\node[b,right=1.35cm of f,text width=2.7cm] (i) {\textbf{SNN évolutif}\\activité par classe};
+\node[b,draw=ocre,right=.6cm of i,text width=2.6cm] (c) {\textbf{Correction}\\$\alpha\,s_c+\beta$};
+\node[right=.45cm of c] (a) {Type d'attaque};
+\node[b,draw=ocre,below=.5cm of i,text width=2.7cm,minimum height=.75cm] (m) {Mémoire étiquetée};
+\node[below=.5cm of f] (n) {Trafic normal};
+\draw[->] (t)--(f);\draw[->] (f)--node[above]{suspect}(i);\draw[->] (i)--(c);\draw[->] (c)--(a);\draw[->] (f)--(n);
+\draw[->,ocre] (m)--node[right]{rejeu}(i);\draw[->,ocre] (m)-|node[pos=.25,above]{réglage}(c);
 \end{tikzpicture}
-\caption{Notre proposition. En bleu, la structure de l'article 1 ; en orange, l'apport de l'article 2.}
+\caption{Architecture proposée. En bleu, les éléments de l'article 1 ; en orange, ceux inspirés de l'article 2.}
 \label{fig:prop}
 \end{figure}
 
-\textbf{Est-ce réaliste ?} La mémoire coûte peu : 25 exemples pour 15 classes, à 40 valeurs par exemple, font 15\,000 nombres, contre 540\,000 paramètres pour le CNN. Elle ne contient ni adresses IP ni contenu des messages, seulement des tailles, des délais et des directions, ce qui limite le risque pour la vie privée. En revanche, il faut attendre les premiers paquets avant de décider. Avec les meilleurs réglages, l'article 2 mesure une attente moyenne de 1 à 2,3 secondes selon le jeu de données : pour bloquer une attaque rapide, c'est long.
+\subsection{Adapter la correction du biais à un SNN}
 
-\subsection{Comment le vérifier}
+BiC ne peut pas être transposé directement, pour trois raisons.
 
-La première expérience à mener serait simple : faire passer le détecteur de l'article 1 dans le protocole de l'article 2.
+\textbf{Il n'y a pas de score de sortie.} Le SNN de l'article 1 n'a pas de couche de classification : chaque neurone reçoit une étiquette après l'apprentissage. Il faut donc construire un score. Nous proposons, pour chaque classe $c$, l'activité moyenne des neurones $\mathcal{N}_c$ qui lui sont associés, puis la correction de l'équation~(\ref{eq:bic}) :
+\[
+s_c(x)=\frac{1}{|\mathcal{N}_c|}\sum_{j\in\mathcal{N}_c} r_j(x),\qquad
+q_c(x)=\begin{cases} s_c(x) & \text{si } c \text{ est ancienne},\\ \alpha\,s_c(x)+\beta & \text{si } c \text{ est nouvelle},\end{cases}
+\]
+où $r_j(x)$ est le taux d'impulsions du neurone $j$.
+
+\textbf{Il n'y a pas de gradient.} La STDP est une règle locale, sans fonction de coût globale. Ce n'est pas bloquant pour $\alpha$ et $\beta$ : le réseau étant figé, une simple recherche sur grille suffit à minimiser l'erreur équilibrée sur les exemples de réglage. La \emph{distillation} de BiC, elle, exige une rétropropagation. Nous y renonçons et confions ce rôle stabilisateur au facteur $f_i$. Le tableau~\ref{tab:apport} rend ce choix raisonnable, puisque la distillation y apporte peu. L'autre solution, entraîner le SNN par gradient de substitution~\cite{neftci}, permettrait un BiC complet mais ferait perdre l'apprentissage local et économe en étiquettes.
+
+\textbf{Le biais n'a pas la même origine.} Dans un CNN, il vient surtout de la dernière couche, entraînée avec beaucoup plus d'exemples récents. Dans le SNN, il pourrait venir du nombre de neurones attribués à chaque classe, de la plasticité plus forte des neurones récents ou des seuils adaptatifs, qui rendent les neurones souvent actifs moins excitables. Son existence et son sens doivent donc être \emph{mesurés} avant d'être corrigés. De plus, le taux d'impulsions est borné : une correction linéaire peut s'avérer insuffisante. Enfin, elle ne peut rien si aucun neurone ne représente la nouvelle attaque.
+
+\subsection{Conséquences de l'ajout d'une mémoire}
+
+Nous raisonnons sur l'article 1 : 7 classes (6 attaques et le trafic normal), 42 caractéristiques et 25 exemples par classe, soit 175 exemples.
+
+\textbf{Ressources.} La mémoire contient $175\times42=7\,350$ valeurs. C'est peu dans l'absolu (environ 7~ko sur 8 bits), mais cela équivaut à \textbf{43\,\%} du nombre de connexions du SNN. Pour le CNN de l'article 2, 25 exemples de 40 valeurs pour 15 classes ne représentent que 3\,\% des paramètres. Une mémoire négligeable pour un CNN ne l'est donc plus pour un réseau compact. Il faut aussi stocker les caractéristiques, et non les impulsions : sur 200 pas de temps, un exemple codé en impulsions occuperait 25 fois plus de place. Des travaux sur le rejeu dans les SNN montrent qu'une compression temporelle peut diviser cette mémoire par 140, pour 4\,\% d'exactitude perdue au plus~\cite{dequino}.
+
+\textbf{Énergie.} La correction ajoute une multiplication et une addition par nouvelle classe, ce qui est négligeable. Le rejeu coûte davantage, car il augmente le nombre d'\emph{apprentissages}. Sur la puce Loihi, modifier une connexion par STDP demande 120~pJ, contre 23,6~pJ au minimum pour y transmettre une impulsion~\cite{loihi}, soit environ cinq fois plus. Si l'on rejoue $\rho$ anciens exemples pour chaque nouveau, le coût d'une mise à jour est multiplié par environ $1+\rho$ : il double pour un rejeu équilibré. Ce surcoût est limité aux mises à jour ; il reste acceptable si elles sont rares, mais remet en cause l'avantage du SNN si l'apprentissage est permanent.
+
+\textbf{Étiquettes.} C'est la contrainte principale. La mémoire doit être étiquetée, alors que l'article 1 visait à s'en passer. Il faut 175 étiquettes au départ, puis 25 à 50 par nouvelle attaque, ce qui suppose l'intervention d'un expert. Ces exemples doivent en outre être partagés entre le rejeu et le réglage de $\alpha$ et $\beta$, sous peine de sous-estimer le biais. Avec la proportion de 10\,\% de l'article 2, il ne reste que trois exemples de réglage par classe, ce qui rend l'estimation fragile. Un partage de 20 et 5 nous semble un minimum à tester.
+
+\textbf{Une interaction à vérifier.} Le rejeu pourrait être peu utile à un SNN muni d'Ad-STDP : les neurones spécialisés ont un facteur $f_i$ faible, et leurs poids ne changeraient presque pas lorsqu'on leur présente à nouveau d'anciens exemples. Les deux protections seraient alors redondantes.
+
+\subsection{Protocole de validation}
+\label{sec:proto}
+
 \begin{enumerate}[leftmargin=*]
-\item Reprendre les quatre jeux de données et la même mesure de perte.
-\item Ajouter les attaques une par une, à la suite, et mesurer la perte après chaque ajout. Cela comble la principale lacune de chaque article.
-\item Comparer trois versions : l'article 1 seul, l'article 1 avec une mémoire, et BiC.
-\item Mesurer aussi les fausses alertes et l'énergie sur une vraie puce.
+\item \textbf{Isoler chaque ajout} : comparer quatre versions du SNN (seul, avec rejeu, avec correction, avec les deux), et BiC sur CNN comme référence externe.
+\item \textbf{Mesurer l'oubli au sens strict} : ajouter les attaques une à une, calculer $f_j^{\,k}$ et l'intransigeance après chaque étape, sur plusieurs ordres d'arrivée, avec les écarts-types.
+\item \textbf{Tester la durée} : évaluer le filtre de phase 1 sur AnoShift. S'il est figé, il est très stable mais sans plasticité ; il risque de se dégrader à mesure que le trafic évolue.
+\item \textbf{Mesurer le coût} : énergie par décision et par mise à jour sur puce, mémoire occupée, nombre d'étiquettes.
 \end{enumerate}
-On saurait alors si un petit réseau à impulsions oublie vraiment moins, ou s'il a lui aussi besoin de revoir d'anciens exemples. Il resterait un problème ouvert : le filtre stable peut manquer une attaque vraiment nouvelle, et il faudra bien le mettre à jour de temps en temps.
+Notre hypothèse serait réfutée si le rejeu n'améliorait pas la rétention du SNN seul, ou si aucun biais n'était observé. Le premier cas donnerait raison à l'article 1 : la croissance suffirait. Le second rendrait la correction inutile.
 
 \section{Conclusion}
 
-Un détecteur peut apprendre de nouvelles attaques sans tout oublier, mais pas gratuitement. L'article 1 propose une architecture légère et originale, sans prouver ce qu'elle promet sur l'oubli. L'article 2 le mesure et montre que, sans protection, un modèle perd 74 à 91 points de F1, contre 5 à 18 avec BiC.
+Les deux articles apportent des réponses différentes au dilemme stabilité--plasticité. L'article 1 le traite dans la structure du réseau, avec une solution compacte dont la capacité de rétention n'est pas démontrée. L'article 2 le traite dans l'entraînement et montre que l'écart au ré-entraînement complet passe de 74 à 91 points sans protection à 5 à 18 points avec BiC, au prix d'une mémoire étiquetée.
 
-Nous retenons surtout deux choses. D'abord, une méthode plus complexe n'est pas forcément meilleure : il faut corriger le bon problème, ici le biais vers la dernière attaque apprise. Ensuite, détecter et identifier sont deux tâches différentes, et la première demande surtout de la stabilité. Les deux articles, partis de points très éloignés, se rejoignent sur ce point.
+Notre analyse conduit à trois résultats. Le rejeu, isolé grâce à FT-Mem, explique la majeure partie du gain, avant la correction du biais. Le F1 Drop ne mesure pas directement l'oubli ; en détection, où nous avons pu le calculer, l'oubli atteint encore 4 à 18 points avec BiC. Enfin, combiner les deux approches paraît réalisable, mais l'ajout d'une mémoire n'est pas neutre pour un réseau compact, et le besoin d'étiquettes en est la principale limite. Seule une expérience sur plusieurs mises à jour successives permettrait de conclure.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
 \bibitem{mia} M.~Z.~A. Mia et al., \og Neuromorphic Cybersecurity with Semi-supervised Lifelong Learning \fg{}, ICONS, 2025. \nolinkurl{arXiv:2508.04610}.
-\bibitem{cerasuolo} F.~Cerasuolo, G.~Bovenzi, D.~Ciuonzo et A.~Pescapè, \og Attack-adaptive network intrusion detection systems for IoT networks through class incremental learning \fg{}, \emph{Computer Networks}, vol.~263, 2025. \href{https://doi.org/10.1016/j.comnet.2025.111228}{\nolinkurl{doi:10.1016/j.comnet.2025.111228}}.
-\bibitem{spider} S.~K. Amalapuram, B.~R. Tamma et S.~S. Channappayya, \og SPIDER: A Semi-Supervised Continual Learning-based Network Intrusion Detection System \fg{}, IEEE INFOCOM, 2024. \href{https://doi.org/10.1109/INFOCOM52122.2024.10621428}{\nolinkurl{doi:10.1109/INFOCOM52122.2024.10621428}}.
-\bibitem{li} W.~Li, \og A hybrid spiking convolutional neural framework with extreme learning machine for enhanced anomaly detection in network security \fg{}, \emph{Scientific Reports}, vol.~16, 15559, 2026. \href{https://doi.org/10.1038/s41598-026-46811-4}{\nolinkurl{doi:10.1038/s41598-026-46811-4}}.
+\bibitem{cerasuolo} F.~Cerasuolo, G.~Bovenzi, D.~Ciuonzo et A.~Pescapè, \og Attack-adaptive network intrusion detection systems for IoT networks through class incremental learning \fg{}, \emph{Computer Networks}, vol.~263, 111228, 2025.
+\bibitem{spider} S.~K. Amalapuram, B.~R. Tamma et S.~S. Channappayya, \og SPIDER: A Semi-Supervised Continual Learning-based Network Intrusion Detection System \fg{}, IEEE INFOCOM, 2024.
+\bibitem{li} W.~Li, \og A hybrid spiking convolutional neural framework with extreme learning machine for enhanced anomaly detection in network security \fg{}, \emph{Scientific Reports}, vol.~16, 15559, 2026.
+\bibitem{anoshift} M.~Dragoi et al., \og AnoShift: A Distribution Shift Benchmark for Unsupervised Anomaly Detection \fg{}, NeurIPS, 2022.
+\bibitem{dilemme} M.~Mermillod, A.~Bugaiska et P.~Bonin, \og The stability-plasticity dilemma \fg{}, \emph{Frontiers in Psychology}, vol.~4, 504, 2013.
+\bibitem{chaudhry} A.~Chaudhry et al., \og Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence \fg{}, ECCV, 2018.
 \bibitem{ewc} J.~Kirkpatrick et al., \og Overcoming catastrophic forgetting in neural networks \fg{}, \emph{PNAS}, vol.~114, n\textsuperscript{o}~13, 2017.
 \bibitem{eeil} F.~M. Castro et al., \og End-to-End Incremental Learning \fg{}, ECCV, 2018.
 \bibitem{bic} Y.~Wu et al., \og Large Scale Incremental Learning \fg{}, CVPR, 2019.
+\bibitem{neftci} E.~O. Neftci, H.~Mostafa et F.~Zenke, \og Surrogate Gradient Learning in Spiking Neural Networks \fg{}, \emph{IEEE Signal Processing Magazine}, vol.~36, n\textsuperscript{o}~6, 2019.
+\bibitem{dequino} A.~Dequino et al., \og Compressed Latent Replays for Lightweight Continual Learning on Spiking Neural Networks \fg{}, IEEE ISVLSI, 2024.
+\bibitem{loihi} M.~Davies et al., \og Loihi: A Neuromorphic Manycore Processor with On-Chip Learning \fg{}, \emph{IEEE Micro}, vol.~38, n\textsuperscript{o}~1, 2018.
 \end{thebibliography}
 \end{document}
